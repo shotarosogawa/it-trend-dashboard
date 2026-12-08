@@ -75,12 +75,22 @@ ul.radar{{list-style:none;padding:0;margin:0}}ul.radar li{{padding:10px 0;border
 .note{{color:var(--mut);font-size:.88rem}}
 footer{{border-top:1px solid var(--line);margin-top:36px;padding:20px 0 34px}}footer p{{color:var(--mut);font-size:.9rem;margin:6px 0}}
 a{{color:var(--blue)}}
+
+html[data-theme="dark"]{{--ink:#e6edf6;--mut:#a9bcd4;--line:#2b3a4f;--bg:#0b1220;--card:#121e30;--teal:#2dd4bf;--teal2:#2dd4bf}}
+html[data-theme="dark"] .track{{background:#1e293b}}
+html[data-theme="dark"] .tab{{background:#121e30;color:var(--ink)}}
+html[data-theme="dark"] .tab.active{{background:var(--teal);color:#04211d}}
+html[data-theme="dark"] nav.toc{{background:rgba(11,18,32,.94)}}
+html[data-theme="dark"] .step{{background:#0b2e2a;border-color:#115e59}}
+html[data-theme="dark"] .pill{{background:#083f3a;color:#5eead4}}
+html[data-theme="dark"] .pill.amber{{background:#45300a;color:#fcd34d}}
+.theme-btn{{float:right;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.9rem;cursor:pointer;font-weight:600}}
 </style></head><body>
 <div class="wrap"><div class="hero"><h1>IT技術トレンド・<span class="accent">ダッシュボード</span></h1>
 <p class="lead">日本のITエンジニア市場を、無料の公開データだけで週次観測する。生成日: {data['generated_at']}</p>
 <div class="layers"><div class="layer"><b>データ層</b>　Qiita・GitHub・求人公開集計の客観データを、そのままグラフと表で示す。</div>
 <div class="layer"><b>キュレーション層</b>　ごまが「今見るべき技術」を選び、根拠と見通しと確からしさを付ける。選外のデータもデータ層で辿れる。</div></div></div></div>
-<nav class="toc"><div class="wrap"><a href="#data">データ層</a><a href="#radar">新規出現レーダー</a><a href="#picks">今見るべき3つ</a><a href="#outlook">見通し</a><a href="#sources">出典・限界</a></div></nav>
+<nav class="toc"><div class="wrap"><a href="#data">データ層</a><a href="#radar">新規出現レーダー</a><a href="#picks">今見るべき3つ</a><a href="#outlook">見通し</a><a href="#sources">出典・限界</a><button class="theme-btn" id="themeBtn" type="button">🌙 ダーク</button></div></nav>
 <main class="wrap">
 <div class="kpis">
 <div class="kpi"><span class="kv">{top_q[1]:,}件</span><span class="kl">Qiita 今月最多タグ「{html.escape(str(top_q[0]))}」の記事数（関心）</span></div>
@@ -115,7 +125,10 @@ document.querySelectorAll('.tab').forEach(function(b){{b.addEventListener('click
 document.querySelectorAll('.tab').forEach(function(x){{x.classList.remove('active')}});
 document.querySelectorAll('.panel').forEach(function(x){{x.classList.remove('active')}});
 b.classList.add('active');document.getElementById(b.dataset.t).classList.add('active');}});}});
+
 </script></body></html>"""
+    theme_js = "<script>(function(){var r=document.documentElement;var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;function a(){r.dataset.theme=d?'dark':'light';document.getElementById('themeBtn').textContent=d?'ライトモード':'ダークモード';}document.getElementById('themeBtn').addEventListener('click',function(){d=!d;try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}a();});a();})();</script>"
+    page = page.replace("</body></html>", theme_js + "</body></html>")
     os.makedirs(os.path.join(ROOT, "site"), exist_ok=True)
     with open(os.path.join(ROOT, "site", "index.html"), "w", encoding="utf-8") as f: f.write(page)
     print("built", len(page))
