@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-08",
   "qiita_counts_since_month_start": {
-    "Python": 651,
+    "Python": 653,
     "生成AI": 496,
     "AI": 897,
     "TypeScript": 153,
@@ -21,27 +21,27 @@
     "recent_days": 14,
     "sample_recent_tags": {
       "AI": 66,
-      "Python": 63,
-      "生成AI": 50,
+      "Python": 64,
+      "生成AI": 49,
       "Security": 34,
-      "AIエージェント": 33,
+      "LLM": 31,
+      "AIエージェント": 31,
       "初心者": 30,
-      "LLM": 30,
       "ClaudeCode": 28,
-      "個人開発": 27,
+      "個人開発": 26,
       "API": 22,
       "JavaScript": 21,
-      "AWS": 21,
-      "Claude": 19,
-      "MCP": 17,
+      "AWS": 20,
+      "Claude": 18,
+      "MCP": 16,
       "Windows": 16,
-      "ChatGPT": 16,
+      "ChatGPT": 15,
       "ポエム": 13,
       "Java": 12,
       "動画生成": 12,
-      "Excel": 12,
       "TypeScript": 12,
       "フロントエンド": 12,
+      "Excel": 11,
       "インフラ": 11,
       "Linux": 10,
       "Gemini": 10,
@@ -54,6 +54,7 @@
       "CSV": 8,
       "HTML": 7,
       "cloudflare": 7,
+      "機械学習": 6,
       "Muse": 6,
       "PostgreSQL": 6,
       "rag": 6,
@@ -68,8 +69,7 @@
       "Kibana": 5,
       "Elasticsearch": 5,
       "GoogleCloud": 5,
-      "PowerPlatform": 5,
-      "bedrock": 5
+      "PowerPlatform": 5
     }
   },
   "emerging_tags_rising": [
@@ -93,9 +93,9 @@
     },
     {
       "tag": "Excel",
-      "recent": 12,
+      "recent": 11,
       "prev": 2,
-      "ratio": 6.0
+      "ratio": 5.5
     },
     {
       "tag": "WindowsServer",
@@ -177,8 +177,8 @@
   "github_new_hot_repos": [
     {
       "name": "erkamyaman/rust-anything",
-      "stars": 15123,
-      "forks": 1287,
+      "stars": 15124,
+      "forks": 1288,
       "language": "Rust",
       "created": "2026-11-16",
       "description": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, J",
@@ -186,8 +186,8 @@
     },
     {
       "name": "wrong-nebula/sculta",
-      "stars": 13469,
-      "forks": 1094,
+      "stars": 13474,
+      "forks": 1095,
       "language": "Rust",
       "created": "2026-12-02",
       "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
@@ -195,8 +195,8 @@
     },
     {
       "name": "larpcity/larp",
-      "stars": 10762,
-      "forks": 1822,
+      "stars": 10781,
+      "forks": 1824,
       "language": "HLSL",
       "created": "2026-12-05",
       "description": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets",
@@ -213,7 +213,7 @@
     },
     {
       "name": "4lwayz/portwatch-vi",
-      "stars": 8894,
+      "stars": 8896,
       "forks": 268,
       "language": "JavaScript",
       "created": "2026-11-21",
@@ -240,8 +240,8 @@
     },
     {
       "name": "microsoft/FreeHand",
-      "stars": 7246,
-      "forks": 501,
+      "stars": 7263,
+      "forks": 502,
       "language": "Python",
       "created": "2026-11-17",
       "description": "An agent harness that leaves the decisions to the model: one bash tool, a ~200-word prompt, a context the model manages itself, and a meter ",
@@ -258,7 +258,7 @@
     },
     {
       "name": "pithings/unkernel",
-      "stars": 6877,
+      "stars": 6878,
       "forks": 528,
       "language": "TypeScript",
       "created": "2026-11-12",
@@ -268,7 +268,7 @@
     {
       "name": "krisgfx9/Wireless-Device-Battery-Monitor",
       "stars": 6674,
-      "forks": 567,
+      "forks": 568,
       "language": "C++",
       "created": "2026-11-16",
       "description": "Show the battery level of wireless mice, headsets, keyboards and controllers on the Windows 10/11 taskbar. Lightweight tray app, no vendor s",
@@ -276,7 +276,7 @@
     },
     {
       "name": "alesha-pro/llm.asm",
-      "stars": 6671,
+      "stars": 6673,
       "forks": 984,
       "language": "Assembly",
       "created": "2026-11-25",
@@ -303,7 +303,7 @@
     },
     {
       "name": "nexu-io/opengame",
-      "stars": 6199,
+      "stars": 6200,
       "forks": 946,
       "language": "TypeScript",
       "created": "2026-11-25",
@@ -330,7 +330,7 @@
     },
     {
       "name": "mxhm11cr/WSM",
-      "stars": 5504,
+      "stars": 5510,
       "forks": 352,
       "language": "C++",
       "created": "2026-12-02",
@@ -339,7 +339,7 @@
     },
     {
       "name": "DeadInternetStudios/100x-engineer-skill",
-      "stars": 5455,
+      "stars": 5456,
       "forks": 474,
       "language": "JavaScript",
       "created": "2026-11-23",
@@ -348,7 +348,7 @@
     },
     {
       "name": "WhiteBr1ck/agy-powertools",
-      "stars": 5426,
+      "stars": 5427,
       "forks": 284,
       "language": "JavaScript",
       "created": "2026-11-16",
