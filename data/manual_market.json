@@ -1,0 +1,10 @@
+{
+  "note": "公開集計の手動スナップショット。出典と取得日を必ず併記する。自動収集はしない。",
+  "snapshots": [
+    {"source": "LAPRAS 求人需要動向 (2024年5月を100とした2026年5月の求人数比)", "retrieved": "2026-12-08",
+     "languages": {"C#": 341, "Dart": 269, "Python": 248, "Java": 224, "TypeScript": 187, "Swift": 182, "Kotlin": 157},
+     "frameworks": {"FastAPI": 473, "Spring Boot": 410, "NestJS": 292, "React": 270, "Vue.js": 228, "Laravel": 188}},
+    {"source": "doda 転職求人倍率レポート", "retrieved": "2026-12-08",
+     "values": {"エンジニア(IT・通信) 2026年10月": 11.90, "全体 2026年9月": 2.89}}
+  ]
+}
