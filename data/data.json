@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-08",
   "qiita_counts_since_month_start": {
-    "Python": 650,
+    "Python": 651,
     "生成AI": 496,
     "AI": 897,
     "TypeScript": 153,
@@ -21,7 +21,7 @@
     "recent_days": 14,
     "sample_recent_tags": {
       "AI": 66,
-      "Python": 62,
+      "Python": 63,
       "生成AI": 50,
       "Security": 34,
       "AIエージェント": 33,
@@ -54,12 +54,11 @@
       "CSV": 8,
       "HTML": 7,
       "cloudflare": 7,
+      "Muse": 6,
       "PostgreSQL": 6,
       "rag": 6,
-      "C#": 6,
       "テスト": 6,
       "NetApp": 6,
-      "Muse": 5,
       "codex": 5,
       "AdventCalendar2026": 5,
       "WindowsServer": 5,
@@ -69,7 +68,8 @@
       "Kibana": 5,
       "Elasticsearch": 5,
       "GoogleCloud": 5,
-      "PowerPlatform": 5
+      "PowerPlatform": 5,
+      "bedrock": 5
     }
   },
   "emerging_tags_rising": [
@@ -177,7 +177,7 @@
   "github_new_hot_repos": [
     {
       "name": "erkamyaman/rust-anything",
-      "stars": 15121,
+      "stars": 15123,
       "forks": 1287,
       "language": "Rust",
       "created": "2026-11-16",
@@ -186,7 +186,7 @@
     },
     {
       "name": "wrong-nebula/sculta",
-      "stars": 13464,
+      "stars": 13469,
       "forks": 1094,
       "language": "Rust",
       "created": "2026-12-02",
@@ -195,7 +195,7 @@
     },
     {
       "name": "larpcity/larp",
-      "stars": 10747,
+      "stars": 10762,
       "forks": 1822,
       "language": "HLSL",
       "created": "2026-12-05",
@@ -222,7 +222,7 @@
     },
     {
       "name": "nvdriver/nvdriver",
-      "stars": 7667,
+      "stars": 7668,
       "forks": 976,
       "language": "Rust",
       "created": "2026-11-27",
@@ -231,7 +231,7 @@
     },
     {
       "name": "Hut-hzf/ung220z-tool",
-      "stars": 7615,
+      "stars": 7616,
       "forks": 1634,
       "language": "Python",
       "created": "2026-11-15",
@@ -240,7 +240,7 @@
     },
     {
       "name": "microsoft/FreeHand",
-      "stars": 7241,
+      "stars": 7246,
       "forks": 501,
       "language": "Python",
       "created": "2026-11-17",
@@ -339,7 +339,7 @@
     },
     {
       "name": "DeadInternetStudios/100x-engineer-skill",
-      "stars": 5454,
+      "stars": 5455,
       "forks": 474,
       "language": "JavaScript",
       "created": "2026-11-23",
@@ -349,7 +349,7 @@
     {
       "name": "WhiteBr1ck/agy-powertools",
       "stars": 5426,
-      "forks": 283,
+      "forks": 284,
       "language": "JavaScript",
       "created": "2026-11-16",
       "description": "Antigravity 2.0 原生界面增强插件：界面汉化、类 Codex 紧凑排版与阶段汇报、上下文与缓存监控、会话分支及本地用量面板",
