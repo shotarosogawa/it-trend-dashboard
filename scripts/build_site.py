@@ -1,69 +1,121 @@
 #!/usr/bin/env python3
-"""Build a self-contained static site into site/index.html. No external JS/CSS."""
+"""Build site/index.html matching the prototype design:
+light-gray bg, white rounded cards, teal accent, hero + 2-layer boxes, KPI x3,
+tabbed bar charts, cross table, radar, numbered curation, outlook flow, sources.
+Readability: base 16px, notes >=13.5px, darker muted text, sticky TOC nav.
+Data is injected from data/data.json + data/manual_market.json only.
+"""
 import json, os, html
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 def load(p):
     with open(os.path.join(ROOT, p), encoding="utf-8") as f: return json.load(f)
-def bars(d, cls="", suffix=""):
-    if not d: return "<p class='muted'>データなし</p>"
+def bars(d, color, suffix=""):
+    if not d: return "<p class='note'>データなし</p>"
     mx = max(d.values()) or 1
-    rows = []
+    out = []
     for k, v in sorted(d.items(), key=lambda x: -x[1]):
-        w = max(3, round(v / mx * 100, 1))
-        rows.append(f'<div class="bar"><span class="bl">{html.escape(str(k))}</span><span class="track"><span class="fill {cls}" style="width:{w}%"></span></span><span class="bv">{v:,}{suffix}</span></div>')
-    return "\n".join(rows)
+        out.append(f'<div class="bar"><span class="bl">{html.escape(str(k))}</span><span class="track"><span class="fill" style="width:{max(3, round(v/mx*100,1))}%;background:{color}"></span></span><span class="bv">{v:,}{suffix}</span></div>')
+    return "\n".join(out)
 PICKS = [
- ("Python × FastAPI × 生成AI/RAG", "p1", "求人伸びは言語3位・FW1位、Qiitaでも生成AIタグが急拡大。関心・利用・求人が三拍子そろった本命軸。", "見通し: RAG/AIエージェントの実装需要は当面拡大。評価設計までできる人が次の差別化点。"),
- ("Java × Spring Boot × クラウド", "p2", "言語4位・FW2位の伸び。派手さはないが基幹系の更新とクラウド移行という実需の厚みが違う。", "見通し: 急騰はしないが底堅い。AWS×IaCを足すと単価帯が上がる。"),
- ("Flutter / Dart", "p3", "言語2位の伸び率。モバイル人材の供給不足（Kotlin/Swiftも需要指数上位）とセットで読む。", "見通し: クロスプラットフォーム化の追い風。供給が増える前の先行優位が狙える。"),
+ ("Python × FastAPI × 生成AI/RAG", "高", "Qiitaで生成AI・Pythonの記事が厚く、求人伸びはPython +248%・FastAPI +473%（LAPRAS）。関心と求人が同じ方向を向いている。", "RAG／AIエージェント実装の需要は当面拡大。次は評価設計までできる人が差別化点になる。"),
+ ("Java × Spring Boot × クラウド", "高", "Java +224%・Spring Boot +410%（LAPRAS）。基幹系の更新とクラウド移行という実需が土台にある伸び。", "急騰型ではないが底堅い。AWSとIaCを足した人材の単価帯が上がりやすい。"),
+ ("Flutter / Dart", "中", "Dart +269%（LAPRAS）。モバイルは供給が少なく、Kotlin/Swiftもスキル需要指数の上位にいる。", "クロスプラットフォーム化の追い風。供給が増える前に先行できれば優位が作れる。"),
 ]
 def main():
     data = load("data/data.json"); market = load("data/manual_market.json")
     lap = market["snapshots"][0]; doda = market["snapshots"][1]["values"]
-    picks = "".join(f'<article class="pick {c}"><h3>{html.escape(t)}</h3><p>{html.escape(b)}</p><p class="outlook">{html.escape(o)}</p></article>' for t, c, b, o in PICKS)
-    repos = "".join(f'<li><a href="{html.escape(r["url"])}">{html.escape(r["name"])}</a> <span class="chip">★{r["stars"]:,}</span> <span class="muted">{html.escape(r["language"] or "-")} / {r["created"]}</span><br><span class="muted">{html.escape(r["description"])}</span></li>' for r in data.get("github_new_hot_repos", [])[:10])
-    new_tags = "".join(f'<li><strong>{html.escape(t["tag"])}</strong> <span class="muted">直近サンプル {t["recent"]}件・前期間に出現なし</span></li>' for t in data.get("emerging_tags_new", []))
-    rising = "".join(f'<li><strong>{html.escape(t["tag"])}</strong> <span class="muted">{t["prev"]}→{t["recent"]}件（{t["ratio"]}倍）</span></li>' for t in data.get("emerging_tags_rising", []))
-    kpis = "".join(f'<div class="kpi"><span class="kv">{v}</span><span class="kl">{html.escape(k)}</span></div>' for k, v in doda.items())
+    qiita = data.get("qiita_counts_since_month_start", {})
+    top_q = max(qiita.items(), key=lambda x: x[1]) if qiita else ("-", 0)
+    top_fw = max(lap["frameworks"].items(), key=lambda x: x[1])
+    doda_v = list(doda.values())[0]
+    picks = "".join(f'''<article class="pick"><div class="pick-head"><span class="num">{i+1}</span><h3>{html.escape(t)}</h3><span class="pill">確からしさ: {c}</span></div><p><strong>根拠</strong>　{html.escape(b)}</p><p><strong>見通し</strong>　{html.escape(o)}</p></article>''' for i, (t, c, b, o) in enumerate(PICKS))
+    cross_rows = ""
+    cross_map = [("Python", qiita.get("Python"), lap["languages"].get("Python")), ("TypeScript", qiita.get("TypeScript"), lap["languages"].get("TypeScript")), ("Java", qiita.get("Java"), lap["languages"].get("Java")), ("C#", qiita.get("C#"), lap["languages"].get("C#")), ("Go", qiita.get("Go"), None), ("Rust", qiita.get("Rust"), None), ("Flutter", qiita.get("Flutter"), lap["languages"].get("Dart"))]
+    for name, interest, demand in cross_map:
+        cross_rows += f'<tr><th>{html.escape(name)}</th><td>{interest:,}件</td><td>{("+" + str(demand) + "%") if demand else "—"}</td></tr>' if interest is not None else ""
+    repos = "".join(f'<li><a href="{html.escape(r["url"])}">{html.escape(r["name"])}</a> <span class="pill amber">★{r["stars"]:,}</span><br><span class="note">{html.escape(r["language"] or "-")} / {r["created"]} — {html.escape(r["description"])}</span></li>' for r in data.get("github_new_hot_repos", [])[:8])
+    new_tags = "".join(f'<li><strong>{html.escape(t["tag"])}</strong><br><span class="note">直近サンプル {t["recent"]}件・前期間に出現なし</span></li>' for t in data.get("emerging_tags_new", []))
+    rising = "".join(f'<li><strong>{html.escape(t["tag"])}</strong><br><span class="note">{t["prev"]}→{t["recent"]}件（{t["ratio"]}倍）</span></li>' for t in data.get("emerging_tags_rising", []))
     page = f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IT技術トレンド・ダッシュボード</title><style>
-:root{{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f8fafc;--card:#fff;--teal:#0d9488;--amber:#d97706;--violet:#7c3aed;--blue:#2563eb}}
-*{{box-sizing:border-box}}body{{font-family:"Hiragino Kaku Gothic ProN",system-ui,sans-serif;margin:0;background:var(--bg);color:var(--ink);line-height:1.75}}
-header{{background:linear-gradient(120deg,#0f172a,#134e4a);color:#fff;padding:36px 20px 28px}}
-.wrap{{max-width:960px;margin:0 auto;padding:0 20px}}header .wrap{{padding:0}}
-h1{{margin:0 0 6px;font-size:1.7rem}}.sub{{color:#cbd5e1;font-size:.9rem;margin:0}}
-main{{padding:8px 0 40px}}section{{margin:26px 0}}h2{{font-size:1.15rem;border-left:5px solid var(--teal);padding-left:10px;margin:0 0 14px}}
-.card{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 1px 3px rgba(15,23,42,.05)}}
-.picks{{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}}
-.pick{{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:14px;padding:16px 18px}}
-.pick.p2{{border-top-color:var(--blue)}}.pick.p3{{border-top-color:var(--violet)}}.pick h3{{margin:0 0 8px;font-size:1rem}}
-.pick p{{margin:0 0 8px;font-size:.92rem}}.outlook{{color:var(--mut);font-size:.88rem;border-top:1px dashed var(--line);padding-top:8px}}
-.bar{{display:flex;align-items:center;gap:10px;margin:7px 0}}.bl{{width:110px;text-align:right;font-size:.88rem;white-space:nowrap}}
-.track{{flex:1;background:#eef2f7;border-radius:999px;height:16px;overflow:hidden}}.fill{{display:block;height:100%;border-radius:999px;background:var(--blue)}}
-.fill.job{{background:var(--teal)}}.fill.fw{{background:var(--violet)}}.bv{{font-size:.88rem;font-variant-numeric:tabular-nums;min-width:56px}}
-.kpis{{display:flex;gap:14px;flex-wrap:wrap}}.kpi{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;display:flex;flex-direction:column}}
-.kv{{font-size:1.5rem;font-weight:700;color:var(--teal)}}.kl{{font-size:.8rem;color:var(--mut)}}
-ul.radar{{list-style:none;padding:0;margin:0}}ul.radar li{{padding:9px 0;border-bottom:1px dashed var(--line)}}ul.radar li:last-child{{border-bottom:none}}
-.chip{{background:#fef3c7;color:#92400e;border-radius:999px;padding:1px 9px;font-size:.8rem}}
-.muted,.note{{color:var(--mut);font-size:.85rem}}a{{color:var(--blue);text-decoration:none}}a:hover{{text-decoration:underline}}
-.grid2{{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}}
-footer{{color:var(--mut);font-size:.82rem;padding:18px 0 30px;border-top:1px solid var(--line)}}
+:root{{--ink:#16233a;--mut:#475569;--line:#dde4ee;--bg:#eef2f6;--card:#fff;--teal:#0f766e;--teal2:#14b8a6;--amber:#b45309;--violet:#6d28d9;--blue:#1d4ed8}}
+*{{box-sizing:border-box}}html{{scroll-behavior:smooth}}
+body{{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.8}}
+.wrap{{max-width:920px;margin:0 auto;padding:0 18px}}
+.hero{{padding:34px 0 8px}}.hero h1{{font-size:1.85rem;margin:0 0 8px;line-height:1.4}}.hero h1 .accent{{color:var(--teal)}}
+.hero .lead{{color:var(--mut);margin:0;font-size:1rem}}
+.layers{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:18px 0 4px}}
+.layer{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}}.layer b{{color:var(--teal)}}
+nav.toc{{position:sticky;top:0;background:rgba(238,242,246,.94);backdrop-filter:blur(4px);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}}
+nav.toc a{{color:var(--ink);text-decoration:none;font-size:.92rem;margin-right:16px;font-weight:600}}nav.toc a:hover{{color:var(--teal)}}
+.kpis{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}}
+.kpi{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}}.kpi .kv{{font-size:1.9rem;font-weight:800;color:var(--teal);line-height:1.3}}
+.kpi .kl{{color:var(--mut);font-size:.92rem}}
+section{{margin:30px 0}}h2{{font-size:1.25rem;margin:0 0 6px}}h2 .no{{color:var(--teal);margin-right:8px}}
+.sec-lead{{color:var(--mut);margin:0 0 14px}}
+.card{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}}
+.tabs{{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}}
+.tab{{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-size:.95rem;cursor:pointer;font-weight:600}}
+.tab.active{{background:var(--teal);color:#fff;border-color:var(--teal)}}.panel{{display:none}}.panel.active{{display:block}}
+.bar{{display:flex;align-items:center;gap:10px;margin:8px 0}}.bl{{width:108px;text-align:right;font-size:.95rem}}
+.track{{flex:1;background:#e8edf3;border-radius:999px;height:17px;overflow:hidden}}.fill{{display:block;height:100%;border-radius:999px}}
+.bv{{font-size:.95rem;min-width:64px;font-variant-numeric:tabular-nums}}
+table.cross{{width:100%;border-collapse:collapse}}table.cross th,table.cross td{{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left}}
+table.cross thead th{{color:var(--mut);font-size:.92rem}}
+ul.radar{{list-style:none;padding:0;margin:0}}ul.radar li{{padding:10px 0;border-bottom:1px dashed var(--line)}}ul.radar li:last-child{{border-bottom:none}}
+.grid2{{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}}
+.pill{{display:inline-block;background:#ccfbf1;color:#115e59;border-radius:999px;padding:2px 11px;font-size:.85rem;font-weight:700}}
+.pill.amber{{background:#fef3c7;color:#92400e}}
+.pick{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin:12px 0}}
+.pick-head{{display:flex;align-items:center;gap:10px;flex-wrap:wrap}}.pick-head h3{{margin:0;font-size:1.08rem}}
+.num{{background:var(--teal);color:#fff;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none}}
+.pick p{{margin:8px 0 0}}
+.flow{{display:flex;gap:8px;flex-wrap:wrap;align-items:center}}.step{{background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:10px 14px;font-weight:700}}
+.arrow{{color:var(--mut)}}
+.note{{color:var(--mut);font-size:.88rem}}
+footer{{border-top:1px solid var(--line);margin-top:36px;padding:20px 0 34px}}footer p{{color:var(--mut);font-size:.9rem;margin:6px 0}}
+a{{color:var(--blue)}}
 </style></head><body>
-<header><div class="wrap"><h1>IT技術トレンド・ダッシュボード</h1><p class="sub">生成日: {data['generated_at']} ／ データ層は客観集計、キュレーション層はごまの選定（理由付き）／ 無料ソースのみ・週次自動更新</p></div></header>
+<div class="wrap"><div class="hero"><h1>IT技術トレンド・<span class="accent">ダッシュボード</span></h1>
+<p class="lead">日本のITエンジニア市場を、無料の公開データだけで週次観測する。生成日: {data['generated_at']}</p>
+<div class="layers"><div class="layer"><b>データ層</b>　Qiita・GitHub・求人公開集計の客観データを、そのままグラフと表で示す。</div>
+<div class="layer"><b>キュレーション層</b>　ごまが「今見るべき技術」を選び、根拠と見通しと確からしさを付ける。選外のデータもデータ層で辿れる。</div></div></div></div>
+<nav class="toc"><div class="wrap"><a href="#data">データ層</a><a href="#radar">新規出現レーダー</a><a href="#picks">今見るべき3つ</a><a href="#outlook">見通し</a><a href="#sources">出典・限界</a></div></nav>
 <main class="wrap">
-<section><h2>ごまの注目（キュレーション層）</h2><div class="picks">{picks}</div></section>
-<section><h2>市場の地合い</h2><div class="kpis">{kpis}</div><p class="note">出典: doda 転職求人倍率レポート（取得 2026-12-08）。倍率はdoda登録者を母集団とする独自定義。</p></section>
-<section><h2>国内の関心（Qiita・今月以降のタグ別記事数）</h2><div class="card">{bars(data.get('qiita_counts_since_month_start', {}))}<p class="note">出典: Qiita API（total-count）。記事数＝関心であり、実務利用数ではない。</p></div></section>
-<section><h2>求人需要の伸び（言語）</h2><div class="card">{bars(lap['languages'], 'job', '%')}<p class="note">出典: {html.escape(lap['source'])}（取得 {lap['retrieved']}、手動スナップショット）</p></div></section>
-<section><h2>求人需要の伸び（フレームワーク）</h2><div class="card">{bars(lap['frameworks'], 'fw', '%')}</div></section>
-<section><h2>新規出現レーダー（新興検出）</h2><div class="grid2">
-<div class="card"><h3>新たに目立ち始めたタグ</h3><ul class="radar">{new_tags or '<li>該当なし</li>'}</ul></div>
-<div class="card"><h3>急上昇タグ</h3><ul class="radar">{rising or '<li>該当なし</li>'}</ul></div></div>
-<div class="card" style="margin-top:14px"><h3>GitHub・新規公開＆高スター（直近30日）</h3><ul class="radar">{repos or '<li>該当なし</li>'}</ul>
-<p class="note">スターは注目の指標であり採用実績ではない。新規高スターにはスター操作が疑われるものも混ざるため、候補として扱い、複数ソースで裏付けが取れるまでは「普及」とは呼ばない。</p></div></section>
-<section><h2>見通しの読み方</h2><div class="card"><p style="margin:0">話題化（記事）→ 利用（ダウンロード・依存）→ 開発の定着 → 求人化、の順に遅れて現れる。各指標の段階と根拠を併記し、単一指標で将来を断定しない。</p></div></section>
-</main><footer><div class="wrap">データ: Qiita API / GitHub Search API / LAPRAS・doda公開集計（手動スナップショット）。本ページは動向把握を目的とし、厳密な市場推計ではない。</div></footer>
-</body></html>"""
+<div class="kpis">
+<div class="kpi"><span class="kv">{top_q[1]:,}件</span><span class="kl">Qiita 今月最多タグ「{html.escape(str(top_q[0]))}」の記事数（関心）</span></div>
+<div class="kpi"><span class="kv">+{top_fw[1]}%</span><span class="kl">求人伸び最大のフレームワーク「{html.escape(top_fw[0])}」（LAPRAS、2024年5月→2026年5月）</span></div>
+<div class="kpi"><span class="kv">{doda_v}倍</span><span class="kl">エンジニア（IT・通信）の転職求人倍率（doda、2026年10月）</span></div></div>
+<section id="data"><h2><span class="no">01</span>データ層</h2><p class="sec-lead">指標ごとに「何を数えているか」を分けて読む。記事数＝関心、求人伸び＝雇用側の表明であり、どちらも実務利用数そのものではない。</p>
+<div class="card"><div class="tabs">
+<button class="tab active" data-t="p1">国内の関心（Qiita）</button><button class="tab" data-t="p2">求人需要の伸び・言語</button><button class="tab" data-t="p3">求人需要の伸び・FW</button></div>
+<div class="panel active" id="p1">{bars(qiita, '#0f766e')}<p class="note">出典: Qiita API、今月1日以降のタグ別記事数（total-count）。取得日 {data['generated_at']}。</p></div>
+<div class="panel" id="p2">{bars(lap['languages'], '#1d4ed8', '%')}<p class="note">出典: {html.escape(lap['source'])}。伸び率は相対比であり絶対件数ではない。</p></div>
+<div class="panel" id="p3">{bars(lap['frameworks'], '#6d28d9', '%')}</div></div>
+<div class="card" style="margin-top:12px"><h3 style="margin-top:0">関心 × 需要の横断表</h3>
+<table class="cross"><thead><tr><th>技術</th><th>Qiita記事数（今月）</th><th>求人伸び（LAPRAS）</th></tr></thead><tbody>{cross_rows}</tbody></table>
+<p class="note">母集団も時期も異なる指標の併記であり、単純な換算はできない。方向が一致するかを見るための表。</p></div></section>
+<section id="radar"><h2><span class="no">02</span>新規出現レーダー</h2><p class="sec-lead">新しく出てきたもの・急に注目が集まったものの「候補」。初回スナップショットでは前回比較が限られるため、出現と断定せず要観測として扱う。</p>
+<div class="grid2"><div class="card"><h3 style="margin-top:0">新たに目立ち始めたタグ</h3><ul class="radar">{new_tags or '<li>該当なし</li>'}</ul></div>
+<div class="card"><h3 style="margin-top:0">急上昇タグ</h3><ul class="radar">{rising or '<li>該当なし</li>'}</ul></div></div>
+<div class="card" style="margin-top:12px"><h3 style="margin-top:0">GitHub・新規公開＆高スター（直近30日）</h3><ul class="radar">{repos or '<li>該当なし</li>'}</ul>
+<p class="note">スターは注目の指標であり採用実績ではない。新規高スターにはスター操作が疑われるものも混ざるため、裏付けが取れるまでは候補止まりとする。</p></div></section>
+<section id="picks"><h2><span class="no">03</span>今見るべき3つ（キュレーション層）</h2><p class="sec-lead">ごまの選定。選定理由はデータ層とレーダーに紐づけている。</p>{picks}</section>
+<section id="outlook"><h2><span class="no">04</span>見通し</h2><div class="card">
+<div class="flow"><span class="step">話題化（記事）</span><span class="arrow">→</span><span class="step">利用（DL・依存）</span><span class="arrow">→</span><span class="step">開発の定着</span><span class="arrow">→</span><span class="step">求人化</span></div>
+<p>技術はこの順に遅れて現れることが多い。いま記事だけが伸びている技術は「先行指標」、求人にまで到達した技術は「実需化」と読む。単一指標で将来を断定せず、段階の進み具合で見通しを立てる。</p></div></section>
+</main>
+<footer id="sources"><div class="wrap">
+<p><strong>出典・限界</strong></p>
+<p>Qiita API（タグ別記事数、{data['generated_at']}取得）／ GitHub Search API（新規リポジトリ）／ LAPRAS求人需要動向（{html.escape(lap['source'])}、取得 {lap['retrieved']}、手動スナップショット）／ doda転職求人倍率レポート（2026年10月、取得 {lap['retrieved']}）。</p>
+<p>本ページは動向把握を目的とし、厳密な市場推計ではない。各指標の母集団は媒体ごとに異なり、水準の単純比較はできない。求人データは公開集計のみを用い、自動収集は行っていない。</p>
+</div></footer>
+<script>
+document.querySelectorAll('.tab').forEach(function(b){{b.addEventListener('click',function(){{
+document.querySelectorAll('.tab').forEach(function(x){{x.classList.remove('active')}});
+document.querySelectorAll('.panel').forEach(function(x){{x.classList.remove('active')}});
+b.classList.add('active');document.getElementById(b.dataset.t).classList.add('active');}});}});
+</script></body></html>"""
     os.makedirs(os.path.join(ROOT, "site"), exist_ok=True)
     with open(os.path.join(ROOT, "site", "index.html"), "w", encoding="utf-8") as f: f.write(page)
     print("built", len(page))
