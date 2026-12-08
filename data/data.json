@@ -1,18 +1,18 @@
 {
   "generated_at": "2026-12-08",
   "qiita_counts_since_month_start": {
-    "Python": 649,
+    "Python": 650,
     "生成AI": 496,
-    "AI": 894,
+    "AI": 897,
     "TypeScript": 153,
-    "JavaScript": 267,
-    "Java": 121,
+    "JavaScript": 268,
+    "Java": 122,
     "Go": 46,
     "Rust": 77,
     "React": 53,
-    "AWS": 439,
+    "AWS": 440,
     "Kubernetes": 35,
-    "Flutter": 29,
+    "Flutter": 30,
     "C#": 71,
     "PHP": 51,
     "Ruby": 23
@@ -20,29 +20,28 @@
   "qiita_window": {
     "recent_days": 14,
     "sample_recent_tags": {
-      "AI": 67,
-      "Python": 65,
+      "AI": 66,
+      "Python": 62,
       "生成AI": 50,
-      "AIエージェント": 34,
-      "Security": 33,
-      "LLM": 31,
-      "ClaudeCode": 29,
+      "Security": 34,
+      "AIエージェント": 33,
+      "初心者": 30,
+      "LLM": 30,
+      "ClaudeCode": 28,
       "個人開発": 27,
-      "初心者": 27,
       "API": 22,
+      "JavaScript": 21,
       "AWS": 21,
-      "JavaScript": 20,
       "Claude": 19,
       "MCP": 17,
+      "Windows": 16,
       "ChatGPT": 16,
-      "Windows": 15,
       "ポエム": 13,
-      "TypeScript": 13,
+      "Java": 12,
+      "動画生成": 12,
       "Excel": 12,
+      "TypeScript": 12,
       "フロントエンド": 12,
-      "動画生成": 11,
-      "Java": 11,
-      "自動化": 11,
       "インフラ": 11,
       "Linux": 10,
       "Gemini": 10,
@@ -50,6 +49,7 @@
       "AI駆動開発": 9,
       "CSS": 9,
       "Chrome": 9,
+      "自動化": 9,
       "Rust": 8,
       "CSV": 8,
       "HTML": 7,
@@ -58,8 +58,8 @@
       "rag": 6,
       "C#": 6,
       "テスト": 6,
-      "機械学習": 6,
       "NetApp": 6,
+      "Muse": 5,
       "codex": 5,
       "AdventCalendar2026": 5,
       "WindowsServer": 5,
@@ -128,12 +128,6 @@
       "ratio": 3.0
     },
     {
-      "tag": "自動化",
-      "recent": 11,
-      "prev": 5,
-      "ratio": 2.2
-    },
-    {
       "tag": "CSS",
       "recent": 9,
       "prev": 4,
@@ -149,7 +143,7 @@
   "emerging_tags_new": [
     {
       "tag": "動画生成",
-      "recent": 11
+      "recent": 12
     },
     {
       "tag": "Chrome",
@@ -183,7 +177,7 @@
   "github_new_hot_repos": [
     {
       "name": "erkamyaman/rust-anything",
-      "stars": 15117,
+      "stars": 15121,
       "forks": 1287,
       "language": "Rust",
       "created": "2026-11-16",
@@ -192,8 +186,8 @@
     },
     {
       "name": "wrong-nebula/sculta",
-      "stars": 13451,
-      "forks": 1091,
+      "stars": 13464,
+      "forks": 1094,
       "language": "Rust",
       "created": "2026-12-02",
       "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
@@ -201,7 +195,7 @@
     },
     {
       "name": "larpcity/larp",
-      "stars": 10711,
+      "stars": 10747,
       "forks": 1822,
       "language": "HLSL",
       "created": "2026-12-05",
@@ -219,7 +213,7 @@
     },
     {
       "name": "4lwayz/portwatch-vi",
-      "stars": 8893,
+      "stars": 8894,
       "forks": 268,
       "language": "JavaScript",
       "created": "2026-11-21",
@@ -228,7 +222,7 @@
     },
     {
       "name": "nvdriver/nvdriver",
-      "stars": 7666,
+      "stars": 7667,
       "forks": 976,
       "language": "Rust",
       "created": "2026-11-27",
@@ -237,7 +231,7 @@
     },
     {
       "name": "Hut-hzf/ung220z-tool",
-      "stars": 7614,
+      "stars": 7615,
       "forks": 1634,
       "language": "Python",
       "created": "2026-11-15",
@@ -246,8 +240,8 @@
     },
     {
       "name": "microsoft/FreeHand",
-      "stars": 7206,
-      "forks": 500,
+      "stars": 7241,
+      "forks": 501,
       "language": "Python",
       "created": "2026-11-17",
       "description": "An agent harness that leaves the decisions to the model: one bash tool, a ~200-word prompt, a context the model manages itself, and a meter ",
@@ -255,8 +249,8 @@
     },
     {
       "name": "EL4CTEO/fast-anything",
-      "stars": 7013,
-      "forks": 555,
+      "stars": 7014,
+      "forks": 556,
       "language": "Rust",
       "created": "2026-11-21",
       "description": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the",
@@ -264,7 +258,7 @@
     },
     {
       "name": "pithings/unkernel",
-      "stars": 6876,
+      "stars": 6877,
       "forks": 528,
       "language": "TypeScript",
       "created": "2026-11-12",
@@ -273,7 +267,7 @@
     },
     {
       "name": "krisgfx9/Wireless-Device-Battery-Monitor",
-      "stars": 6675,
+      "stars": 6674,
       "forks": 567,
       "language": "C++",
       "created": "2026-11-16",
@@ -282,7 +276,7 @@
     },
     {
       "name": "alesha-pro/llm.asm",
-      "stars": 6670,
+      "stars": 6671,
       "forks": 984,
       "language": "Assembly",
       "created": "2026-11-25",
@@ -291,7 +285,7 @@
     },
     {
       "name": "simplexai-labs/linger",
-      "stars": 6395,
+      "stars": 6396,
       "forks": 571,
       "language": "TypeScript",
       "created": "2026-11-10",
@@ -300,7 +294,7 @@
     },
     {
       "name": "Eynnzerr/TelemetryCleaner",
-      "stars": 6261,
+      "stars": 6263,
       "forks": 397,
       "language": "Kotlin",
       "created": "2026-11-11",
@@ -309,8 +303,8 @@
     },
     {
       "name": "nexu-io/opengame",
-      "stars": 6195,
-      "forks": 944,
+      "stars": 6199,
+      "forks": 946,
       "language": "TypeScript",
       "created": "2026-11-25",
       "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ vir",
@@ -336,8 +330,8 @@
     },
     {
       "name": "mxhm11cr/WSM",
-      "stars": 5497,
-      "forks": 351,
+      "stars": 5504,
+      "forks": 352,
       "language": "C++",
       "created": "2026-12-02",
       "description": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
@@ -345,7 +339,7 @@
     },
     {
       "name": "DeadInternetStudios/100x-engineer-skill",
-      "stars": 5446,
+      "stars": 5454,
       "forks": 474,
       "language": "JavaScript",
       "created": "2026-11-23",
@@ -354,7 +348,7 @@
     },
     {
       "name": "WhiteBr1ck/agy-powertools",
-      "stars": 5423,
+      "stars": 5426,
       "forks": 283,
       "language": "JavaScript",
       "created": "2026-11-16",
