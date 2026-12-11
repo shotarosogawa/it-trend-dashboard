@@ -33,6 +33,33 @@ def main():
     cross_map = [("Python", qiita.get("Python"), lap["languages"].get("Python")), ("TypeScript", qiita.get("TypeScript"), lap["languages"].get("TypeScript")), ("Java", qiita.get("Java"), lap["languages"].get("Java")), ("C#", qiita.get("C#"), lap["languages"].get("C#")), ("Go", qiita.get("Go"), None), ("Rust", qiita.get("Rust"), None), ("Flutter", qiita.get("Flutter"), lap["languages"].get("Dart"))]
     for name, interest, demand in cross_map:
         cross_rows += f'<tr><th>{html.escape(name)}</th><td>{interest:,}件</td><td>{("+" + str(demand) + "%") if demand else "—"}</td></tr>' if interest is not None else ""
+    # --- 求人需要の下落（doda職種別、前年同月比） ---
+    doda_occ = market.get("doda_occupation_ratios", {})
+    decline_rows = ""; decline_note = ""
+    if doda_occ:
+        months = sorted(doda_occ["monthly"].keys())
+        latest = months[-1]
+        ly, lm = int(latest[:4]), int(latest[5:7])
+        prev_key = f"{ly-1:04d}-{lm:02d}"
+        entries = []
+        for i, occ in enumerate(doda_occ["occupations"]):
+            cur = doda_occ["monthly"][latest][i]
+            prev = doda_occ["monthly"].get(prev_key, [None]*len(doda_occ["occupations"]))[i]
+            ratio = (cur/prev*100) if prev else None
+            entries.append((occ, cur, prev, ratio))
+        entries.sort(key=lambda x: (x[3] is None, x[3]))
+        for occ, cur, prev, ratio in entries:
+            if ratio is None:
+                judge, rtxt = "—", "—"
+            elif ratio < 95:
+                judge, rtxt = "下落", f"{ratio:.0f}%"
+            elif ratio <= 105:
+                judge, rtxt = "横ばい", f"{ratio:.0f}%"
+            else:
+                judge, rtxt = "上昇", f"{ratio:.0f}%"
+            style = ' style="color:#b91c1c;font-weight:700"' if judge == "下落" else ""
+            decline_rows += f'<tr><th>{html.escape(occ)}</th><td>{cur:.2f}倍</td><td>{(f"{prev:.2f}倍") if prev else "—"}</td><td{style}>{rtxt}</td><td{style}>{judge}</td></tr>'
+        decline_note = f'出典: {html.escape(doda_occ["source"])}（取得 {doda_occ["retrieved"]}）。{html.escape(doda_occ["definition"])} 最新月 {ly}年{lm}月と前年同月の比較。下落は前年同月比95%未満、横ばいは95〜105%、上昇は105%超として機械的に判定した参考表示であり、需要水準そのもの（倍率の高低）とは別に読む。'
     repos = "".join(f'<li><a href="{html.escape(r["url"])}">{html.escape(r["name"])}</a> <span class="pill amber">★{r["stars"]:,}</span><br><span class="note">{html.escape(r["language"] or "-")} / {r["created"]} — {html.escape(r["description"])}</span></li>' for r in data.get("github_new_hot_repos", [])[:8])
     new_tags = "".join(f'<li><strong>{html.escape(t["tag"])}</strong><br><span class="note">直近サンプル {t["recent"]}件・前期間に出現なし</span></li>' for t in data.get("emerging_tags_new", []))
     rising = "".join(f'<li><strong>{html.escape(t["tag"])}</strong><br><span class="note">{t["prev"]}→{t["recent"]}件（{t["ratio"]}倍）</span></li>' for t in data.get("emerging_tags_rising", []))
@@ -90,7 +117,7 @@ html[data-theme="dark"] .pill.amber{{background:#45300a;color:#fcd34d}}
 <p class="lead">日本のITエンジニア市場を、無料の公開データだけで週次観測する。生成日: {data['generated_at']}</p>
 <div class="layers"><div class="layer"><b>データ層</b>　Qiita・GitHub・求人公開集計の客観データを、そのままグラフと表で示す。</div>
 <div class="layer"><b>キュレーション層</b>　ごまが「今見るべき技術」を選び、根拠と見通しと確からしさを付ける。選外のデータもデータ層で辿れる。</div></div></div></div>
-<nav class="toc"><div class="wrap"><a href="#data">データ層</a><a href="#radar">新規出現レーダー</a><a href="#picks">今見るべき3つ</a><a href="#outlook">見通し</a><a href="#sources">出典・限界</a><button class="theme-btn" id="themeBtn" type="button">🌙 ダーク</button></div></nav>
+<nav class="toc"><div class="wrap"><a href="#data">データ層</a><a href="#decline">求人需要の下落</a><a href="#radar">新規出現レーダー</a><a href="#picks">今見るべき3つ</a><a href="#outlook">見通し</a><a href="#sources">出典・限界</a><button class="theme-btn" id="themeBtn" type="button">🌙 ダーク</button></div></nav>
 <main class="wrap">
 <div class="kpis">
 <div class="kpi"><span class="kv">{top_q[1]:,}件</span><span class="kl">Qiita 今月最多タグ「{html.escape(str(top_q[0]))}」の記事数（関心）</span></div>
@@ -105,13 +132,18 @@ html[data-theme="dark"] .pill.amber{{background:#45300a;color:#fcd34d}}
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">関心 × 需要の横断表</h3>
 <table class="cross"><thead><tr><th>技術</th><th>Qiita記事数（今月）</th><th>求人伸び（LAPRAS）</th></tr></thead><tbody>{cross_rows}</tbody></table>
 <p class="note">母集団も時期も異なる指標の併記であり、単純な換算はできない。方向が一致するかを見るための表。</p></div></section>
-<section id="radar"><h2><span class="no">02</span>新規出現レーダー</h2><p class="sec-lead">新しく出てきたもの・急に注目が集まったものの「候補」。初回スナップショットでは前回比較が限られるため、出現と断定せず要観測として扱う。</p>
+<section id="decline"><h2><span class="no">02</span>求人需要の下落（落ち目集計）</h2><p class="sec-lead">伸びている技術だけでなく、需要が減っている職種も別で集計する。スキル単位の求人伸び（LAPRAS）は対象12言語・11フレームワークの全項目が100%超で、減ったスキルはこの材料からは拾えないため、職種レベルの求人倍率の前年同月比を主材料にする。</p>
+<div class="card"><h3 style="margin-top:0">職種別 転職求人倍率と前年同月比（下落順）</h3>
+<table class="cross"><thead><tr><th>職種</th><th>最新月</th><th>前年同月</th><th>前年同月比</th><th>判定</th></tr></thead><tbody>{decline_rows or '<tr><td>データなし</td></tr>'}</tbody></table>
+<p class="note">{decline_note}</p>
+<p class="note">スキルレベルの補助シグナル（Qiita記事数・GitHub活動量の冷え込み）はスナップショット蓄積中であり、判定できる蓄積量になるまで表示しない。求人需要そのものとは言い切れない指標のため、別枠で扱う。</p></div></section>
+<section id="radar"><h2><span class="no">03</span>新規出現レーダー</h2><p class="sec-lead">新しく出てきたもの・急に注目が集まったものの「候補」。初回スナップショットでは前回比較が限られるため、出現と断定せず要観測として扱う。</p>
 <div class="grid2"><div class="card"><h3 style="margin-top:0">新たに目立ち始めたタグ</h3><ul class="radar">{new_tags or '<li>該当なし</li>'}</ul></div>
 <div class="card"><h3 style="margin-top:0">急上昇タグ</h3><ul class="radar">{rising or '<li>該当なし</li>'}</ul></div></div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">GitHub・新規公開＆高スター（直近30日）</h3><ul class="radar">{repos or '<li>該当なし</li>'}</ul>
 <p class="note">スターは注目の指標であり採用実績ではない。新規高スターにはスター操作が疑われるものも混ざるため、裏付けが取れるまでは候補止まりとする。</p></div></section>
-<section id="picks"><h2><span class="no">03</span>今見るべき3つ（キュレーション層）</h2><p class="sec-lead">ごまの選定。選定理由はデータ層とレーダーに紐づけている。</p>{picks}</section>
-<section id="outlook"><h2><span class="no">04</span>見通し</h2><div class="card">
+<section id="picks"><h2><span class="no">04</span>今見るべき3つ（キュレーション層）</h2><p class="sec-lead">ごまの選定。選定理由はデータ層とレーダーに紐づけている。</p>{picks}</section>
+<section id="outlook"><h2><span class="no">05</span>見通し</h2><div class="card">
 <div class="flow"><span class="step">話題化（記事）</span><span class="arrow">→</span><span class="step">利用（DL・依存）</span><span class="arrow">→</span><span class="step">開発の定着</span><span class="arrow">→</span><span class="step">求人化</span></div>
 <p>技術はこの順に遅れて現れることが多い。いま記事だけが伸びている技術は「先行指標」、求人にまで到達した技術は「実需化」と読む。単一指標で将来を断定せず、段階の進み具合で見通しを立てる。</p></div></section>
 </main>
