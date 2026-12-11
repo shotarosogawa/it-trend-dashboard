@@ -1,220 +1,236 @@
 {
-  "generated_at": "2026-12-08",
+  "generated_at": "2026-12-11",
   "qiita_counts_since_month_start": {
-    "Python": 653,
-    "生成AI": 496,
-    "AI": 897,
-    "TypeScript": 153,
-    "JavaScript": 268,
-    "Java": 122,
-    "Go": 46,
-    "Rust": 77,
-    "React": 53,
-    "AWS": 440,
-    "Kubernetes": 35,
-    "Flutter": 30,
-    "C#": 71,
-    "PHP": 51,
-    "Ruby": 23
+    "Python": 901,
+    "生成AI": 704,
+    "AI": 1254,
+    "TypeScript": 221,
+    "JavaScript": 351,
+    "Java": 151,
+    "Go": 67,
+    "Rust": 109,
+    "React": 60,
+    "AWS": 589,
+    "Kubernetes": 49,
+    "Flutter": 36,
+    "C#": 87,
+    "PHP": 93,
+    "Ruby": 34
   },
   "qiita_window": {
     "recent_days": 14,
     "sample_recent_tags": {
-      "AI": 66,
-      "Python": 64,
-      "生成AI": 49,
-      "Security": 34,
-      "LLM": 31,
-      "AIエージェント": 31,
-      "初心者": 30,
-      "ClaudeCode": 28,
-      "個人開発": 26,
-      "API": 22,
-      "JavaScript": 21,
-      "AWS": 20,
-      "Claude": 18,
-      "MCP": 16,
-      "Windows": 16,
-      "ChatGPT": 15,
-      "ポエム": 13,
-      "Java": 12,
-      "動画生成": 12,
-      "TypeScript": 12,
-      "フロントエンド": 12,
-      "Excel": 11,
-      "インフラ": 11,
-      "Linux": 10,
-      "Gemini": 10,
-      "PowerShell": 9,
-      "AI駆動開発": 9,
-      "CSS": 9,
-      "Chrome": 9,
-      "自動化": 9,
-      "Rust": 8,
-      "CSV": 8,
-      "HTML": 7,
-      "cloudflare": 7,
-      "機械学習": 6,
-      "Muse": 6,
-      "PostgreSQL": 6,
-      "rag": 6,
-      "テスト": 6,
-      "NetApp": 6,
+      "AI": 78,
+      "Security": 51,
+      "Python": 51,
+      "生成AI": 45,
+      "LLM": 37,
+      "ClaudeCode": 34,
+      "AIエージェント": 32,
+      "初心者": 31,
+      "AWS": 23,
+      "個人開発": 23,
+      "JavaScript": 19,
+      "建築設計": 18,
+      "API": 14,
+      "Claude": 13,
+      "TypeScript": 13,
+      "MCP": 13,
+      "Windows": 11,
+      "Gemini": 11,
+      "環境構築": 11,
+      "ChatGPT": 10,
+      "Docker": 10,
+      "テスト": 9,
+      "GitHub": 9,
+      "PostgreSQL": 9,
+      "PHP": 8,
+      "SQL": 8,
+      "ローカルLLM": 8,
+      "ポエム": 7,
+      "Rust": 7,
+      "機械学習": 7,
+      "AdventCalendar2026": 7,
+      "GitHubActions": 6,
+      "アルゴリズム": 6,
+      "PDF": 6,
+      "画像処理": 6,
+      "コードレビュー": 6,
+      "Java": 5,
+      "数学": 5,
       "codex": 5,
-      "AdventCalendar2026": 5,
-      "WindowsServer": 5,
-      "トラブルシューティング": 5,
-      "discord": 5,
-      "duckdb": 5,
-      "Kibana": 5,
-      "Elasticsearch": 5,
-      "GoogleCloud": 5,
-      "PowerPlatform": 5
+      "Network": 5,
+      "WordPress": 5,
+      "AI活用": 5,
+      "SEO": 5,
+      "iOS": 5,
+      "CSS": 5,
+      "設計": 5,
+      "copilot": 5,
+      "監視": 5,
+      "Markdown": 5,
+      "自動化": 5
     }
   },
   "emerging_tags_rising": [
     {
-      "tag": "フロントエンド",
-      "recent": 12,
-      "prev": 1,
-      "ratio": 12.0
-    },
-    {
-      "tag": "CSV",
-      "recent": 8,
-      "prev": 1,
-      "ratio": 8.0
-    },
-    {
-      "tag": "HTML",
-      "recent": 7,
-      "prev": 1,
-      "ratio": 7.0
-    },
-    {
-      "tag": "Excel",
+      "tag": "環境構築",
       "recent": 11,
+      "prev": 1,
+      "ratio": 11.0
+    },
+    {
+      "tag": "SEO",
+      "recent": 5,
+      "prev": 1,
+      "ratio": 5.0
+    },
+    {
+      "tag": "iOS",
+      "recent": 5,
+      "prev": 1,
+      "ratio": 5.0
+    },
+    {
+      "tag": "Markdown",
+      "recent": 5,
+      "prev": 1,
+      "ratio": 5.0
+    },
+    {
+      "tag": "ローカルLLM",
+      "recent": 8,
       "prev": 2,
-      "ratio": 5.5
+      "ratio": 4.0
     },
     {
-      "tag": "WindowsServer",
-      "recent": 5,
-      "prev": 1,
-      "ratio": 5.0
-    },
-    {
-      "tag": "Elasticsearch",
-      "recent": 5,
-      "prev": 1,
-      "ratio": 5.0
-    },
-    {
-      "tag": "ポエム",
-      "recent": 13,
-      "prev": 4,
-      "ratio": 3.2
-    },
-    {
-      "tag": "AI駆動開発",
-      "recent": 9,
-      "prev": 3,
-      "ratio": 3.0
-    },
-    {
-      "tag": "テスト",
+      "tag": "PDF",
       "recent": 6,
       "prev": 2,
       "ratio": 3.0
     },
     {
-      "tag": "CSS",
-      "recent": 9,
-      "prev": 4,
-      "ratio": 2.2
+      "tag": "Security",
+      "recent": 51,
+      "prev": 19,
+      "ratio": 2.7
     },
     {
-      "tag": "API",
-      "recent": 22,
-      "prev": 11,
+      "tag": "copilot",
+      "recent": 5,
+      "prev": 2,
+      "ratio": 2.5
+    },
+    {
+      "tag": "自動化",
+      "recent": 5,
+      "prev": 2,
+      "ratio": 2.5
+    },
+    {
+      "tag": "脆弱性",
+      "recent": 5,
+      "prev": 2,
+      "ratio": 2.5
+    },
+    {
+      "tag": "ゲーム開発",
+      "recent": 5,
+      "prev": 2,
+      "ratio": 2.5
+    },
+    {
+      "tag": "Azure",
+      "recent": 5,
+      "prev": 2,
+      "ratio": 2.5
+    },
+    {
+      "tag": "ChatGPT",
+      "recent": 10,
+      "prev": 5,
+      "ratio": 2.0
+    },
+    {
+      "tag": "PHP",
+      "recent": 8,
+      "prev": 4,
+      "ratio": 2.0
+    },
+    {
+      "tag": "SQL",
+      "recent": 8,
+      "prev": 4,
       "ratio": 2.0
     }
   ],
   "emerging_tags_new": [
     {
-      "tag": "動画生成",
-      "recent": 12
+      "tag": "建築設計",
+      "recent": 18
     },
     {
-      "tag": "Chrome",
-      "recent": 9
+      "tag": "AdventCalendar2026",
+      "recent": 7
     },
     {
-      "tag": "NetApp",
+      "tag": "アルゴリズム",
       "recent": 6
     },
     {
-      "tag": "discord",
+      "tag": "WordPress",
       "recent": 5
     },
     {
-      "tag": "duckdb",
+      "tag": "監視",
       "recent": 5
     },
     {
-      "tag": "Kibana",
-      "recent": 5
-    },
-    {
-      "tag": "PowerPlatform",
-      "recent": 5
-    },
-    {
-      "tag": "Microsoft365Copilot",
+      "tag": "GPU",
       "recent": 5
     }
   ],
   "github_new_hot_repos": [
     {
+      "name": "wrong-nebula/sculta",
+      "stars": 17902,
+      "forks": 1432,
+      "language": "Rust",
+      "created": "2026-12-02",
+      "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+      "url": "https://github.com/wrong-nebula/sculta"
+    },
+    {
       "name": "erkamyaman/rust-anything",
-      "stars": 15124,
-      "forks": 1288,
+      "stars": 16043,
+      "forks": 1368,
       "language": "Rust",
       "created": "2026-11-16",
       "description": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, J",
       "url": "https://github.com/erkamyaman/rust-anything"
     },
     {
-      "name": "wrong-nebula/sculta",
-      "stars": 13474,
-      "forks": 1095,
-      "language": "Rust",
-      "created": "2026-12-02",
-      "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
-      "url": "https://github.com/wrong-nebula/sculta"
-    },
-    {
       "name": "larpcity/larp",
-      "stars": 10781,
-      "forks": 1824,
+      "stars": 15816,
+      "forks": 2518,
       "language": "HLSL",
       "created": "2026-12-05",
-      "description": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets",
+      "description": "LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp",
       "url": "https://github.com/larpcity/larp"
     },
     {
-      "name": "huami1314/GestaltX",
-      "stars": 9434,
-      "forks": 2805,
-      "language": "Swift",
-      "created": "2026-11-09",
-      "description": "An MobileGestalt editor for iOS 27.x, featuring region-code tweaks, device presets, backups.",
-      "url": "https://github.com/huami1314/GestaltX"
+      "name": "microsoft/FreeHand",
+      "stars": 10120,
+      "forks": 761,
+      "language": "Python",
+      "created": "2026-11-17",
+      "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash",
+      "url": "https://github.com/microsoft/FreeHand"
     },
     {
       "name": "4lwayz/portwatch-vi",
-      "stars": 8896,
-      "forks": 268,
+      "stars": 9141,
+      "forks": 291,
       "language": "JavaScript",
       "created": "2026-11-21",
       "description": "Does GTA VI run on PC yet? A live tracker of community recompilation and emulation efforts, updated daily.",
@@ -222,8 +238,8 @@
     },
     {
       "name": "nvdriver/nvdriver",
-      "stars": 7668,
-      "forks": 976,
+      "stars": 7986,
+      "forks": 1008,
       "language": "Rust",
       "created": "2026-11-27",
       "description": "",
@@ -231,26 +247,26 @@
     },
     {
       "name": "Hut-hzf/ung220z-tool",
-      "stars": 7616,
-      "forks": 1634,
+      "stars": 7920,
+      "forks": 1678,
       "language": "Python",
       "created": "2026-11-15",
       "description": "ung220z-tool 是一个针对 UNG220Z，另含中兴/烽火/华为/九联多厂商适配、固件指纹识别与分家族排障建议的一键凭据提取工具，仅限在你自己的设备上用于找回忘记的管理密码、迁移宽带配置或安全自查。",
       "url": "https://github.com/Hut-hzf/ung220z-tool"
     },
     {
-      "name": "microsoft/FreeHand",
-      "stars": 7263,
-      "forks": 502,
-      "language": "Python",
-      "created": "2026-11-17",
-      "description": "An agent harness that leaves the decisions to the model: one bash tool, a ~200-word prompt, a context the model manages itself, and a meter ",
-      "url": "https://github.com/microsoft/FreeHand"
+      "name": "Eynnzerr/TelemetryCleaner",
+      "stars": 7751,
+      "forks": 493,
+      "language": "Kotlin",
+      "created": "2026-11-11",
+      "description": "基于 Shizuku 免 Root 清除国产安卓 SystemHelper、RegService 等系统预装隐私数据收集模块",
+      "url": "https://github.com/Eynnzerr/TelemetryCleaner"
     },
     {
       "name": "EL4CTEO/fast-anything",
-      "stars": 7014,
-      "forks": 556,
+      "stars": 7247,
+      "forks": 570,
       "language": "Rust",
       "created": "2026-11-21",
       "description": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the",
@@ -258,8 +274,8 @@
     },
     {
       "name": "pithings/unkernel",
-      "stars": 6878,
-      "forks": 528,
+      "stars": 7214,
+      "forks": 564,
       "language": "TypeScript",
       "created": "2026-11-12",
       "description": "A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second.",
@@ -267,93 +283,93 @@
     },
     {
       "name": "krisgfx9/Wireless-Device-Battery-Monitor",
-      "stars": 6674,
-      "forks": 568,
+      "stars": 7051,
+      "forks": 597,
       "language": "C++",
       "created": "2026-11-16",
       "description": "Show the battery level of wireless mice, headsets, keyboards and controllers on the Windows 10/11 taskbar. Lightweight tray app, no vendor s",
       "url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor"
     },
     {
+      "name": "mxhm11cr/WSM",
+      "stars": 7026,
+      "forks": 458,
+      "language": "C++",
+      "created": "2026-12-02",
+      "description": "Run macOS apps on Windows in their own windows. WSM manages the runtime, with Xcode, iOS Simulator, USB device forwarding and desktop integr",
+      "url": "https://github.com/mxhm11cr/WSM"
+    },
+    {
       "name": "alesha-pro/llm.asm",
-      "stars": 6673,
-      "forks": 984,
+      "stars": 7026,
+      "forks": 1035,
       "language": "Assembly",
       "created": "2026-11-25",
       "description": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & ",
       "url": "https://github.com/alesha-pro/llm.asm"
     },
     {
-      "name": "simplexai-labs/linger",
-      "stars": 6396,
-      "forks": 571,
-      "language": "TypeScript",
-      "created": "2026-11-10",
-      "description": "Linger is An Open-Source Personal Agent That Runs Fully on Your PC.  We aim to break Big Tech’s grip on AI by bringing powerful local AI to ",
-      "url": "https://github.com/simplexai-labs/linger"
-    },
-    {
-      "name": "Eynnzerr/TelemetryCleaner",
-      "stars": 6263,
-      "forks": 397,
-      "language": "Kotlin",
-      "created": "2026-11-11",
-      "description": "基于 Shizuku 免 Root 清除国产安卓 SystemHelper、RegService 等系统预装隐私数据收集模块",
-      "url": "https://github.com/Eynnzerr/TelemetryCleaner"
-    },
-    {
       "name": "nexu-io/opengame",
-      "stars": 6200,
-      "forks": 946,
+      "stars": 6672,
+      "forks": 1003,
       "language": "TypeScript",
       "created": "2026-11-25",
       "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ vir",
       "url": "https://github.com/nexu-io/opengame"
     },
     {
+      "name": "tiann/iDroid",
+      "stars": 6400,
+      "forks": 723,
+      "language": "C++",
+      "created": "2026-12-09",
+      "description": "Open an app. You're in iOS.",
+      "url": "https://github.com/tiann/iDroid"
+    },
+    {
       "name": "AFK-surf/xnulinux",
-      "stars": 5932,
-      "forks": 353,
+      "stars": 6357,
+      "forks": 380,
       "language": "C",
       "created": "2026-11-20",
       "description": "XNU as a loadable kernel module inside Linux (macOS personality for arm64 Linux)",
       "url": "https://github.com/AFK-surf/xnulinux"
     },
     {
-      "name": "deepseek-ai/chat-demo",
-      "stars": 5700,
-      "forks": 1405,
-      "language": "TypeScript",
-      "created": "2026-11-12",
-      "description": "Chat Demo",
-      "url": "https://github.com/deepseek-ai/chat-demo"
-    },
-    {
-      "name": "mxhm11cr/WSM",
-      "stars": 5510,
-      "forks": 352,
-      "language": "C++",
-      "created": "2026-12-02",
-      "description": "Run macOS applications on your Windows desktop, with a background runtime and integrated app windows.",
-      "url": "https://github.com/mxhm11cr/WSM"
-    },
-    {
       "name": "DeadInternetStudios/100x-engineer-skill",
-      "stars": 5456,
-      "forks": 474,
+      "stars": 6112,
+      "forks": 490,
       "language": "JavaScript",
       "created": "2026-11-23",
       "description": "100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code",
       "url": "https://github.com/DeadInternetStudios/100x-engineer-skill"
     },
     {
+      "name": "HKUDS/Game-Anything",
+      "stars": 6031,
+      "forks": 563,
+      "language": "JavaScript",
+      "created": "2026-12-06",
+      "description": "Game-Anything: Play Games. Learn Anything",
+      "url": "https://github.com/HKUDS/Game-Anything"
+    },
+    {
       "name": "WhiteBr1ck/agy-powertools",
-      "stars": 5427,
-      "forks": 284,
+      "stars": 6022,
+      "forks": 317,
       "language": "JavaScript",
       "created": "2026-11-16",
       "description": "Antigravity 2.0 原生界面增强插件：界面汉化、类 Codex 紧凑排版与阶段汇报、上下文与缓存监控、会话分支及本地用量面板",
       "url": "https://github.com/WhiteBr1ck/agy-powertools"
+    },
+    {
+      "name": "deepseek-ai/chat-demo",
+      "stars": 5745,
+      "forks": 1416,
+      "language": "TypeScript",
+      "created": "2026-11-12",
+      "description": "Chat Demo",
+      "url": "https://github.com/deepseek-ai/chat-demo"
     }
   ]
 }
