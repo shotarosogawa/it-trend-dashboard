@@ -122,9 +122,12 @@ def main():
     # not make the page vertically long.
     shown_repos = verified_repos[:12]
     if shown_repos:
+        def tab_label(name):
+            short = name.split("/")[-1]
+            return short if len(short) <= 24 else short[:23] + "…"
         repo_tabs = "".join(
-            f'<button class="repo-tab{" active" if i == 0 else ""}" data-i="{i}" type="button">'
-            f'{html.escape(r["name"].split("/")[-1])}</button>'
+            f'<button class="repo-tab{" active" if i == 0 else ""}" data-i="{i}" type="button" title="{html.escape(r["name"])}">'
+            f'{html.escape(tab_label(r["name"]))}</button>'
             for i, r in enumerate(shown_repos))
         repo_panels = "".join(
             f'<div class="repo-panel{" active" if i == 0 else ""}" data-i="{i}">{repo_overview(r)}</div>'
@@ -178,9 +181,8 @@ section{{margin:30px 0}}h2{{font-size:1.25rem;margin:0 0 6px}}h2 .no{{color:var(
 .tabs{{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}}
 .tab{{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-size:.95rem;cursor:pointer;font-weight:600}}
 .tab.active{{background:var(--teal);color:#fff;border-color:var(--teal)}}.panel{{display:none}}.panel.active{{display:block}}
-.repo-tabs{{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-ms-overflow-style:none}}
-.repo-tabs::-webkit-scrollbar{{display:none}}
-.repo-tab{{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.9rem;cursor:pointer;font-weight:600;white-space:nowrap;flex:none}}
+.repo-tabs{{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}}
+.repo-tab{{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.9rem;cursor:pointer;font-weight:600;white-space:nowrap;max-width:210px;overflow:hidden;text-overflow:ellipsis}}
 .repo-tab.active{{background:var(--teal);color:#fff;border-color:var(--teal)}}
 .repo-panel{{display:none;line-height:1.9}}.repo-panel.active{{display:block}}
 .repo-nav{{display:flex;justify-content:space-between;align-items:center;margin-top:14px}}
@@ -213,8 +215,7 @@ html[data-theme="dark"] .step{{background:#0b2e2a;border-color:#115e59}}
 html[data-theme="dark"] .pill{{background:#083f3a;color:#5eead4}}
 html[data-theme="dark"] .pill.amber{{background:#45300a;color:#fcd34d}}
 html.js .page-section{{display:none}}html.js .page-section.active{{display:block}}
-nav.toc .wrap{{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-ms-overflow-style:none}}
-nav.toc .wrap::-webkit-scrollbar{{display:none}}
+nav.toc .wrap{{display:flex;flex-wrap:wrap;gap:6px;align-items:center}}
 nav.toc a{{white-space:nowrap;border-radius:999px;padding:4px 12px;margin-right:0}}
 nav.toc a.active{{background:var(--teal);color:#fff}}
 .theme-btn{{float:right;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.9rem;cursor:pointer;font-weight:600}}
@@ -279,8 +280,7 @@ if(!tabs.length)return;
 function show(i){{cur=(i+tabs.length)%tabs.length;
 tabs.forEach(function(x,j){{x.classList.toggle('active',j===cur)}});
 panels.forEach(function(x,j){{x.classList.toggle('active',j===cur)}});
-if(count)count.textContent=(cur+1)+' / '+tabs.length;
-tabs[cur].scrollIntoView({{block:'nearest',inline:'nearest'}});}}
+if(count)count.textContent=(cur+1)+' / '+tabs.length;}}
 tabs.forEach(function(b,i){{b.addEventListener('click',function(){{show(i)}})}});
 var prev=document.querySelector('.repo-prev'),next=document.querySelector('.repo-next');
 if(prev)prev.addEventListener('click',function(){{show(cur-1)}});
