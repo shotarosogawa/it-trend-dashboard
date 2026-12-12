@@ -159,16 +159,12 @@
   "github_new_hot_repos": [
     {
       "name": "wrong-nebula/sculta",
-      "stars": 19023,
-      "forks": 1501,
+      "stars": 19030,
+      "forks": 1502,
       "fork_ratio": 0.079,
       "language": "Rust",
       "created": "2026-12-02",
       "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
-      "url": "https://github.com/wrong-nebula/sculta",
-      "verified": true,
-      "owner_created": "2026-02-25",
-      "contributors_sampled": 2,
       "topics": [
         "3d",
         "3mf",
@@ -198,20 +194,20 @@
         "AIエージェント",
         "3D・CAD",
         "開発ツール"
-      ]
+      ],
+      "url": "https://github.com/wrong-nebula/sculta",
+      "verified": true,
+      "owner_created": "2026-02-25",
+      "contributors_sampled": 2
     },
     {
       "name": "erkamyaman/rust-anything",
-      "stars": 16303,
-      "forks": 1384,
+      "stars": 16306,
+      "forks": 1385,
       "fork_ratio": 0.085,
       "language": "Rust",
       "created": "2026-11-16",
       "description": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.",
-      "url": "https://github.com/erkamyaman/rust-anything",
-      "verified": true,
-      "owner_created": "2021-08-10",
-      "contributors_sampled": 2,
       "topics": [
         "agent-skills",
         "claude-code",
@@ -241,20 +237,20 @@
         "AIエージェント",
         "Rust移行・最適化",
         "開発ツール"
-      ]
+      ],
+      "url": "https://github.com/erkamyaman/rust-anything",
+      "verified": true,
+      "owner_created": "2021-08-10",
+      "contributors_sampled": 2
     },
     {
       "name": "microsoft/FreeHand",
-      "stars": 10817,
-      "forks": 830,
+      "stars": 10823,
+      "forks": 831,
       "fork_ratio": 0.077,
       "language": "Python",
       "created": "2026-11-17",
       "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for c",
-      "url": "https://github.com/microsoft/FreeHand",
-      "verified": true,
-      "owner_created": "2013-12-10",
-      "contributors_sampled": 2,
       "topics": [
         "agent-harness",
         "agentopt",
@@ -283,20 +279,20 @@
         "AIエージェント",
         "LLM・AI基盤",
         "開発ツール"
-      ]
+      ],
+      "url": "https://github.com/microsoft/FreeHand",
+      "verified": true,
+      "owner_created": "2013-12-10",
+      "contributors_sampled": 2
     },
     {
       "name": "tiann/iDroid",
-      "stars": 9662,
-      "forks": 1028,
+      "stars": 9681,
+      "forks": 1031,
       "fork_ratio": 0.106,
       "language": "C++",
       "created": "2026-12-09",
       "description": "Open an app. You're in iOS.",
-      "url": "https://github.com/tiann/iDroid",
-      "verified": true,
-      "owner_created": "2013-04-23",
-      "contributors_sampled": 2,
       "topics": [
         "android",
         "ios",
@@ -319,20 +315,20 @@
       "license": "GPL-3.0",
       "categories": [
         "OS・仮想化"
-      ]
+      ],
+      "url": "https://github.com/tiann/iDroid",
+      "verified": true,
+      "owner_created": "2013-04-23",
+      "contributors_sampled": 2
     },
     {
       "name": "Hut-hzf/ung220z-tool",
-      "stars": 8158,
+      "stars": 8160,
       "forks": 1718,
       "fork_ratio": 0.211,
       "language": "Python",
       "created": "2026-11-15",
       "description": "ung220z-tool 是一个针对 UNG220Z，另含中兴/烽火/华为/九联多厂商适配、固件指纹识别与分家族排障建议的一键凭据提取工具，仅限在你自己的设备上用于找回忘记的管理密码、迁移宽带配置或安全自查。",
-      "url": "https://github.com/Hut-hzf/ung220z-tool",
-      "verified": true,
-      "owner_created": "2024-12-21",
-      "contributors_sampled": 2,
       "topics": [],
       "languages": [
         {
@@ -343,7 +339,11 @@
       "license": "MIT",
       "categories": [
         "ネットワーク／要警戒"
-      ]
+      ],
+      "url": "https://github.com/Hut-hzf/ung220z-tool",
+      "verified": true,
+      "owner_created": "2024-12-21",
+      "contributors_sampled": 2
     },
     {
       "name": "EL4CTEO/fast-anything",
@@ -353,10 +353,6 @@
       "language": "Rust",
       "created": "2026-11-21",
       "description": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same.",
-      "url": "https://github.com/EL4CTEO/fast-anything",
-      "verified": true,
-      "owner_created": "2025-06-07",
-      "contributors_sampled": 2,
       "topics": [
         "agent-skills",
         "ai-agents",
@@ -386,7 +382,11 @@
         "AIエージェント",
         "Rust移行・最適化",
         "開発ツール"
-      ]
+      ],
+      "url": "https://github.com/EL4CTEO/fast-anything",
+      "verified": true,
+      "owner_created": "2025-06-07",
+      "contributors_sampled": 2
     },
     {
       "name": "pithings/unkernel",
@@ -396,10 +396,6 @@
       "language": "TypeScript",
       "created": "2026-11-12",
       "description": "A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second.",
-      "url": "https://github.com/pithings/unkernel",
-      "verified": true,
-      "owner_created": "2026-02-22",
-      "contributors_sampled": 2,
       "topics": [],
       "languages": [
         {
@@ -418,7 +414,11 @@
       "license": "GPL-2.0",
       "categories": [
         "OS・仮想化"
-      ]
+      ],
+      "url": "https://github.com/pithings/unkernel",
+      "verified": true,
+      "owner_created": "2026-02-22",
+      "contributors_sampled": 2
     },
     {
       "name": "krisgfx9/Wireless-Device-Battery-Monitor",
@@ -428,10 +428,6 @@
       "language": "C++",
       "created": "2026-11-16",
       "description": "Show the battery level of wireless mice, headsets, keyboards and controllers on the Windows 10/11 taskbar. Lightweight tray app, no vendor software needed. Supports Logitech, Razer, SteelSeries, Corsair, HyperX, Glorious",
-      "url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor",
-      "verified": true,
-      "owner_created": "2021-06-01",
-      "contributors_sampled": 2,
       "topics": [
         "krispy-tools"
       ],
@@ -452,20 +448,20 @@
       "license": "GPL-3.0",
       "categories": [
         "デスクトップアプリ"
-      ]
+      ],
+      "url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor",
+      "verified": true,
+      "owner_created": "2021-06-01",
+      "contributors_sampled": 2
     },
     {
       "name": "mxhm11cr/WSM",
-      "stars": 7178,
+      "stars": 7180,
       "forks": 465,
       "fork_ratio": 0.065,
       "language": "C++",
       "created": "2026-12-02",
       "description": "Run macOS apps on Windows in their own windows. WSM manages the runtime, with Xcode, iOS Simulator, USB device forwarding and desktop integration. macOS 27 support is experimental.",
-      "url": "https://github.com/mxhm11cr/WSM",
-      "verified": true,
-      "owner_created": "2022-02-22",
-      "contributors_sampled": 2,
       "topics": [],
       "languages": [
         {
@@ -485,7 +481,11 @@
       "categories": [
         "OS・仮想化",
         "デスクトップアプリ"
-      ]
+      ],
+      "url": "https://github.com/mxhm11cr/WSM",
+      "verified": true,
+      "owner_created": "2022-02-22",
+      "contributors_sampled": 2
     },
     {
       "name": "alesha-pro/llm.asm",
@@ -495,10 +495,6 @@
       "language": "Assembly",
       "created": "2026-11-25",
       "description": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).",
-      "url": "https://github.com/alesha-pro/llm.asm",
-      "verified": true,
-      "owner_created": "2020-07-20",
-      "contributors_sampled": 2,
       "topics": [
         "assembly",
         "avx2",
@@ -526,20 +522,20 @@
       "license": "MIT",
       "categories": [
         "LLM・AI基盤"
-      ]
+      ],
+      "url": "https://github.com/alesha-pro/llm.asm",
+      "verified": true,
+      "owner_created": "2020-07-20",
+      "contributors_sampled": 2
     },
     {
       "name": "nexu-io/opengame",
-      "stars": 6764,
+      "stars": 6765,
       "forks": 1016,
       "fork_ratio": 0.15,
       "language": "TypeScript",
       "created": "2026-11-25",
       "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram &",
-      "url": "https://github.com/nexu-io/opengame",
-      "verified": true,
-      "owner_created": "2026-02-24",
-      "contributors_sampled": 2,
       "topics": [
         "agent-skills",
         "ai-agents",
@@ -569,20 +565,20 @@
         "AIエージェント",
         "ゲーム開発",
         "3D・CAD"
-      ]
+      ],
+      "url": "https://github.com/nexu-io/opengame",
+      "verified": true,
+      "owner_created": "2026-02-24",
+      "contributors_sampled": 2
     },
     {
       "name": "AFK-surf/xnulinux",
-      "stars": 6445,
+      "stars": 6446,
       "forks": 388,
       "fork_ratio": 0.06,
       "language": "C",
       "created": "2026-11-20",
       "description": "XNU as a loadable kernel module inside Linux (macOS personality for arm64 Linux)",
-      "url": "https://github.com/AFK-surf/xnulinux",
-      "verified": true,
-      "owner_created": "2025-07-20",
-      "contributors_sampled": 2,
       "topics": [],
       "languages": [
         {
@@ -601,7 +597,11 @@
       "license": "NOASSERTION",
       "categories": [
         "OS・仮想化"
-      ]
+      ],
+      "url": "https://github.com/AFK-surf/xnulinux",
+      "verified": true,
+      "owner_created": "2025-07-20",
+      "contributors_sampled": 2
     }
   ],
   "github_filter": {
