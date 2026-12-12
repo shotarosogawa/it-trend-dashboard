@@ -110,10 +110,24 @@ def main():
                  + (f' / ライセンス {html.escape(r["license"])}' if r.get("license") else "") + "</span>"]
         if topics:
             lines.append(f'<span class="note">トピック: {topics}</span>')
-        return "<li>" + "<br>".join(lines) + "</li>"
-    repos = "".join(repo_overview(r) for r in verified_repos[:8])
-    if not repos:
-        repos = '<li>検証条件を通過したリポジトリなし（次回収集で再判定）</li>'
+        return "<br>".join(lines)
+    # One repo at a time: tab row + prev/next, so the overview column does
+    # not make the page vertically long.
+    shown_repos = verified_repos[:12]
+    if shown_repos:
+        repo_tabs = "".join(
+            f'<button class="repo-tab{" active" if i == 0 else ""}" data-i="{i}" type="button">'
+            f'{html.escape(r["name"].split("/")[-1])}</button>'
+            for i, r in enumerate(shown_repos))
+        repo_panels = "".join(
+            f'<div class="repo-panel{" active" if i == 0 else ""}" data-i="{i}">{repo_overview(r)}</div>'
+            for i, r in enumerate(shown_repos))
+        repos = (f'<div class="repo-tabs">{repo_tabs}</div>{repo_panels}'
+                 f'<div class="repo-nav"><button class="repo-prev" type="button">← 前へ</button>'
+                 f'<span class="note repo-count">1 / {len(shown_repos)}</span>'
+                 f'<button class="repo-next" type="button">次へ →</button></div>')
+    else:
+        repos = '<p class="note">検証条件を通過したリポジトリなし（次回収集で再判定）</p>'
     # Snapshot continuity: compare this radar with the previous snapshot.
     prev_snap = previous_snapshot(data["generated_at"])
     prev_radar = radar_tags(prev_snap) if prev_snap else set()
@@ -157,6 +171,12 @@ section{{margin:30px 0}}h2{{font-size:1.25rem;margin:0 0 6px}}h2 .no{{color:var(
 .tabs{{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}}
 .tab{{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-size:.95rem;cursor:pointer;font-weight:600}}
 .tab.active{{background:var(--teal);color:#fff;border-color:var(--teal)}}.panel{{display:none}}.panel.active{{display:block}}
+.repo-tabs{{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:6px}}
+.repo-tab{{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.9rem;cursor:pointer;font-weight:600;white-space:nowrap;flex:none}}
+.repo-tab.active{{background:var(--teal);color:#fff;border-color:var(--teal)}}
+.repo-panel{{display:none;line-height:1.9}}.repo-panel.active{{display:block}}
+.repo-nav{{display:flex;justify-content:space-between;align-items:center;margin-top:14px}}
+.repo-nav button{{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 16px;font-size:.92rem;cursor:pointer;font-weight:600}}
 .bar{{display:flex;align-items:center;gap:10px;margin:8px 0}}.bl{{width:108px;text-align:right;font-size:.95rem}}
 .track{{flex:1;background:#e8edf3;border-radius:999px;height:17px;overflow:hidden}}.fill{{display:block;height:100%;border-radius:999px}}
 .bv{{font-size:.95rem;min-width:64px;font-variant-numeric:tabular-nums}}
@@ -214,7 +234,7 @@ html[data-theme="dark"] .pill.amber{{background:#45300a;color:#fcd34d}}
 <div class="grid2"><div class="card"><h3 style="margin-top:0">新たに目立ち始めたタグ</h3><ul class="radar">{new_tags or '<li>該当なし</li>'}</ul></div>
 <div class="card"><h3 style="margin-top:0">急上昇タグ</h3><ul class="radar">{rising or '<li>該当なし</li>'}</ul></div></div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">前回あって今回消えたタグ</h3><p class="note">{disappeared_txt}</p></div>
-<div class="card" style="margin-top:12px"><h3 style="margin-top:0">GitHub・新規公開＆高スター（直近30日、検証条件通過分のみ）</h3><ul class="radar">{repos}</ul>
+<div class="card" style="margin-top:12px"><h3 style="margin-top:0">GitHub・新規公開＆高スター（直近30日、検証条件通過分のみ）</h3>{repos}
 <p class="note">スターは注目の指標であり採用実績ではない。新規高スターにはスター操作や、ツールを装った配布リポジトリが混ざるため、フォーク／スター比・説明文の有無・オーナーのアカウント年齢（180日以上）・コントリビューター2人以上を通過したものだけを、直接リンクなしで名前だけ表示する。気になるものは名前で検索し、内容を確認してから触ること。概要は各リポジトリの自己申告（説明文・トピック）であり、カテゴリはキーワードによる機械判定の読み補助で、実在や性能を検証したものではない。</p></div></section>
 <section id="picks"><h2><span class="no">04</span>今見るべき3つ（キュレーション層）</h2><p class="sec-lead">ごまの選定。選定理由はデータ層とレーダーに紐づけている。{picks_note}</p>{picks}</section>
 <section id="outlook"><h2><span class="no">05</span>見通し</h2><div class="card">
@@ -231,7 +251,17 @@ document.querySelectorAll('.tab').forEach(function(b){{b.addEventListener('click
 document.querySelectorAll('.tab').forEach(function(x){{x.classList.remove('active')}});
 document.querySelectorAll('.panel').forEach(function(x){{x.classList.remove('active')}});
 b.classList.add('active');document.getElementById(b.dataset.t).classList.add('active');}});}});
-
+(function(){{var tabs=document.querySelectorAll('.repo-tab'),panels=document.querySelectorAll('.repo-panel'),count=document.querySelector('.repo-count'),cur=0;
+if(!tabs.length)return;
+function show(i){{cur=(i+tabs.length)%tabs.length;
+tabs.forEach(function(x,j){{x.classList.toggle('active',j===cur)}});
+panels.forEach(function(x,j){{x.classList.toggle('active',j===cur)}});
+if(count)count.textContent=(cur+1)+' / '+tabs.length;
+tabs[cur].scrollIntoView({{block:'nearest',inline:'nearest'}});}}
+tabs.forEach(function(b,i){{b.addEventListener('click',function(){{show(i)}})}});
+var prev=document.querySelector('.repo-prev'),next=document.querySelector('.repo-next');
+if(prev)prev.addEventListener('click',function(){{show(cur-1)}});
+if(next)next.addEventListener('click',function(){{show(cur+1)}});}})();
 </script></body></html>"""
     theme_js = "<script>(function(){var r=document.documentElement;var s=null;try{s=localStorage.getItem('theme')}catch(e){}var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;function a(){r.dataset.theme=d?'dark':'light';document.getElementById('themeBtn').textContent=d?'ライトモード':'ダークモード';}document.getElementById('themeBtn').addEventListener('click',function(){d=!d;try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}a();});a();})();</script>"
     page = page.replace("</body></html>", theme_js + "</body></html>")
