@@ -159,7 +159,7 @@
   "github_new_hot_repos": [
     {
       "name": "wrong-nebula/sculta",
-      "stars": 19031,
+      "stars": 19037,
       "forks": 1502,
       "fork_ratio": 0.079,
       "language": "Rust",
@@ -287,9 +287,9 @@
     },
     {
       "name": "tiann/iDroid",
-      "stars": 9682,
-      "forks": 1031,
-      "fork_ratio": 0.106,
+      "stars": 9684,
+      "forks": 1032,
+      "fork_ratio": 0.107,
       "language": "C++",
       "created": "2026-12-09",
       "description": "Open an app. You're in iOS.",
@@ -323,7 +323,7 @@
     },
     {
       "name": "Hut-hzf/ung220z-tool",
-      "stars": 8160,
+      "stars": 8161,
       "forks": 1718,
       "fork_ratio": 0.211,
       "language": "Python",
@@ -422,7 +422,7 @@
     },
     {
       "name": "krisgfx9/Wireless-Device-Battery-Monitor",
-      "stars": 7208,
+      "stars": 7207,
       "forks": 606,
       "fork_ratio": 0.084,
       "language": "C++",
@@ -456,7 +456,7 @@
     },
     {
       "name": "mxhm11cr/WSM",
-      "stars": 7181,
+      "stars": 7182,
       "forks": 465,
       "fork_ratio": 0.065,
       "language": "C++",
@@ -573,7 +573,7 @@
     },
     {
       "name": "AFK-surf/xnulinux",
-      "stars": 6446,
+      "stars": 6447,
       "forks": 388,
       "fork_ratio": 0.06,
       "language": "C",
