@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-13",
+  "generated_at": "2026-12-12",
   "qiita_counts_rolling_28d": {
-    "Python": 2017,
-    "生成AI": 1493,
-    "AI": 2685,
-    "TypeScript": 427,
-    "JavaScript": 726,
-    "Java": 296,
-    "Go": 123,
-    "Rust": 253,
-    "React": 125,
-    "AWS": 1131,
-    "Kubernetes": 99,
-    "Flutter": 67,
-    "C#": 199,
-    "PHP": 204,
-    "Ruby": 65
+    "Python": 2061,
+    "生成AI": 1539,
+    "AI": 2749,
+    "TypeScript": 444,
+    "JavaScript": 755,
+    "Java": 303,
+    "Go": 125,
+    "Rust": 255,
+    "React": 131,
+    "AWS": 1160,
+    "Kubernetes": 100,
+    "Flutter": 69,
+    "C#": 204,
+    "PHP": 209,
+    "Ruby": 64
   },
   "qiita_window": {
     "recent_days": 14,
@@ -24,79 +24,93 @@
     "recent_stats": {
       "days_requested": 14,
       "days_succeeded": 14,
-      "items_sampled": 1352,
+      "items_sampled": 1400,
       "per_day_cap": 100,
-      "start": "2026-11-30",
-      "end_exclusive": "2026-12-14"
+      "start": "2026-11-29",
+      "end_exclusive": "2026-12-13"
     },
     "prev_stats": {
       "days_requested": 14,
       "days_succeeded": 14,
       "items_sampled": 1400,
       "per_day_cap": 100,
-      "start": "2026-11-16",
-      "end_exclusive": "2026-11-30"
+      "start": "2026-11-15",
+      "end_exclusive": "2026-11-29"
     },
     "sample_recent_tags": {
-      "AI": 150,
-      "Python": 143,
-      "ClaudeCode": 97,
-      "個人開発": 87,
-      "生成AI": 86,
-      "AIエージェント": 83,
-      "AWS": 78,
-      "LLM": 70,
-      "Security": 67,
-      "初心者": 67,
-      "JavaScript": 52,
-      "TypeScript": 41,
-      "MCP": 40,
+      "AI": 153,
+      "Python": 145,
+      "ClaudeCode": 102,
+      "個人開発": 93,
+      "生成AI": 90,
+      "AIエージェント": 90,
+      "AWS": 88,
+      "初心者": 72,
+      "Security": 70,
+      "LLM": 64,
+      "JavaScript": 53,
+      "TypeScript": 43,
+      "MCP": 39,
       "Claude": 33,
       "AI駆動開発": 30,
-      "ポエム": 28,
-      "API": 28,
+      "ポエム": 27,
       "Java": 27,
+      "API": 27,
       "GoogleCloud": 27,
       "AdventCalendar2026": 25,
       "Gemini": 23,
-      "GitHub": 22,
-      "Linux": 19,
+      "GitHub": 21,
+      "Linux": 20,
+      "Antigravity": 20,
       "Node.js": 19,
-      "Antigravity": 18,
-      "Rust": 18,
-      "Git": 18,
+      "Git": 19,
+      "GitHubActions": 18,
+      "数学": 18,
+      "Windows": 18,
+      "機械学習": 18,
       "PHP": 18,
+      "Rust": 18,
       "テスト": 18,
-      "数学": 17,
+      "勉強会": 17,
       "ローカルLLM": 17,
-      "GitHubActions": 17,
-      "アーキテクチャ": 17,
-      "Docker": 16,
-      "機械学習": 16,
-      "設計": 15,
-      "Windows": 15,
+      "競技プログラミング": 16,
+      "Docker": 15,
+      "AtCoder": 14,
+      "ChatGPT": 14,
+      "コミュニティ": 14,
       "アルゴリズム": 14,
-      "競技プログラミング": 14,
       "自動化": 14,
-      "ChatGPT": 13,
+      "Android": 13,
+      "Azure": 13,
+      "データ分析": 13,
+      "設計": 13,
       "codex": 13,
-      "SQL": 13,
-      "業務効率化": 13,
       "cloudflare": 13,
-      "AtCoder": 12,
-      "PowerShell": 12,
-      "Azure": 12,
-      "データ分析": 12,
-      "AdventCalendar": 12
+      "Muse": 12,
+      "PowerShell": 12
     }
   },
   "emerging_tags_rising": [
     {
-      "tag": "Antigravity",
-      "recent": 18,
+      "tag": "競技プログラミング",
+      "recent": 16,
       "prev": 4,
-      "ratio": 4.5,
-      "authors": 7
+      "ratio": 4.0,
+      "authors": 9
+    },
+    {
+      "tag": "oci",
+      "recent": 12,
+      "prev": 3,
+      "ratio": 4.0,
+      "authors": 6
+    },
+    {
+      "tag": "AtCoder",
+      "recent": 14,
+      "prev": 4,
+      "ratio": 3.5,
+      "authors": 9
     },
     {
       "tag": "copilot",
@@ -113,20 +127,6 @@
       "authors": 5
     },
     {
-      "tag": "競技プログラミング",
-      "recent": 14,
-      "prev": 5,
-      "ratio": 2.8,
-      "authors": 8
-    },
-    {
-      "tag": "oci",
-      "recent": 11,
-      "prev": 4,
-      "ratio": 2.8,
-      "authors": 6
-    },
-    {
       "tag": "GoogleCloud",
       "recent": 27,
       "prev": 11,
@@ -134,17 +134,17 @@
       "authors": 16
     },
     {
-      "tag": "AtCoder",
-      "recent": 12,
-      "prev": 5,
-      "ratio": 2.4,
-      "authors": 8
+      "tag": "M5stack",
+      "recent": 10,
+      "prev": 4,
+      "ratio": 2.5,
+      "authors": 5
     },
     {
       "tag": "業務効率化",
-      "recent": 13,
+      "recent": 12,
       "prev": 6,
-      "ratio": 2.2,
+      "ratio": 2.0,
       "authors": 5
     },
     {
@@ -159,7 +159,7 @@
   "github_new_hot_repos": [
     {
       "name": "wrong-nebula/sculta",
-      "stars": 19016,
+      "stars": 19023,
       "forks": 1501,
       "fork_ratio": 0.079,
       "language": "Rust",
@@ -172,7 +172,7 @@
     },
     {
       "name": "erkamyaman/rust-anything",
-      "stars": 16302,
+      "stars": 16303,
       "forks": 1384,
       "fork_ratio": 0.085,
       "language": "Rust",
@@ -198,7 +198,7 @@
     },
     {
       "name": "tiann/iDroid",
-      "stars": 9655,
+      "stars": 9662,
       "forks": 1028,
       "fork_ratio": 0.106,
       "language": "C++",
@@ -211,7 +211,7 @@
     },
     {
       "name": "Hut-hzf/ung220z-tool",
-      "stars": 8157,
+      "stars": 8158,
       "forks": 1718,
       "fork_ratio": 0.211,
       "language": "Python",
@@ -233,6 +233,19 @@
       "url": "https://github.com/EL4CTEO/fast-anything",
       "verified": true,
       "owner_created": "2025-06-07",
+      "contributors_sampled": 2
+    },
+    {
+      "name": "pithings/unkernel",
+      "stars": 7308,
+      "forks": 580,
+      "fork_ratio": 0.079,
+      "language": "TypeScript",
+      "created": "2026-11-12",
+      "description": "A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second.",
+      "url": "https://github.com/pithings/unkernel",
+      "verified": true,
+      "owner_created": "2026-02-22",
       "contributors_sampled": 2
     },
     {
@@ -298,19 +311,6 @@
       "url": "https://github.com/AFK-surf/xnulinux",
       "verified": true,
       "owner_created": "2025-07-20",
-      "contributors_sampled": 2
-    },
-    {
-      "name": "HKUDS/Game-Anything",
-      "stars": 6434,
-      "forks": 601,
-      "fork_ratio": 0.093,
-      "language": "JavaScript",
-      "created": "2026-12-06",
-      "description": "Game-Anything: Play Games. Learn Anything",
-      "url": "https://github.com/HKUDS/Game-Anything",
-      "verified": true,
-      "owner_created": "2022-11-14",
       "contributors_sampled": 2
     }
   ],
