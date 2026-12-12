@@ -3,9 +3,11 @@
 light-gray bg, white rounded cards, teal accent, hero + 2-layer boxes, KPI x3,
 tabbed bar charts, cross table, radar, numbered curation, outlook flow, sources.
 Readability: base 16px, notes >=13.5px, darker muted text, sticky TOC nav.
-Data is injected from data/data.json + data/manual_market.json only.
+Data is injected from data/data.json + data/manual_market.json + data/picks.json.
+LAPRAS values are an index (2024-05 = 100), never a growth percentage:
+473 means 4.73x the base month (+373%), and is displayed that way.
 """
-import json, os, html
+import json, os, html, glob, datetime
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 def load(p):
     with open(os.path.join(ROOT, p), encoding="utf-8") as f: return json.load(f)
@@ -16,25 +18,59 @@ def bars(d, color, suffix=""):
     for k, v in sorted(d.items(), key=lambda x: -x[1]):
         out.append(f'<div class="bar"><span class="bl">{html.escape(str(k))}</span><span class="track"><span class="fill" style="width:{max(3, round(v/mx*100,1))}%;background:{color}"></span></span><span class="bv">{v:,}{suffix}</span></div>')
     return "\n".join(out)
-PICKS = [
- ("Python × FastAPI × 生成AI/RAG", "高", "Qiitaで生成AI・Pythonの記事が厚く、求人伸びはPython +248%・FastAPI +473%（LAPRAS）。関心と求人が同じ方向を向いている。", "RAG／AIエージェント実装の需要は当面拡大。次は評価設計までできる人が差別化点になる。"),
- ("Java × Spring Boot × クラウド", "高", "Java +224%・Spring Boot +410%（LAPRAS）。基幹系の更新とクラウド移行という実需が土台にある伸び。", "急騰型ではないが底堅い。AWSとIaCを足した人材の単価帯が上がりやすい。"),
- ("Flutter / Dart", "中", "Dart +269%（LAPRAS）。モバイルは供給が少なく、Kotlin/Swiftもスキル需要指数の上位にいる。", "クロスプラットフォーム化の追い風。供給が増える前に先行できれば優位が作れる。"),
-]
+def index_fmt(v):
+    """LAPRAS index (base month = 100) as '指数473（4.73倍）'."""
+    return "—" if v is None else f"指数{v}（{v/100:.2f}倍）"
+def radar_tags(d):
+    return {t["tag"] for t in d.get("emerging_tags_new", []) + d.get("emerging_tags_rising", [])}
+def previous_snapshot(generated_at):
+    """Latest snapshot strictly older than the current data, or None."""
+    best = None
+    for path in sorted(glob.glob(os.path.join(ROOT, "data", "snapshots", "*.json"))):
+        try:
+            with open(path, encoding="utf-8") as f: snap = json.load(f)
+        except Exception:
+            continue
+        date = snap.get("generated_at", "")
+        if date and date < generated_at and (best is None or date > best.get("generated_at", "")):
+            best = snap
+    return best
 def main():
     data = load("data/data.json"); market = load("data/manual_market.json")
-    lap = market["snapshots"][0]; doda = market["snapshots"][1]["values"]
-    qiita = data.get("qiita_counts_since_month_start", {})
+    picks_doc = load("data/picks.json")
+    lap = market["snapshots"][0]
+    # Rolling 28-day counts are the current format; fall back to the legacy
+    # month-to-date key only for old data files, with a matching label.
+    if "qiita_counts_rolling_28d" in data:
+        qiita = data["qiita_counts_rolling_28d"]; qiita_label = "直近28日"; qiita_note = "Qiita API、直近28日のタグ別記事数（total-count）"
+    else:
+        qiita = data.get("qiita_counts_since_month_start", {}); qiita_label = "今月"; qiita_note = "Qiita API、今月1日以降のタグ別記事数（total-count、旧形式）"
     top_q = max(qiita.items(), key=lambda x: x[1]) if qiita else ("-", 0)
     top_fw = max(lap["frameworks"].items(), key=lambda x: x[1])
-    doda_v = list(doda.values())[0]
-    picks = "".join(f'''<article class="pick"><div class="pick-head"><span class="num">{i+1}</span><h3>{html.escape(t)}</h3><span class="pill">確からしさ: {c}</span></div><p><strong>根拠</strong>　{html.escape(b)}</p><p><strong>見通し</strong>　{html.escape(o)}</p></article>''' for i, (t, c, b, o) in enumerate(PICKS))
-    cross_rows = ""
-    cross_map = [("Python", qiita.get("Python"), lap["languages"].get("Python")), ("TypeScript", qiita.get("TypeScript"), lap["languages"].get("TypeScript")), ("Java", qiita.get("Java"), lap["languages"].get("Java")), ("C#", qiita.get("C#"), lap["languages"].get("C#")), ("Go", qiita.get("Go"), None), ("Rust", qiita.get("Rust"), None), ("Flutter", qiita.get("Flutter"), lap["languages"].get("Dart"))]
-    for name, interest, demand in cross_map:
-        cross_rows += f'<tr><th>{html.escape(name)}</th><td>{interest:,}件</td><td>{("+" + str(demand) + "%") if demand else "—"}</td></tr>' if interest is not None else ""
-    # --- 求人需要の下落（doda職種別、前年同月比） ---
+    # doda KPI comes from the occupation time series (latest month), never
+    # from dict ordering or a hard-coded month label.
     doda_occ = market.get("doda_occupation_ratios", {})
+    doda_v, doda_month_label = "-", ""
+    if doda_occ:
+        latest_month = sorted(doda_occ["monthly"].keys())[-1]
+        occ_idx = doda_occ["occupations"].index("エンジニア（IT・通信）")
+        doda_v = doda_occ["monthly"][latest_month][occ_idx]
+        doda_month_label = f"{latest_month[:4]}年{int(latest_month[5:7])}月"
+    picks = "".join(f'''<article class="pick"><div class="pick-head"><span class="num">{i+1}</span><h3>{html.escape(p["title"])}</h3><span class="pill">確からしさ: {html.escape(p["confidence"])}</span></div><p><strong>根拠</strong>　{html.escape(p["basis"])}</p><p><strong>見通し</strong>　{html.escape(p["outlook"])}</p></article>''' for i, p in enumerate(picks_doc["picks"]))
+    picks_stale = ""
+    try:
+        age = (datetime.date.fromisoformat(data["generated_at"]) - datetime.date.fromisoformat(picks_doc["updated"])).days
+        if age > 28:
+            picks_stale = f"最終更新から{age}日経過しているため、根拠の数値が古くなっている可能性がある。"
+    except Exception:
+        pass
+    picks_note = f"キュレーションは手動更新（最終更新 {picks_doc['updated']}）で、週次収集では自動更新されない。{picks_stale}"
+    cross_rows = ""
+    cross_map = [("Python", qiita.get("Python"), lap["languages"].get("Python")), ("TypeScript", qiita.get("TypeScript"), lap["languages"].get("TypeScript")), ("Java", qiita.get("Java"), lap["languages"].get("Java")), ("C#", qiita.get("C#"), lap["languages"].get("C#")), ("Go", qiita.get("Go"), lap["languages"].get("Go")), ("Rust", qiita.get("Rust"), lap["languages"].get("Rust")), ("Flutter", qiita.get("Flutter"), lap["languages"].get("Dart"))]
+    for name, interest, demand in cross_map:
+        interest_txt = f"{interest:,}件" if interest is not None else "—"
+        cross_rows += f'<tr><th>{html.escape(name)}</th><td>{interest_txt}</td><td>{index_fmt(demand)}</td></tr>'
+    # --- 求人需要の下落（doda職種別、前年同月比） ---
     decline_rows = ""; decline_note = ""
     if doda_occ:
         months = sorted(doda_occ["monthly"].keys())
@@ -59,10 +95,35 @@ def main():
                 judge, rtxt = "上昇", f"{ratio:.0f}%"
             style = ' style="color:#b91c1c;font-weight:700"' if judge == "下落" else ""
             decline_rows += f'<tr><th>{html.escape(occ)}</th><td>{cur:.2f}倍</td><td>{(f"{prev:.2f}倍") if prev else "—"}</td><td{style}>{rtxt}</td><td{style}>{judge}</td></tr>'
-        decline_note = f'出典: {html.escape(doda_occ["source"])}（取得 {doda_occ["retrieved"]}）。{html.escape(doda_occ["definition"])} 最新月 {ly}年{lm}月と前年同月の比較。下落は前年同月比95%未満、横ばいは95〜105%、上昇は105%超として機械的に判定した参考表示であり、需要水準そのもの（倍率の高低）とは別に読む。'
-    repos = "".join(f'<li><a href="{html.escape(r["url"])}">{html.escape(r["name"])}</a> <span class="pill amber">★{r["stars"]:,}</span><br><span class="note">{html.escape(r["language"] or "-")} / {r["created"]} — {html.escape(r["description"])}</span></li>' for r in data.get("github_new_hot_repos", [])[:8])
-    new_tags = "".join(f'<li><strong>{html.escape(t["tag"])}</strong><br><span class="note">直近サンプル {t["recent"]}件・前期間に出現なし</span></li>' for t in data.get("emerging_tags_new", []))
-    rising = "".join(f'<li><strong>{html.escape(t["tag"])}</strong><br><span class="note">{t["prev"]}→{t["recent"]}件（{t["ratio"]}倍）</span></li>' for t in data.get("emerging_tags_rising", []))
+        decline_note = f'出典: {html.escape(doda_occ["source"])}（取得 {doda_occ["retrieved"]}）。{html.escape(doda_occ["definition"])} 最新月 {ly}年{lm}月と前年同月の比較。下落は前年同月比95%未満、横ばいは95〜105%、上昇は105%超として機械的に判定した参考表示であり、需要水準そのもの（倍率の高低）とは別に読む。なお求人倍率は求人数÷転職希望者数なので、下落は求人の減少だけでなく転職希望者の増加でも起こる。'
+    # Only verified repos are shown, and never as direct links: new high-star
+    # repos include star-farmed / tool-disguised distribution repos.
+    verified_repos = [r for r in data.get("github_new_hot_repos", []) if r.get("verified")]
+    repos = "".join(f'<li><strong>{html.escape(r["name"])}</strong> <span class="pill amber">★{r["stars"]:,}</span> <span class="pill">検証条件通過</span><br><span class="note">{html.escape(r["language"] or "-")} / {r["created"]} / フォーク {r["forks"]:,} — {html.escape(r["description"])}</span></li>' for r in verified_repos[:8])
+    if not repos:
+        repos = '<li>検証条件を通過したリポジトリなし（次回収集で再判定）</li>'
+    # Snapshot continuity: compare this radar with the previous snapshot.
+    prev_snap = previous_snapshot(data["generated_at"])
+    prev_radar = radar_tags(prev_snap) if prev_snap else set()
+    def continuity(tag):
+        if not prev_snap: return ""
+        return f'・前回（{prev_snap["generated_at"]}）から継続' if tag in prev_radar else '・今回新たに出現'
+    def authors_txt(t):
+        return f'・{t["authors"]}人' if t.get("authors") is not None else ""
+    new_tags = "".join(f'<li><strong>{html.escape(t["tag"])}</strong><br><span class="note">直近14日サンプル {t["recent"]}件{authors_txt(t)}・前の14日に出現なし{continuity(t["tag"])}</span></li>' for t in data.get("emerging_tags_new", []))
+    rising = "".join(f'<li><strong>{html.escape(t["tag"])}</strong><br><span class="note">前の14日 {t["prev"]}件→直近14日 {t["recent"]}件（{t["ratio"]}倍）{authors_txt(t)}{continuity(t["tag"])}</span></li>' for t in data.get("emerging_tags_rising", []))
+    disappeared = sorted(prev_radar - radar_tags(data)) if prev_snap else []
+    disappeared_txt = ("、".join(html.escape(t) for t in disappeared)
+                       if disappeared else "なし")
+    radar_lead = ("新しく出てきたもの・急に注目が集まったものの「候補」。直近14日とその前の14日を、日ごとに均等にサンプリングして比べている。著者3人未満のタグと季節タグ（AdventCalendar等）は除外した。"
+                  + (f"前回スナップショット（{prev_snap['generated_at']}）との比較で「継続／今回新たに出現」を付け、前回あって今回消えたタグは下に示す。" if prev_snap else "比較できる前回スナップショットがまだないため、出現と断定せず要観測として扱う。")
+                  + ("前回分は旧方式（サンプリングとしきい値が異なる）で収集されているため、消えたタグには方式変更の影響も含まれる。" if prev_snap and not prev_snap.get("qiita_window", {}).get("recent_stats") else ""))
+    window = data.get("qiita_window", {})
+    sampling_note = ""
+    if window.get("recent_stats"):
+        rs, ps = window["recent_stats"], window["prev_stats"]
+        sampling_note = (f"サンプリング実績: 直近14日 {rs['days_succeeded']}/{rs['days_requested']}日・{rs['items_sampled']}件、"
+                         f"前の14日 {ps['days_succeeded']}/{ps['days_requested']}日・{ps['items_sampled']}件（各日最新100件まで）。")
     page = f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IT技術トレンド・ダッシュボード</title><style>
 :root{{--ink:#16233a;--mut:#475569;--line:#dde4ee;--bg:#eef2f6;--card:#fff;--teal:#0f766e;--teal2:#14b8a6;--amber:#b45309;--violet:#6d28d9;--blue:#1d4ed8}}
@@ -120,36 +181,37 @@ html[data-theme="dark"] .pill.amber{{background:#45300a;color:#fcd34d}}
 <nav class="toc"><div class="wrap"><a href="#data">データ層</a><a href="#decline">求人需要の下落</a><a href="#radar">新規出現レーダー</a><a href="#picks">今見るべき3つ</a><a href="#outlook">見通し</a><a href="#sources">出典・限界</a><button class="theme-btn" id="themeBtn" type="button">🌙 ダーク</button></div></nav>
 <main class="wrap">
 <div class="kpis">
-<div class="kpi"><span class="kv">{top_q[1]:,}件</span><span class="kl">Qiita 今月最多タグ「{html.escape(str(top_q[0]))}」の記事数（関心）</span></div>
-<div class="kpi"><span class="kv">+{top_fw[1]}%</span><span class="kl">求人伸び最大のフレームワーク「{html.escape(top_fw[0])}」（LAPRAS、2024年5月→2026年5月）</span></div>
-<div class="kpi"><span class="kv">{doda_v}倍</span><span class="kl">エンジニア（IT・通信）の転職求人倍率（doda、2026年10月）</span></div></div>
-<section id="data"><h2><span class="no">01</span>データ層</h2><p class="sec-lead">指標ごとに「何を数えているか」を分けて読む。記事数＝関心、求人伸び＝雇用側の表明であり、どちらも実務利用数そのものではない。</p>
+<div class="kpi"><span class="kv">{top_q[1]:,}件</span><span class="kl">Qiita {qiita_label}最多タグ「{html.escape(str(top_q[0]))}」の記事数（関心）</span></div>
+<div class="kpi"><span class="kv">{top_fw[1]/100:.2f}倍</span><span class="kl">求人数の指数が最大のフレームワーク「{html.escape(top_fw[0])}」指数{top_fw[1]}（LAPRAS、2024年5月=100→2026年5月）</span></div>
+<div class="kpi"><span class="kv">{doda_v}倍</span><span class="kl">エンジニア（IT・通信）の転職求人倍率（doda、{doda_month_label}）</span></div></div>
+<section id="data"><h2><span class="no">01</span>データ層</h2><p class="sec-lead">指標ごとに「何を数えているか」を分けて読む。記事数＝関心、求人数の指数＝雇用側の表明であり、どちらも実務利用数そのものではない。</p>
 <div class="card"><div class="tabs">
-<button class="tab active" data-t="p1">国内の関心（Qiita）</button><button class="tab" data-t="p2">求人需要の伸び・言語</button><button class="tab" data-t="p3">求人需要の伸び・FW</button></div>
-<div class="panel active" id="p1">{bars(qiita, '#0f766e')}<p class="note">出典: Qiita API、今月1日以降のタグ別記事数（total-count）。取得日 {data['generated_at']}。</p></div>
-<div class="panel" id="p2">{bars(lap['languages'], '#1d4ed8', '%')}<p class="note">出典: {html.escape(lap['source'])}。伸び率は相対比であり絶対件数ではない。</p></div>
-<div class="panel" id="p3">{bars(lap['frameworks'], '#6d28d9', '%')}</div></div>
+<button class="tab active" data-t="p1">国内の関心（Qiita）</button><button class="tab" data-t="p2">求人数の指数・言語</button><button class="tab" data-t="p3">求人数の指数・FW</button></div>
+<div class="panel active" id="p1">{bars(qiita, '#0f766e')}<p class="note">出典: {qiita_note}。取得日 {data['generated_at']}。「AI」と「生成AI」のように重なるタグは同じ記事が両方に数えられるため、合計や単純な大小比較はできない。</p></div>
+<div class="panel" id="p2">{bars(lap['languages'], '#1d4ed8')}<p class="note">出典: {html.escape(lap['source'])}。値は2024年5月を100とした指数であり、伸び率（%）ではない。指数248は2.48倍（+148%）を意味する。絶対件数でもない。</p></div>
+<div class="panel" id="p3">{bars(lap['frameworks'], '#6d28d9')}<p class="note">値は2024年5月を100とした指数。指数473は4.73倍（+373%）を意味する。</p></div></div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">関心 × 需要の横断表</h3>
-<table class="cross"><thead><tr><th>技術</th><th>Qiita記事数（今月）</th><th>求人伸び（LAPRAS）</th></tr></thead><tbody>{cross_rows}</tbody></table>
+<table class="cross"><thead><tr><th>技術</th><th>Qiita記事数（{qiita_label}）</th><th>求人数の指数（LAPRAS、2024年5月=100）</th></tr></thead><tbody>{cross_rows}</tbody></table>
 <p class="note">母集団も時期も異なる指標の併記であり、単純な換算はできない。方向が一致するかを見るための表。</p></div></section>
-<section id="decline"><h2><span class="no">02</span>求人需要の下落（落ち目集計）</h2><p class="sec-lead">伸びている技術だけでなく、需要が減っている職種も別で集計する。スキル単位の求人伸び（LAPRAS）は対象12言語・11フレームワークの全項目が100%超で、減ったスキルはこの材料からは拾えないため、職種レベルの求人倍率の前年同月比を主材料にする。</p>
+<section id="decline"><h2><span class="no">02</span>求人需要の下落（落ち目集計）</h2><p class="sec-lead">伸びている技術だけでなく、需要が減っている職種も別で集計する。スキル単位の求人数の指数（LAPRAS）は対象12言語・11フレームワークの全項目が指数100超で、減ったスキルはこの材料からは拾えないため、職種レベルの求人倍率の前年同月比を主材料にする。</p>
 <div class="card"><h3 style="margin-top:0">職種別 転職求人倍率と前年同月比（下落順）</h3>
 <table class="cross"><thead><tr><th>職種</th><th>最新月</th><th>前年同月</th><th>前年同月比</th><th>判定</th></tr></thead><tbody>{decline_rows or '<tr><td>データなし</td></tr>'}</tbody></table>
 <p class="note">{decline_note}</p>
 <p class="note">スキルレベルの補助シグナル（Qiita記事数・GitHub活動量の冷え込み）はスナップショット蓄積中であり、判定できる蓄積量になるまで表示しない。求人需要そのものとは言い切れない指標のため、別枠で扱う。</p></div></section>
-<section id="radar"><h2><span class="no">03</span>新規出現レーダー</h2><p class="sec-lead">新しく出てきたもの・急に注目が集まったものの「候補」。初回スナップショットでは前回比較が限られるため、出現と断定せず要観測として扱う。</p>
+<section id="radar"><h2><span class="no">03</span>新規出現レーダー</h2><p class="sec-lead">{radar_lead}</p><p class="note">{sampling_note}</p>
 <div class="grid2"><div class="card"><h3 style="margin-top:0">新たに目立ち始めたタグ</h3><ul class="radar">{new_tags or '<li>該当なし</li>'}</ul></div>
 <div class="card"><h3 style="margin-top:0">急上昇タグ</h3><ul class="radar">{rising or '<li>該当なし</li>'}</ul></div></div>
-<div class="card" style="margin-top:12px"><h3 style="margin-top:0">GitHub・新規公開＆高スター（直近30日）</h3><ul class="radar">{repos or '<li>該当なし</li>'}</ul>
-<p class="note">スターは注目の指標であり採用実績ではない。新規高スターにはスター操作が疑われるものも混ざるため、裏付けが取れるまでは候補止まりとする。</p></div></section>
-<section id="picks"><h2><span class="no">04</span>今見るべき3つ（キュレーション層）</h2><p class="sec-lead">ごまの選定。選定理由はデータ層とレーダーに紐づけている。</p>{picks}</section>
+<div class="card" style="margin-top:12px"><h3 style="margin-top:0">前回あって今回消えたタグ</h3><p class="note">{disappeared_txt}</p></div>
+<div class="card" style="margin-top:12px"><h3 style="margin-top:0">GitHub・新規公開＆高スター（直近30日、検証条件通過分のみ）</h3><ul class="radar">{repos}</ul>
+<p class="note">スターは注目の指標であり採用実績ではない。新規高スターにはスター操作や、ツールを装った配布リポジトリが混ざるため、フォーク／スター比・説明文の有無・オーナーのアカウント年齢（180日以上）・コントリビューター2人以上を通過したものだけを、直接リンクなしで名前だけ表示する。気になるものは名前で検索し、内容を確認してから触ること。</p></div></section>
+<section id="picks"><h2><span class="no">04</span>今見るべき3つ（キュレーション層）</h2><p class="sec-lead">ごまの選定。選定理由はデータ層とレーダーに紐づけている。{picks_note}</p>{picks}</section>
 <section id="outlook"><h2><span class="no">05</span>見通し</h2><div class="card">
 <div class="flow"><span class="step">話題化（記事）</span><span class="arrow">→</span><span class="step">利用（DL・依存）</span><span class="arrow">→</span><span class="step">開発の定着</span><span class="arrow">→</span><span class="step">求人化</span></div>
 <p>技術はこの順に遅れて現れることが多い。いま記事だけが伸びている技術は「先行指標」、求人にまで到達した技術は「実需化」と読む。単一指標で将来を断定せず、段階の進み具合で見通しを立てる。</p></div></section>
 </main>
 <footer id="sources"><div class="wrap">
 <p><strong>出典・限界</strong></p>
-<p>Qiita API（タグ別記事数、{data['generated_at']}取得）／ GitHub Search API（新規リポジトリ）／ LAPRAS求人需要動向（{html.escape(lap['source'])}、取得 {lap['retrieved']}、手動スナップショット）／ doda転職求人倍率レポート（2026年10月、取得 {lap['retrieved']}）。</p>
+<p>Qiita API（タグ別記事数、{data['generated_at']}取得）／ GitHub Search API（新規リポジトリ、検証条件通過分のみ表示）／ LAPRAS求人需要動向（{html.escape(lap['source'])}、取得 {lap['retrieved']}、手動スナップショット）／ doda転職求人倍率レポート（最新月 {doda_month_label}、取得 {doda_occ.get('retrieved','-')}）。</p>
 <p>本ページは動向把握を目的とし、厳密な市場推計ではない。各指標の母集団は媒体ごとに異なり、水準の単純比較はできない。求人データは公開集計のみを用い、自動収集は行っていない。</p>
 </div></footer>
 <script>

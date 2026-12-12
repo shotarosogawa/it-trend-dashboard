@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Logic tests for collect.py / build_site.py helpers (no network)."""
+import collections
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+import build_site  # noqa: E402
+import collect  # noqa: E402
+
+
+class TestIndexFmt(unittest.TestCase):
+    def test_index_is_not_a_percentage(self):
+        self.assertEqual(build_site.index_fmt(473), "指数473（4.73倍）")
+        self.assertEqual(build_site.index_fmt(248), "指数248（2.48倍）")
+        self.assertEqual(build_site.index_fmt(0), "指数0（0.00倍）")
+        self.assertEqual(build_site.index_fmt(None), "—")
+
+
+class TestEmergingSelection(unittest.TestCase):
+    def test_single_author_series_is_excluded(self):
+        recent = collections.Counter({"建築設計": 18, "新技術": 9})
+        authors = {"建築設計": {"one-person"},
+                   "新技術": {"a", "b", "c"}}
+        _rising, new = collect.select_emerging(recent, authors, collections.Counter())
+        self.assertEqual([t["tag"] for t in new], ["新技術"])
+
+    def test_seasonal_tag_is_excluded(self):
+        recent = collections.Counter({"AdventCalendar2026": 30})
+        authors = {"AdventCalendar2026": {f"u{i}" for i in range(20)}}
+        _rising, new = collect.select_emerging(recent, authors, collections.Counter())
+        self.assertEqual(new, [])
+
+    def test_rising_needs_count_prev_and_ratio(self):
+        recent = collections.Counter({"環境構築": 11, "本物": 20, "小さい": 6})
+        authors = {t: {"a", "b", "c"} for t in recent}
+        prev = collections.Counter({"環境構築": 1, "本物": 5, "小さい": 1})
+        rising, _new = collect.select_emerging(recent, authors, prev)
+        self.assertEqual([t["tag"] for t in rising], ["本物"])
+
+
+class TestRepoFilter(unittest.TestCase):
+    def repo(self, **kw):
+        base = {"stargazers_count": 1000, "forks_count": 100,
+                "description": "a tool", "archived": False, "disabled": False}
+        base.update(kw)
+        return base
+
+    def test_low_fork_ratio_excluded(self):
+        ok, reason = collect.basic_repo_filter(self.repo(forks_count=5))
+        self.assertFalse(ok)
+        self.assertEqual(reason, "low_fork_ratio")
+
+    def test_no_description_excluded(self):
+        ok, reason = collect.basic_repo_filter(self.repo(description=""))
+        self.assertFalse(ok)
+        self.assertEqual(reason, "no_description")
+
+    def test_normal_repo_passes(self):
+        ok, _ = collect.basic_repo_filter(self.repo())
+        self.assertTrue(ok)
+
+
+if __name__ == "__main__":
+    unittest.main()

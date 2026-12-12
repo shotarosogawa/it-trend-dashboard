@@ -15,6 +15,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python scripts/collect.py
+        env:
+          # Raises GitHub API limits for repo verification (owner age /
+          # contributors). Read-only use; no repo writes with this token.
+          GITHUB_TOKEN: ${{ github.token }}
       - run: python scripts/build_site.py
       - name: Commit data snapshot
         run: |
