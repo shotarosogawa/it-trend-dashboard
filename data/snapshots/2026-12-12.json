@@ -159,8 +159,8 @@
   "github_new_hot_repos": [
     {
       "name": "wrong-nebula/sculta",
-      "stars": 19037,
-      "forks": 1502,
+      "stars": 19043,
+      "forks": 1505,
       "fork_ratio": 0.079,
       "language": "Rust",
       "created": "2026-12-02",
@@ -182,7 +182,7 @@
         },
         {
           "name": "Python",
-          "pct": 25
+          "pct": 24
         },
         {
           "name": "JavaScript",
@@ -245,8 +245,8 @@
     },
     {
       "name": "microsoft/FreeHand",
-      "stars": 10824,
-      "forks": 831,
+      "stars": 10829,
+      "forks": 832,
       "fork_ratio": 0.077,
       "language": "Python",
       "created": "2026-11-17",
@@ -287,7 +287,7 @@
     },
     {
       "name": "tiann/iDroid",
-      "stars": 9684,
+      "stars": 9688,
       "forks": 1032,
       "fork_ratio": 0.107,
       "language": "C++",
@@ -390,7 +390,7 @@
     },
     {
       "name": "pithings/unkernel",
-      "stars": 7308,
+      "stars": 7309,
       "forks": 580,
       "fork_ratio": 0.079,
       "language": "TypeScript",
