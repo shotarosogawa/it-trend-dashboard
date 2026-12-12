@@ -38,6 +38,10 @@ def previous_snapshot(generated_at):
 def main():
     data = load("data/data.json"); market = load("data/manual_market.json")
     picks_doc = load("data/picks.json")
+    try:
+        repo_summaries = load("data/repo_summaries.json").get("summaries", {})
+    except Exception:
+        repo_summaries = {}
     lap = market["snapshots"][0]
     # Rolling 28-day counts are the current format; fall back to the legacy
     # month-to-date key only for old data files, with a matching label.
@@ -104,8 +108,11 @@ def main():
         langs = "、".join(f'{html.escape(l["name"])} {l["pct"]}%' for l in r.get("languages", []))
         tech = langs or html.escape(r.get("language") or "-")
         topics = "、".join(html.escape(t) for t in r.get("topics", []))
+        summary = repo_summaries.get(r["name"]) or (
+            f'{"・".join(r.get("categories", ["その他"]))}系のプロジェクト。主な技術は{tech}。'
+            "日本語要約は未登録のため、カテゴリと技術構成から表示している。")
         lines = [f'<strong>{html.escape(r["name"])}</strong> <span class="pill amber">★{r["stars"]:,}</span> {cats}',
-                 f'<span class="note">概要: {html.escape(r["description"])}</span>',
+                 f'<span class="note">概要: {html.escape(summary)}</span>',
                  f'<span class="note">技術構成: {tech} / 作成 {r["created"]} / フォーク {r["forks"]:,}'
                  + (f' / ライセンス {html.escape(r["license"])}' if r.get("license") else "") + "</span>"]
         if topics:
@@ -171,7 +178,8 @@ section{{margin:30px 0}}h2{{font-size:1.25rem;margin:0 0 6px}}h2 .no{{color:var(
 .tabs{{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}}
 .tab{{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-size:.95rem;cursor:pointer;font-weight:600}}
 .tab.active{{background:var(--teal);color:#fff;border-color:var(--teal)}}.panel{{display:none}}.panel.active{{display:block}}
-.repo-tabs{{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:6px}}
+.repo-tabs{{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;-ms-overflow-style:none}}
+.repo-tabs::-webkit-scrollbar{{display:none}}
 .repo-tab{{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.9rem;cursor:pointer;font-weight:600;white-space:nowrap;flex:none}}
 .repo-tab.active{{background:var(--teal);color:#fff;border-color:var(--teal)}}
 .repo-panel{{display:none;line-height:1.9}}.repo-panel.active{{display:block}}
@@ -205,7 +213,8 @@ html[data-theme="dark"] .step{{background:#0b2e2a;border-color:#115e59}}
 html[data-theme="dark"] .pill{{background:#083f3a;color:#5eead4}}
 html[data-theme="dark"] .pill.amber{{background:#45300a;color:#fcd34d}}
 html.js .page-section{{display:none}}html.js .page-section.active{{display:block}}
-nav.toc .wrap{{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-bottom:2px}}
+nav.toc .wrap{{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-ms-overflow-style:none}}
+nav.toc .wrap::-webkit-scrollbar{{display:none}}
 nav.toc a{{white-space:nowrap;border-radius:999px;padding:4px 12px;margin-right:0}}
 nav.toc a.active{{background:var(--teal);color:#fff}}
 .theme-btn{{float:right;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.9rem;cursor:pointer;font-weight:600}}
@@ -240,7 +249,7 @@ nav.toc a.active{{background:var(--teal);color:#fff}}
 <div class="card"><h3 style="margin-top:0">急上昇タグ</h3><ul class="radar">{rising or '<li>該当なし</li>'}</ul></div></div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">前回あって今回消えたタグ</h3><p class="note">{disappeared_txt}</p></div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">GitHub・新規公開＆高スター（直近30日、検証条件通過分のみ）</h3>{repos}
-<p class="note">スターは注目の指標であり採用実績ではない。新規高スターにはスター操作や、ツールを装った配布リポジトリが混ざるため、フォーク／スター比・説明文の有無・オーナーのアカウント年齢（180日以上）・コントリビューター2人以上を通過したものだけを、直接リンクなしで名前だけ表示する。気になるものは名前で検索し、内容を確認してから触ること。概要は各リポジトリの自己申告（説明文・トピック）であり、カテゴリはキーワードによる機械判定の読み補助で、実在や性能を検証したものではない。</p></div></section>
+<p class="note">スターは注目の指標であり採用実績ではない。新規高スターにはスター操作や、ツールを装った配布リポジトリが混ざるため、フォーク／スター比・説明文の有無・オーナーのアカウント年齢（180日以上）・コントリビューター2人以上を通過したものだけを、直接リンクなしで名前だけ表示する。気になるものは名前で検索し、内容を確認してから触ること。概要は説明文・トピックをもとにした日本語要約で、内容は各リポジトリの自己申告。カテゴリはキーワードによる機械判定の読み補助で、実在や性能を検証したものではない。</p></div></section>
 <section id="picks" class="page-section"><h2><span class="no">04</span>今見るべき3つ（キュレーション層）</h2><p class="sec-lead">ごまの選定。選定理由はデータ層とレーダーに紐づけている。{picks_note}</p>{picks}</section>
 <section id="outlook" class="page-section"><h2><span class="no">05</span>見通し</h2><div class="card">
 <div class="flow"><span class="step">話題化（記事）</span><span class="arrow">→</span><span class="step">利用（DL・依存）</span><span class="arrow">→</span><span class="step">開発の定着</span><span class="arrow">→</span><span class="step">求人化</span></div>
