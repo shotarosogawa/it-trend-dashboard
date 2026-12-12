@@ -159,8 +159,8 @@
   "github_new_hot_repos": [
     {
       "name": "wrong-nebula/sculta",
-      "stars": 19043,
-      "forks": 1505,
+      "stars": 19047,
+      "forks": 1506,
       "fork_ratio": 0.079,
       "language": "Rust",
       "created": "2026-12-02",
@@ -202,8 +202,8 @@
     },
     {
       "name": "erkamyaman/rust-anything",
-      "stars": 16306,
-      "forks": 1385,
+      "stars": 16308,
+      "forks": 1386,
       "fork_ratio": 0.085,
       "language": "Rust",
       "created": "2026-11-16",
@@ -245,8 +245,8 @@
     },
     {
       "name": "microsoft/FreeHand",
-      "stars": 10829,
-      "forks": 832,
+      "stars": 10831,
+      "forks": 833,
       "fork_ratio": 0.077,
       "language": "Python",
       "created": "2026-11-17",
@@ -287,8 +287,8 @@
     },
     {
       "name": "tiann/iDroid",
-      "stars": 9688,
-      "forks": 1032,
+      "stars": 9693,
+      "forks": 1033,
       "fork_ratio": 0.107,
       "language": "C++",
       "created": "2026-12-09",
@@ -456,7 +456,7 @@
     },
     {
       "name": "mxhm11cr/WSM",
-      "stars": 7182,
+      "stars": 7184,
       "forks": 465,
       "fork_ratio": 0.065,
       "language": "C++",
