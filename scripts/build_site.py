@@ -204,19 +204,24 @@ html[data-theme="dark"] nav.toc{{background:rgba(11,18,32,.94)}}
 html[data-theme="dark"] .step{{background:#0b2e2a;border-color:#115e59}}
 html[data-theme="dark"] .pill{{background:#083f3a;color:#5eead4}}
 html[data-theme="dark"] .pill.amber{{background:#45300a;color:#fcd34d}}
+html.js .page-section{{display:none}}html.js .page-section.active{{display:block}}
+nav.toc .wrap{{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-bottom:2px}}
+nav.toc a{{white-space:nowrap;border-radius:999px;padding:4px 12px;margin-right:0}}
+nav.toc a.active{{background:var(--teal);color:#fff}}
 .theme-btn{{float:right;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.9rem;cursor:pointer;font-weight:600}}
 </style></head><body>
 <div class="wrap"><div class="hero"><h1>IT技術トレンド・<span class="accent">ダッシュボード</span></h1>
 <p class="lead">日本のITエンジニア市場を、無料の公開データだけで週次観測する。生成日: {data['generated_at']}</p>
 <div class="layers"><div class="layer"><b>データ層</b>　Qiita・GitHub・求人公開集計の客観データを、そのままグラフと表で示す。</div>
 <div class="layer"><b>キュレーション層</b>　ごまが「今見るべき技術」を選び、根拠と見通しと確からしさを付ける。選外のデータもデータ層で辿れる。</div></div></div></div>
-<nav class="toc"><div class="wrap"><a href="#data">データ層</a><a href="#decline">求人需要の下落</a><a href="#radar">新規出現レーダー</a><a href="#picks">今見るべき3つ</a><a href="#outlook">見通し</a><a href="#sources">出典・限界</a><button class="theme-btn" id="themeBtn" type="button">🌙 ダーク</button></div></nav>
+<nav class="toc"><div class="wrap"><a class="sec-link active" data-s="data" href="#data">データ層</a><a class="sec-link" data-s="decline" href="#decline">求人需要の下落</a><a class="sec-link" data-s="radar" href="#radar">新規出現レーダー</a><a class="sec-link" data-s="picks" href="#picks">今見るべき3つ</a><a class="sec-link" data-s="outlook" href="#outlook">見通し</a><a class="sec-link" data-s="sources" href="#sources">出典・限界</a><button class="theme-btn" id="themeBtn" type="button">🌙 ダーク</button></div></nav>
 <main class="wrap">
+<section id="data" class="page-section active">
 <div class="kpis">
 <div class="kpi"><span class="kv">{top_q[1]:,}件</span><span class="kl">Qiita {qiita_label}最多タグ「{html.escape(str(top_q[0]))}」の記事数（関心）</span></div>
 <div class="kpi"><span class="kv">{top_fw[1]/100:.2f}倍</span><span class="kl">求人数の指数が最大のフレームワーク「{html.escape(top_fw[0])}」指数{top_fw[1]}（LAPRAS、2024年5月=100→2026年5月）</span></div>
 <div class="kpi"><span class="kv">{doda_v}倍</span><span class="kl">エンジニア（IT・通信）の転職求人倍率（doda、{doda_month_label}）</span></div></div>
-<section id="data"><h2><span class="no">01</span>データ層</h2><p class="sec-lead">指標ごとに「何を数えているか」を分けて読む。記事数＝関心、求人数の指数＝雇用側の表明であり、どちらも実務利用数そのものではない。</p>
+<h2><span class="no">01</span>データ層</h2><p class="sec-lead">指標ごとに「何を数えているか」を分けて読む。記事数＝関心、求人数の指数＝雇用側の表明であり、どちらも実務利用数そのものではない。</p>
 <div class="card"><div class="tabs">
 <button class="tab active" data-t="p1">国内の関心（Qiita）</button><button class="tab" data-t="p2">求人数の指数・言語</button><button class="tab" data-t="p3">求人数の指数・FW</button></div>
 <div class="panel active" id="p1">{bars(qiita, '#0f766e')}<p class="note">出典: {qiita_note}。取得日 {data['generated_at']}。「AI」と「生成AI」のように重なるタグは同じ記事が両方に数えられるため、合計や単純な大小比較はできない。</p></div>
@@ -225,28 +230,37 @@ html[data-theme="dark"] .pill.amber{{background:#45300a;color:#fcd34d}}
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">関心 × 需要の横断表</h3>
 <table class="cross"><thead><tr><th>技術</th><th>Qiita記事数（{qiita_label}）</th><th>求人数の指数（LAPRAS、2024年5月=100）</th></tr></thead><tbody>{cross_rows}</tbody></table>
 <p class="note">母集団も時期も異なる指標の併記であり、単純な換算はできない。方向が一致するかを見るための表。</p></div></section>
-<section id="decline"><h2><span class="no">02</span>求人需要の下落（落ち目集計）</h2><p class="sec-lead">伸びている技術だけでなく、需要が減っている職種も別で集計する。スキル単位の求人数の指数（LAPRAS）は対象12言語・11フレームワークの全項目が指数100超で、減ったスキルはこの材料からは拾えないため、職種レベルの求人倍率の前年同月比を主材料にする。</p>
+<section id="decline" class="page-section"><h2><span class="no">02</span>求人需要の下落（落ち目集計）</h2><p class="sec-lead">伸びている技術だけでなく、需要が減っている職種も別で集計する。スキル単位の求人数の指数（LAPRAS）は対象12言語・11フレームワークの全項目が指数100超で、減ったスキルはこの材料からは拾えないため、職種レベルの求人倍率の前年同月比を主材料にする。</p>
 <div class="card"><h3 style="margin-top:0">職種別 転職求人倍率と前年同月比（下落順）</h3>
 <table class="cross"><thead><tr><th>職種</th><th>最新月</th><th>前年同月</th><th>前年同月比</th><th>判定</th></tr></thead><tbody>{decline_rows or '<tr><td>データなし</td></tr>'}</tbody></table>
 <p class="note">{decline_note}</p>
 <p class="note">スキルレベルの補助シグナル（Qiita記事数・GitHub活動量の冷え込み）はスナップショット蓄積中であり、判定できる蓄積量になるまで表示しない。求人需要そのものとは言い切れない指標のため、別枠で扱う。</p></div></section>
-<section id="radar"><h2><span class="no">03</span>新規出現レーダー</h2><p class="sec-lead">{radar_lead}</p><p class="note">{sampling_note}</p>
+<section id="radar" class="page-section"><h2><span class="no">03</span>新規出現レーダー</h2><p class="sec-lead">{radar_lead}</p><p class="note">{sampling_note}</p>
 <div class="grid2"><div class="card"><h3 style="margin-top:0">新たに目立ち始めたタグ</h3><ul class="radar">{new_tags or '<li>該当なし</li>'}</ul></div>
 <div class="card"><h3 style="margin-top:0">急上昇タグ</h3><ul class="radar">{rising or '<li>該当なし</li>'}</ul></div></div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">前回あって今回消えたタグ</h3><p class="note">{disappeared_txt}</p></div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">GitHub・新規公開＆高スター（直近30日、検証条件通過分のみ）</h3>{repos}
 <p class="note">スターは注目の指標であり採用実績ではない。新規高スターにはスター操作や、ツールを装った配布リポジトリが混ざるため、フォーク／スター比・説明文の有無・オーナーのアカウント年齢（180日以上）・コントリビューター2人以上を通過したものだけを、直接リンクなしで名前だけ表示する。気になるものは名前で検索し、内容を確認してから触ること。概要は各リポジトリの自己申告（説明文・トピック）であり、カテゴリはキーワードによる機械判定の読み補助で、実在や性能を検証したものではない。</p></div></section>
-<section id="picks"><h2><span class="no">04</span>今見るべき3つ（キュレーション層）</h2><p class="sec-lead">ごまの選定。選定理由はデータ層とレーダーに紐づけている。{picks_note}</p>{picks}</section>
-<section id="outlook"><h2><span class="no">05</span>見通し</h2><div class="card">
+<section id="picks" class="page-section"><h2><span class="no">04</span>今見るべき3つ（キュレーション層）</h2><p class="sec-lead">ごまの選定。選定理由はデータ層とレーダーに紐づけている。{picks_note}</p>{picks}</section>
+<section id="outlook" class="page-section"><h2><span class="no">05</span>見通し</h2><div class="card">
 <div class="flow"><span class="step">話題化（記事）</span><span class="arrow">→</span><span class="step">利用（DL・依存）</span><span class="arrow">→</span><span class="step">開発の定着</span><span class="arrow">→</span><span class="step">求人化</span></div>
 <p>技術はこの順に遅れて現れることが多い。いま記事だけが伸びている技術は「先行指標」、求人にまで到達した技術は「実需化」と読む。単一指標で将来を断定せず、段階の進み具合で見通しを立てる。</p></div></section>
 </main>
-<footer id="sources"><div class="wrap">
+<footer id="sources" class="page-section"><div class="wrap">
 <p><strong>出典・限界</strong></p>
 <p>Qiita API（タグ別記事数、{data['generated_at']}取得）／ GitHub Search API（新規リポジトリ、検証条件通過分のみ表示）／ LAPRAS求人需要動向（{html.escape(lap['source'])}、取得 {lap['retrieved']}、手動スナップショット）／ doda転職求人倍率レポート（最新月 {doda_month_label}、取得 {doda_occ.get('retrieved','-')}）。</p>
 <p>本ページは動向把握を目的とし、厳密な市場推計ではない。各指標の母集団は媒体ごとに異なり、水準の単純比較はできない。求人データは公開集計のみを用い、自動収集は行っていない。</p>
 </div></footer>
 <script>
+document.documentElement.classList.add('js');
+(function(){{var links=document.querySelectorAll('.sec-link'),secs=document.querySelectorAll('.page-section');
+function show(id){{var found=false;
+secs.forEach(function(x){{var on=x.id===id;if(on)found=true;x.classList.toggle('active',on)}});
+if(!found){{show('data');return;}}
+links.forEach(function(a){{a.classList.toggle('active',a.dataset.s===id)}});}}
+links.forEach(function(a){{a.addEventListener('click',function(e){{e.preventDefault();history.replaceState(null,'','#'+a.dataset.s);show(a.dataset.s);window.scrollTo({{top:0}});}})}});
+window.addEventListener('hashchange',function(){{show(location.hash.slice(1)||'data')}});
+show(location.hash.slice(1)||'data');}})();
 document.querySelectorAll('.tab').forEach(function(b){{b.addEventListener('click',function(){{
 document.querySelectorAll('.tab').forEach(function(x){{x.classList.remove('active')}});
 document.querySelectorAll('.panel').forEach(function(x){{x.classList.remove('active')}});
