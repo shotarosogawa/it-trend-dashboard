@@ -62,5 +62,21 @@ class TestRepoFilter(unittest.TestCase):
         self.assertTrue(ok)
 
 
+class TestClassifyRepo(unittest.TestCase):
+    def test_ai_agent_and_rust(self):
+        cats = collect.classify_repo(
+            "x/rust-anything", "Rewrite your app in Rust",
+            ["agent-skills", "claude-code", "migration", "rust"])
+        self.assertIn("AIエージェント", cats)
+        self.assertIn("Rust移行・最適化", cats)
+
+    def test_credential_tool_flagged(self):
+        cats = collect.classify_repo("x/tool", "one-click credential extraction", [])
+        self.assertIn("ネットワーク／要警戒", cats)
+
+    def test_unknown_is_other(self):
+        self.assertEqual(collect.classify_repo("x/y", "something", []), ["その他"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -185,6 +185,45 @@ def verify_repo(repo, headers, owner_cache, min_owner_age_days=180):
     return True, "", details
 
 
+# Rule-based categories for the overview column. Matched against topics,
+# name and description; a repo can carry up to 3. This is a reading aid,
+# not a verified classification.
+CATEGORY_RULES = [
+    ("AIエージェント", ["ai-agent", "ai agents", "agent-harness", "agent-skills",
+                        "coding-agent", "claude-code", "codex", "mcp"]),
+    ("LLM・AI基盤", ["llm", "machine-learning", "transformer", "bare-metal", "gpu"]),
+    ("Rust移行・最適化", ["rewrite", "porting", "migration", "optimization",
+                          "profiler", "performance"]),
+    ("OS・仮想化", ["kernel", "virtual-machine", "wasm", "webassembly",
+                    "operating system", "xnu", "runtime"]),
+    ("ゲーム開発", ["game", "unity", "unreal", "threejs"]),
+    ("3D・CAD", ["3d", "cad", "gltf", "modeling", "blender"]),
+    ("開発ツール", ["developer-tools", "cli", "devtools", "tooling"]),
+    ("デスクトップアプリ", ["taskbar", "tray app", "desktop", "windows 10/11"]),
+    ("ネットワーク／要警戒", ["credential", "password", "firmware", "router",
+                              "凭据", "密码", "固件"]),
+]
+
+
+def classify_repo(name, description, topics):
+    haystack = " ".join([name, description or "", " ".join(topics or [])]).lower()
+    cats = [label for label, keys in CATEGORY_RULES
+            if any(k in haystack for k in keys)]
+    return cats[:3] or ["その他"]
+
+
+def repo_languages(repo, headers, top=3):
+    """Top languages by byte share, e.g. [{'name': 'Rust', 'pct': 71}]."""
+    try:
+        langs, _ = get_json(repo["languages_url"], headers)
+    except Exception as e:
+        print(f"warn github languages {repo['full_name']}: {e}", file=sys.stderr)
+        return []
+    total = sum(langs.values()) or 1
+    return [{"name": k, "pct": round(v / total * 100)}
+            for k, v in sorted(langs.items(), key=lambda x: -x[1])[:top]]
+
+
 def github_new_hot(limit=12, verify_candidates=25):
     since = (TODAY - datetime.timedelta(days=30)).isoformat()
     q = urllib.parse.quote(f"created:>={since} stars:>=200")
@@ -211,12 +250,18 @@ def github_new_hot(limit=12, verify_candidates=25):
         if not ok:
             excluded[reason] += 1
             continue
+        topics = (r.get("topics") or [])[:8]
+        description = (r.get("description") or "")[:220]
         kept.append({
             "name": r["full_name"], "stars": r["stargazers_count"],
             "forks": r["forks_count"],
             "fork_ratio": round(r["forks_count"] / max(r["stargazers_count"], 1), 3),
             "language": r.get("language"), "created": r["created_at"][:10],
-            "description": (r.get("description") or "")[:140],
+            "description": description,
+            "topics": topics,
+            "languages": repo_languages(r, headers),
+            "license": (r.get("license") or {}).get("spdx_id"),
+            "categories": classify_repo(r["full_name"], description, topics),
             "url": r["html_url"], "verified": True, **details,
         })
     meta = {"candidates": len(items), "excluded": dict(excluded),

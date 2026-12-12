@@ -99,7 +99,19 @@ def main():
     # Only verified repos are shown, and never as direct links: new high-star
     # repos include star-farmed / tool-disguised distribution repos.
     verified_repos = [r for r in data.get("github_new_hot_repos", []) if r.get("verified")]
-    repos = "".join(f'<li><strong>{html.escape(r["name"])}</strong> <span class="pill amber">★{r["stars"]:,}</span> <span class="pill">検証条件通過</span><br><span class="note">{html.escape(r["language"] or "-")} / {r["created"]} / フォーク {r["forks"]:,} — {html.escape(r["description"])}</span></li>' for r in verified_repos[:8])
+    def repo_overview(r):
+        cats = "".join(f'<span class="pill">{html.escape(c)}</span> ' for c in r.get("categories", []))
+        langs = "、".join(f'{html.escape(l["name"])} {l["pct"]}%' for l in r.get("languages", []))
+        tech = langs or html.escape(r.get("language") or "-")
+        topics = "、".join(html.escape(t) for t in r.get("topics", []))
+        lines = [f'<strong>{html.escape(r["name"])}</strong> <span class="pill amber">★{r["stars"]:,}</span> {cats}',
+                 f'<span class="note">概要: {html.escape(r["description"])}</span>',
+                 f'<span class="note">技術構成: {tech} / 作成 {r["created"]} / フォーク {r["forks"]:,}'
+                 + (f' / ライセンス {html.escape(r["license"])}' if r.get("license") else "") + "</span>"]
+        if topics:
+            lines.append(f'<span class="note">トピック: {topics}</span>')
+        return "<li>" + "<br>".join(lines) + "</li>"
+    repos = "".join(repo_overview(r) for r in verified_repos[:8])
     if not repos:
         repos = '<li>検証条件を通過したリポジトリなし（次回収集で再判定）</li>'
     # Snapshot continuity: compare this radar with the previous snapshot.
@@ -203,7 +215,7 @@ html[data-theme="dark"] .pill.amber{{background:#45300a;color:#fcd34d}}
 <div class="card"><h3 style="margin-top:0">急上昇タグ</h3><ul class="radar">{rising or '<li>該当なし</li>'}</ul></div></div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">前回あって今回消えたタグ</h3><p class="note">{disappeared_txt}</p></div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">GitHub・新規公開＆高スター（直近30日、検証条件通過分のみ）</h3><ul class="radar">{repos}</ul>
-<p class="note">スターは注目の指標であり採用実績ではない。新規高スターにはスター操作や、ツールを装った配布リポジトリが混ざるため、フォーク／スター比・説明文の有無・オーナーのアカウント年齢（180日以上）・コントリビューター2人以上を通過したものだけを、直接リンクなしで名前だけ表示する。気になるものは名前で検索し、内容を確認してから触ること。</p></div></section>
+<p class="note">スターは注目の指標であり採用実績ではない。新規高スターにはスター操作や、ツールを装った配布リポジトリが混ざるため、フォーク／スター比・説明文の有無・オーナーのアカウント年齢（180日以上）・コントリビューター2人以上を通過したものだけを、直接リンクなしで名前だけ表示する。気になるものは名前で検索し、内容を確認してから触ること。概要は各リポジトリの自己申告（説明文・トピック）であり、カテゴリはキーワードによる機械判定の読み補助で、実在や性能を検証したものではない。</p></div></section>
 <section id="picks"><h2><span class="no">04</span>今見るべき3つ（キュレーション層）</h2><p class="sec-lead">ごまの選定。選定理由はデータ層とレーダーに紐づけている。{picks_note}</p>{picks}</section>
 <section id="outlook"><h2><span class="no">05</span>見通し</h2><div class="card">
 <div class="flow"><span class="step">話題化（記事）</span><span class="arrow">→</span><span class="step">利用（DL・依存）</span><span class="arrow">→</span><span class="step">開発の定着</span><span class="arrow">→</span><span class="step">求人化</span></div>

@@ -168,7 +168,37 @@
       "url": "https://github.com/wrong-nebula/sculta",
       "verified": true,
       "owner_created": "2026-02-25",
-      "contributors_sampled": 2
+      "contributors_sampled": 2,
+      "topics": [
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad",
+        "gltf",
+        "mcp",
+        "rust",
+        "step"
+      ],
+      "languages": [
+        {
+          "name": "Rust",
+          "pct": 71
+        },
+        {
+          "name": "Python",
+          "pct": 25
+        },
+        {
+          "name": "JavaScript",
+          "pct": 3
+        }
+      ],
+      "license": "GPL-3.0",
+      "categories": [
+        "AIエージェント",
+        "3D・CAD",
+        "開発ツール"
+      ]
     },
     {
       "name": "erkamyaman/rust-anything",
@@ -177,11 +207,41 @@
       "fork_ratio": 0.085,
       "language": "Rust",
       "created": "2026-11-16",
-      "description": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, J",
+      "description": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.",
       "url": "https://github.com/erkamyaman/rust-anything",
       "verified": true,
       "owner_created": "2021-08-10",
-      "contributors_sampled": 2
+      "contributors_sampled": 2,
+      "topics": [
+        "agent-skills",
+        "claude-code",
+        "cli",
+        "code-migration",
+        "codex",
+        "ffi",
+        "golang",
+        "java"
+      ],
+      "languages": [
+        {
+          "name": "Rust",
+          "pct": 96
+        },
+        {
+          "name": "TypeScript",
+          "pct": 2
+        },
+        {
+          "name": "JavaScript",
+          "pct": 1
+        }
+      ],
+      "license": "MIT",
+      "categories": [
+        "AIエージェント",
+        "Rust移行・最適化",
+        "開発ツール"
+      ]
     },
     {
       "name": "microsoft/FreeHand",
@@ -190,11 +250,40 @@
       "fork_ratio": 0.077,
       "language": "Python",
       "created": "2026-11-17",
-      "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash",
+      "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for c",
       "url": "https://github.com/microsoft/FreeHand",
       "verified": true,
       "owner_created": "2013-12-10",
-      "contributors_sampled": 2
+      "contributors_sampled": 2,
+      "topics": [
+        "agent-harness",
+        "agentopt",
+        "ai-agents",
+        "cli",
+        "coding-agent",
+        "llm-agents",
+        "terminal-agent"
+      ],
+      "languages": [
+        {
+          "name": "Python",
+          "pct": 73
+        },
+        {
+          "name": "JavaScript",
+          "pct": 22
+        },
+        {
+          "name": "CSS",
+          "pct": 4
+        }
+      ],
+      "license": "MIT",
+      "categories": [
+        "AIエージェント",
+        "LLM・AI基盤",
+        "開発ツール"
+      ]
     },
     {
       "name": "tiann/iDroid",
@@ -207,7 +296,30 @@
       "url": "https://github.com/tiann/iDroid",
       "verified": true,
       "owner_created": "2013-04-23",
-      "contributors_sampled": 2
+      "contributors_sampled": 2,
+      "topics": [
+        "android",
+        "ios",
+        "virtual-machine"
+      ],
+      "languages": [
+        {
+          "name": "C++",
+          "pct": 45
+        },
+        {
+          "name": "Java",
+          "pct": 17
+        },
+        {
+          "name": "C",
+          "pct": 12
+        }
+      ],
+      "license": "GPL-3.0",
+      "categories": [
+        "OS・仮想化"
+      ]
     },
     {
       "name": "Hut-hzf/ung220z-tool",
@@ -220,7 +332,18 @@
       "url": "https://github.com/Hut-hzf/ung220z-tool",
       "verified": true,
       "owner_created": "2024-12-21",
-      "contributors_sampled": 2
+      "contributors_sampled": 2,
+      "topics": [],
+      "languages": [
+        {
+          "name": "Python",
+          "pct": 100
+        }
+      ],
+      "license": "MIT",
+      "categories": [
+        "ネットワーク／要警戒"
+      ]
     },
     {
       "name": "EL4CTEO/fast-anything",
@@ -229,11 +352,41 @@
       "fork_ratio": 0.079,
       "language": "Rust",
       "created": "2026-11-21",
-      "description": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the",
+      "description": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same.",
       "url": "https://github.com/EL4CTEO/fast-anything",
       "verified": true,
       "owner_created": "2025-06-07",
-      "contributors_sampled": 2
+      "contributors_sampled": 2,
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "claude-code",
+        "claude-code-plugin",
+        "codex",
+        "developer-tools",
+        "ffi",
+        "mcp"
+      ],
+      "languages": [
+        {
+          "name": "Rust",
+          "pct": 76
+        },
+        {
+          "name": "Python",
+          "pct": 5
+        },
+        {
+          "name": "C#",
+          "pct": 4
+        }
+      ],
+      "license": "Apache-2.0",
+      "categories": [
+        "AIエージェント",
+        "Rust移行・最適化",
+        "開発ツール"
+      ]
     },
     {
       "name": "pithings/unkernel",
@@ -246,7 +399,26 @@
       "url": "https://github.com/pithings/unkernel",
       "verified": true,
       "owner_created": "2026-02-22",
-      "contributors_sampled": 2
+      "contributors_sampled": 2,
+      "topics": [],
+      "languages": [
+        {
+          "name": "TypeScript",
+          "pct": 58
+        },
+        {
+          "name": "C",
+          "pct": 13
+        },
+        {
+          "name": "Zig",
+          "pct": 12
+        }
+      ],
+      "license": "GPL-2.0",
+      "categories": [
+        "OS・仮想化"
+      ]
     },
     {
       "name": "krisgfx9/Wireless-Device-Battery-Monitor",
@@ -255,11 +427,32 @@
       "fork_ratio": 0.084,
       "language": "C++",
       "created": "2026-11-16",
-      "description": "Show the battery level of wireless mice, headsets, keyboards and controllers on the Windows 10/11 taskbar. Lightweight tray app, no vendor s",
+      "description": "Show the battery level of wireless mice, headsets, keyboards and controllers on the Windows 10/11 taskbar. Lightweight tray app, no vendor software needed. Supports Logitech, Razer, SteelSeries, Corsair, HyperX, Glorious",
       "url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor",
       "verified": true,
       "owner_created": "2021-06-01",
-      "contributors_sampled": 2
+      "contributors_sampled": 2,
+      "topics": [
+        "krispy-tools"
+      ],
+      "languages": [
+        {
+          "name": "C++",
+          "pct": 96
+        },
+        {
+          "name": "Python",
+          "pct": 1
+        },
+        {
+          "name": "Inno Setup",
+          "pct": 1
+        }
+      ],
+      "license": "GPL-3.0",
+      "categories": [
+        "デスクトップアプリ"
+      ]
     },
     {
       "name": "mxhm11cr/WSM",
@@ -268,11 +461,31 @@
       "fork_ratio": 0.065,
       "language": "C++",
       "created": "2026-12-02",
-      "description": "Run macOS apps on Windows in their own windows. WSM manages the runtime, with Xcode, iOS Simulator, USB device forwarding and desktop integr",
+      "description": "Run macOS apps on Windows in their own windows. WSM manages the runtime, with Xcode, iOS Simulator, USB device forwarding and desktop integration. macOS 27 support is experimental.",
       "url": "https://github.com/mxhm11cr/WSM",
       "verified": true,
       "owner_created": "2022-02-22",
-      "contributors_sampled": 2
+      "contributors_sampled": 2,
+      "topics": [],
+      "languages": [
+        {
+          "name": "C++",
+          "pct": 82
+        },
+        {
+          "name": "Shell",
+          "pct": 6
+        },
+        {
+          "name": "JavaScript",
+          "pct": 4
+        }
+      ],
+      "license": "Apache-2.0",
+      "categories": [
+        "OS・仮想化",
+        "デスクトップアプリ"
+      ]
     },
     {
       "name": "alesha-pro/llm.asm",
@@ -281,11 +494,39 @@
       "fork_ratio": 0.147,
       "language": "Assembly",
       "created": "2026-11-25",
-      "description": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & ",
+      "description": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).",
       "url": "https://github.com/alesha-pro/llm.asm",
       "verified": true,
       "owner_created": "2020-07-20",
-      "contributors_sampled": 2
+      "contributors_sampled": 2,
+      "topics": [
+        "assembly",
+        "avx2",
+        "bare-metal",
+        "gpu",
+        "llm",
+        "machine-learning",
+        "nasm",
+        "nvidia"
+      ],
+      "languages": [
+        {
+          "name": "Assembly",
+          "pct": 50
+        },
+        {
+          "name": "Python",
+          "pct": 22
+        },
+        {
+          "name": "HLASM",
+          "pct": 20
+        }
+      ],
+      "license": "MIT",
+      "categories": [
+        "LLM・AI基盤"
+      ]
     },
     {
       "name": "nexu-io/opengame",
@@ -294,11 +535,41 @@
       "fork_ratio": 0.15,
       "language": "TypeScript",
       "created": "2026-11-25",
-      "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ vir",
+      "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram &",
       "url": "https://github.com/nexu-io/opengame",
       "verified": true,
       "owner_created": "2026-02-24",
-      "contributors_sampled": 2
+      "contributors_sampled": 2,
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "ai-game-generator",
+        "claude-code",
+        "codex",
+        "deepseek",
+        "deepseek-harness",
+        "dsh"
+      ],
+      "languages": [
+        {
+          "name": "TypeScript",
+          "pct": 46
+        },
+        {
+          "name": "JavaScript",
+          "pct": 28
+        },
+        {
+          "name": "HTML",
+          "pct": 17
+        }
+      ],
+      "license": "Apache-2.0",
+      "categories": [
+        "AIエージェント",
+        "ゲーム開発",
+        "3D・CAD"
+      ]
     },
     {
       "name": "AFK-surf/xnulinux",
@@ -311,7 +582,26 @@
       "url": "https://github.com/AFK-surf/xnulinux",
       "verified": true,
       "owner_created": "2025-07-20",
-      "contributors_sampled": 2
+      "contributors_sampled": 2,
+      "topics": [],
+      "languages": [
+        {
+          "name": "C",
+          "pct": 39
+        },
+        {
+          "name": "Python",
+          "pct": 17
+        },
+        {
+          "name": "Objective-C++",
+          "pct": 16
+        }
+      ],
+      "license": "NOASSERTION",
+      "categories": [
+        "OS・仮想化"
+      ]
     }
   ],
   "github_filter": {
