@@ -1,0 +1,633 @@
+{
+  "generated_at": "2026-12-14",
+  "qiita_counts_rolling_28d": {
+    "Python": 2116,
+    "生成AI": 1562,
+    "AI": 2805,
+    "TypeScript": 455,
+    "JavaScript": 776,
+    "Java": 318,
+    "Go": 137,
+    "Rust": 259,
+    "React": 138,
+    "AWS": 1187,
+    "Kubernetes": 110,
+    "Flutter": 70,
+    "C#": 205,
+    "PHP": 213,
+    "Ruby": 70
+  },
+  "qiita_window": {
+    "recent_days": 14,
+    "prev_days": 14,
+    "sampling": "newest 100 items per day, each day in window",
+    "recent_stats": {
+      "days_requested": 14,
+      "days_succeeded": 14,
+      "items_sampled": 1400,
+      "per_day_cap": 100,
+      "start": "2026-12-01",
+      "end_exclusive": "2026-12-15"
+    },
+    "prev_stats": {
+      "days_requested": 14,
+      "days_succeeded": 14,
+      "items_sampled": 1400,
+      "per_day_cap": 100,
+      "start": "2026-11-17",
+      "end_exclusive": "2026-12-01"
+    },
+    "sample_recent_tags": {
+      "AI": 155,
+      "Python": 144,
+      "ClaudeCode": 105,
+      "生成AI": 95,
+      "個人開発": 86,
+      "AIエージェント": 80,
+      "Security": 75,
+      "AWS": 75,
+      "初心者": 73,
+      "LLM": 68,
+      "JavaScript": 54,
+      "TypeScript": 40,
+      "AI駆動開発": 37,
+      "MCP": 34,
+      "Claude": 34,
+      "Java": 32,
+      "ポエム": 30,
+      "AdventCalendar2026": 28,
+      "API": 26,
+      "GitHub": 24,
+      "GoogleCloud": 23,
+      "Gemini": 23,
+      "Git": 22,
+      "PHP": 21,
+      "Node.js": 18,
+      "Rust": 18,
+      "テスト": 18,
+      "Antigravity": 18,
+      "アーキテクチャ": 18,
+      "機械学習": 17,
+      "Linux": 17,
+      "数学": 17,
+      "GitHubActions": 16,
+      "Windows": 16,
+      "cloudflare": 16,
+      "自動化": 16,
+      "ローカルLLM": 16,
+      "アルゴリズム": 16,
+      "Docker": 15,
+      "設計": 15,
+      "ChatGPT": 15,
+      "codex": 14,
+      "SQL": 14,
+      "AdventCalendar": 13,
+      "業務効率化": 13,
+      "Microsoft": 13,
+      "Go": 13,
+      "データ分析": 13,
+      "GitHubCopilot": 12,
+      "競技プログラミング": 12
+    }
+  },
+  "emerging_tags_rising": [
+    {
+      "tag": "oraclecloud",
+      "recent": 10,
+      "prev": 3,
+      "ratio": 3.3,
+      "authors": 5
+    },
+    {
+      "tag": "業務効率化",
+      "recent": 13,
+      "prev": 4,
+      "ratio": 3.2,
+      "authors": 6
+    },
+    {
+      "tag": "Antigravity",
+      "recent": 18,
+      "prev": 6,
+      "ratio": 3.0,
+      "authors": 9
+    },
+    {
+      "tag": "Microsoft",
+      "recent": 13,
+      "prev": 5,
+      "ratio": 2.6,
+      "authors": 10
+    },
+    {
+      "tag": "oci",
+      "recent": 10,
+      "prev": 4,
+      "ratio": 2.5,
+      "authors": 5
+    },
+    {
+      "tag": "AI駆動開発",
+      "recent": 37,
+      "prev": 17,
+      "ratio": 2.2,
+      "authors": 25
+    },
+    {
+      "tag": "Git",
+      "recent": 22,
+      "prev": 11,
+      "ratio": 2.0,
+      "authors": 18
+    },
+    {
+      "tag": "競技プログラミング",
+      "recent": 12,
+      "prev": 6,
+      "ratio": 2.0,
+      "authors": 8
+    }
+  ],
+  "emerging_tags_new": [
+    {
+      "tag": "スクレイピング",
+      "recent": 8,
+      "authors": 3
+    }
+  ],
+  "github_new_hot_repos": [
+    {
+      "name": "wrong-nebula/sculta",
+      "stars": 25330,
+      "forks": 1969,
+      "fork_ratio": 0.078,
+      "language": "Rust",
+      "created": "2026-12-02",
+      "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+      "topics": [
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad",
+        "gltf",
+        "mcp",
+        "rust",
+        "step"
+      ],
+      "languages": [
+        {
+          "name": "Rust",
+          "pct": 70
+        },
+        {
+          "name": "Python",
+          "pct": 23
+        },
+        {
+          "name": "TypeScript",
+          "pct": 3
+        }
+      ],
+      "license": "GPL-3.0",
+      "categories": [
+        "AIエージェント",
+        "3D・CAD",
+        "開発ツール"
+      ],
+      "url": "https://github.com/wrong-nebula/sculta",
+      "verified": true,
+      "owner_created": "2026-02-25",
+      "contributors_sampled": 2
+    },
+    {
+      "name": "erkamyaman/rust-anything",
+      "stars": 16655,
+      "forks": 1416,
+      "fork_ratio": 0.085,
+      "language": "Rust",
+      "created": "2026-11-16",
+      "description": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.",
+      "topics": [
+        "agent-skills",
+        "claude-code",
+        "cli",
+        "code-migration",
+        "codex",
+        "ffi",
+        "golang",
+        "java"
+      ],
+      "languages": [
+        {
+          "name": "Rust",
+          "pct": 96
+        },
+        {
+          "name": "TypeScript",
+          "pct": 2
+        },
+        {
+          "name": "JavaScript",
+          "pct": 1
+        }
+      ],
+      "license": "MIT",
+      "categories": [
+        "AIエージェント",
+        "Rust移行・最適化",
+        "開発ツール"
+      ],
+      "url": "https://github.com/erkamyaman/rust-anything",
+      "verified": true,
+      "owner_created": "2021-08-10",
+      "contributors_sampled": 2
+    },
+    {
+      "name": "tiann/iDroid",
+      "stars": 12497,
+      "forks": 1359,
+      "fork_ratio": 0.109,
+      "language": "C++",
+      "created": "2026-12-09",
+      "description": "Open an app. You're in iOS.",
+      "topics": [
+        "android",
+        "ios",
+        "virtual-machine"
+      ],
+      "languages": [
+        {
+          "name": "C++",
+          "pct": 44
+        },
+        {
+          "name": "Java",
+          "pct": 20
+        },
+        {
+          "name": "C",
+          "pct": 12
+        }
+      ],
+      "license": "GPL-3.0",
+      "categories": [
+        "OS・仮想化"
+      ],
+      "url": "https://github.com/tiann/iDroid",
+      "verified": true,
+      "owner_created": "2013-04-23",
+      "contributors_sampled": 2
+    },
+    {
+      "name": "microsoft/FreeHand",
+      "stars": 11626,
+      "forks": 920,
+      "fork_ratio": 0.079,
+      "language": "Python",
+      "created": "2026-11-17",
+      "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for c",
+      "topics": [
+        "agent-harness",
+        "agentopt",
+        "ai-agents",
+        "cli",
+        "coding-agent",
+        "llm-agents",
+        "terminal-agent"
+      ],
+      "languages": [
+        {
+          "name": "Python",
+          "pct": 73
+        },
+        {
+          "name": "JavaScript",
+          "pct": 22
+        },
+        {
+          "name": "CSS",
+          "pct": 4
+        }
+      ],
+      "license": "MIT",
+      "categories": [
+        "AIエージェント",
+        "LLM・AI基盤",
+        "開発ツール"
+      ],
+      "url": "https://github.com/microsoft/FreeHand",
+      "verified": true,
+      "owner_created": "2013-12-10",
+      "contributors_sampled": 2
+    },
+    {
+      "name": "Hut-hzf/ung220z-tool",
+      "stars": 8333,
+      "forks": 1749,
+      "fork_ratio": 0.21,
+      "language": "Python",
+      "created": "2026-11-15",
+      "description": "ung220z-tool 是一个针对 UNG220Z，另含中兴/烽火/华为/九联多厂商适配、固件指纹识别与分家族排障建议的一键凭据提取工具，仅限在你自己的设备上用于找回忘记的管理密码、迁移宽带配置或安全自查。",
+      "topics": [],
+      "languages": [
+        {
+          "name": "Python",
+          "pct": 100
+        }
+      ],
+      "license": "MIT",
+      "categories": [
+        "ネットワーク／要警戒"
+      ],
+      "url": "https://github.com/Hut-hzf/ung220z-tool",
+      "verified": true,
+      "owner_created": "2024-12-21",
+      "contributors_sampled": 2
+    },
+    {
+      "name": "alesha-pro/llm.asm",
+      "stars": 7892,
+      "forks": 1188,
+      "fork_ratio": 0.151,
+      "language": "Assembly",
+      "created": "2026-11-25",
+      "description": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).",
+      "topics": [
+        "assembly",
+        "avx2",
+        "bare-metal",
+        "gpu",
+        "llm",
+        "machine-learning",
+        "nasm",
+        "nvidia"
+      ],
+      "languages": [
+        {
+          "name": "Assembly",
+          "pct": 48
+        },
+        {
+          "name": "HLASM",
+          "pct": 23
+        },
+        {
+          "name": "Python",
+          "pct": 21
+        }
+      ],
+      "license": "MIT",
+      "categories": [
+        "LLM・AI基盤"
+      ],
+      "url": "https://github.com/alesha-pro/llm.asm",
+      "verified": true,
+      "owner_created": "2020-07-20",
+      "contributors_sampled": 2
+    },
+    {
+      "name": "EL4CTEO/fast-anything",
+      "stars": 7538,
+      "forks": 593,
+      "fork_ratio": 0.079,
+      "language": "Rust",
+      "created": "2026-11-21",
+      "description": "Fix the 5% that's slow. Give it the command that feels slow: it profiles the run, tries changes in a private copy and proves the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "claude-code",
+        "claude-code-plugin",
+        "codex",
+        "developer-tools",
+        "ffi",
+        "mcp"
+      ],
+      "languages": [
+        {
+          "name": "Rust",
+          "pct": 72
+        },
+        {
+          "name": "JavaScript",
+          "pct": 11
+        },
+        {
+          "name": "Python",
+          "pct": 7
+        }
+      ],
+      "license": "Apache-2.0",
+      "categories": [
+        "AIエージェント",
+        "開発ツール"
+      ],
+      "url": "https://github.com/EL4CTEO/fast-anything",
+      "verified": true,
+      "owner_created": "2025-06-07",
+      "contributors_sampled": 2
+    },
+    {
+      "name": "krisgfx9/Wireless-Device-Battery-Monitor",
+      "stars": 7434,
+      "forks": 616,
+      "fork_ratio": 0.083,
+      "language": "C++",
+      "created": "2026-11-16",
+      "description": "Show the battery level of wireless mice, headsets, keyboards and controllers on the Windows 10/11 taskbar. Lightweight tray app, no vendor software needed. Supports Logitech, Razer, SteelSeries, Corsair, HyperX, Glorious",
+      "topics": [
+        "krispy-tools"
+      ],
+      "languages": [
+        {
+          "name": "C++",
+          "pct": 96
+        },
+        {
+          "name": "Python",
+          "pct": 1
+        },
+        {
+          "name": "Inno Setup",
+          "pct": 1
+        }
+      ],
+      "license": "GPL-3.0",
+      "categories": [
+        "デスクトップアプリ"
+      ],
+      "url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor",
+      "verified": true,
+      "owner_created": "2021-06-01",
+      "contributors_sampled": 2
+    },
+    {
+      "name": "mxhm11cr/WSM",
+      "stars": 7399,
+      "forks": 478,
+      "fork_ratio": 0.065,
+      "language": "C++",
+      "created": "2026-12-02",
+      "description": "Run macOS apps on Windows in their own windows. WSM manages the runtime, with Xcode, iOS Simulator, USB device forwarding and desktop integration. macOS 27 support is experimental.",
+      "topics": [],
+      "languages": [
+        {
+          "name": "C++",
+          "pct": 82
+        },
+        {
+          "name": "Shell",
+          "pct": 6
+        },
+        {
+          "name": "JavaScript",
+          "pct": 4
+        }
+      ],
+      "license": "Apache-2.0",
+      "categories": [
+        "OS・仮想化",
+        "デスクトップアプリ"
+      ],
+      "url": "https://github.com/mxhm11cr/WSM",
+      "verified": true,
+      "owner_created": "2022-02-22",
+      "contributors_sampled": 2
+    },
+    {
+      "name": "HKUDS/Game-Anything",
+      "stars": 7253,
+      "forks": 686,
+      "fork_ratio": 0.095,
+      "language": "JavaScript",
+      "created": "2026-12-06",
+      "description": "Game-Anything: Play Games. Learn Anything",
+      "topics": [
+        "agentic-ai",
+        "ai-agents",
+        "browser-games",
+        "edtech",
+        "game-based-learning",
+        "game-development",
+        "game-generation",
+        "llm"
+      ],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "pct": 89
+        },
+        {
+          "name": "CSS",
+          "pct": 6
+        },
+        {
+          "name": "Python",
+          "pct": 3
+        }
+      ],
+      "license": "MIT",
+      "categories": [
+        "AIエージェント",
+        "LLM・AI基盤",
+        "ゲーム開発"
+      ],
+      "url": "https://github.com/HKUDS/Game-Anything",
+      "verified": true,
+      "owner_created": "2022-11-14",
+      "contributors_sampled": 2
+    },
+    {
+      "name": "DeadInternetStudios/100x-engineer-skill",
+      "stars": 6942,
+      "forks": 528,
+      "fork_ratio": 0.076,
+      "language": "JavaScript",
+      "created": "2026-11-23",
+      "description": "100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code",
+      "topics": [
+        "agent-skill",
+        "agent-tools",
+        "agentic-engineering",
+        "ai-agent-skills",
+        "ai-code-review",
+        "ai-coding-agent",
+        "ai-skills",
+        "claude-code-plugins"
+      ],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "pct": 100
+        },
+        {
+          "name": "Shell",
+          "pct": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 0
+        }
+      ],
+      "license": "MIT",
+      "categories": [
+        "AIエージェント"
+      ],
+      "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+      "verified": true,
+      "owner_created": "2023-05-02",
+      "contributors_sampled": 2
+    },
+    {
+      "name": "nexu-io/opengame",
+      "stars": 6883,
+      "forks": 1032,
+      "fork_ratio": 0.15,
+      "language": "TypeScript",
+      "created": "2026-11-25",
+      "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram &",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "ai-game-generator",
+        "claude-code",
+        "codex",
+        "deepseek",
+        "deepseek-harness",
+        "dsh"
+      ],
+      "languages": [
+        {
+          "name": "TypeScript",
+          "pct": 54
+        },
+        {
+          "name": "JavaScript",
+          "pct": 24
+        },
+        {
+          "name": "HTML",
+          "pct": 14
+        }
+      ],
+      "license": "Apache-2.0",
+      "categories": [
+        "AIエージェント",
+        "ゲーム開発",
+        "3D・CAD"
+      ],
+      "url": "https://github.com/nexu-io/opengame",
+      "verified": true,
+      "owner_created": "2026-02-24",
+      "contributors_sampled": 2
+    }
+  ],
+  "github_filter": {
+    "candidates": 50,
+    "excluded": {
+      "owner_account_too_new": 3,
+      "archived_or_disabled": 1
+    },
+    "criteria": "fork/star>=0.02, description required, owner account >=180 days, contributors>=2"
+  }
+}

@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-12",
+  "generated_at": "2026-12-14",
   "qiita_counts_rolling_28d": {
-    "Python": 2061,
-    "生成AI": 1539,
-    "AI": 2749,
-    "TypeScript": 444,
-    "JavaScript": 755,
-    "Java": 303,
-    "Go": 125,
-    "Rust": 255,
-    "React": 131,
-    "AWS": 1160,
-    "Kubernetes": 100,
-    "Flutter": 69,
-    "C#": 204,
-    "PHP": 209,
-    "Ruby": 64
+    "Python": 2116,
+    "生成AI": 1562,
+    "AI": 2805,
+    "TypeScript": 455,
+    "JavaScript": 776,
+    "Java": 318,
+    "Go": 137,
+    "Rust": 259,
+    "React": 138,
+    "AWS": 1187,
+    "Kubernetes": 110,
+    "Flutter": 70,
+    "C#": 205,
+    "PHP": 213,
+    "Ruby": 70
   },
   "qiita_window": {
     "recent_days": 14,
@@ -26,99 +26,71 @@
       "days_succeeded": 14,
       "items_sampled": 1400,
       "per_day_cap": 100,
-      "start": "2026-11-29",
-      "end_exclusive": "2026-12-13"
+      "start": "2026-12-01",
+      "end_exclusive": "2026-12-15"
     },
     "prev_stats": {
       "days_requested": 14,
       "days_succeeded": 14,
       "items_sampled": 1400,
       "per_day_cap": 100,
-      "start": "2026-11-15",
-      "end_exclusive": "2026-11-29"
+      "start": "2026-11-17",
+      "end_exclusive": "2026-12-01"
     },
     "sample_recent_tags": {
-      "AI": 153,
-      "Python": 145,
-      "ClaudeCode": 102,
-      "個人開発": 93,
-      "生成AI": 90,
-      "AIエージェント": 90,
-      "AWS": 88,
-      "初心者": 72,
-      "Security": 70,
-      "LLM": 64,
-      "JavaScript": 53,
-      "TypeScript": 43,
-      "MCP": 39,
-      "Claude": 33,
-      "AI駆動開発": 30,
-      "ポエム": 27,
-      "Java": 27,
-      "API": 27,
-      "GoogleCloud": 27,
-      "AdventCalendar2026": 25,
+      "AI": 155,
+      "Python": 144,
+      "ClaudeCode": 105,
+      "生成AI": 95,
+      "個人開発": 86,
+      "AIエージェント": 80,
+      "Security": 75,
+      "AWS": 75,
+      "初心者": 73,
+      "LLM": 68,
+      "JavaScript": 54,
+      "TypeScript": 40,
+      "AI駆動開発": 37,
+      "MCP": 34,
+      "Claude": 34,
+      "Java": 32,
+      "ポエム": 30,
+      "AdventCalendar2026": 28,
+      "API": 26,
+      "GitHub": 24,
+      "GoogleCloud": 23,
       "Gemini": 23,
-      "GitHub": 21,
-      "Linux": 20,
-      "Antigravity": 20,
-      "Node.js": 19,
-      "Git": 19,
-      "GitHubActions": 18,
-      "数学": 18,
-      "Windows": 18,
-      "機械学習": 18,
-      "PHP": 18,
+      "Git": 22,
+      "PHP": 21,
+      "Node.js": 18,
       "Rust": 18,
       "テスト": 18,
-      "勉強会": 17,
-      "ローカルLLM": 17,
-      "競技プログラミング": 16,
+      "Antigravity": 18,
+      "アーキテクチャ": 18,
+      "機械学習": 17,
+      "Linux": 17,
+      "数学": 17,
+      "GitHubActions": 16,
+      "Windows": 16,
+      "cloudflare": 16,
+      "自動化": 16,
+      "ローカルLLM": 16,
+      "アルゴリズム": 16,
       "Docker": 15,
-      "AtCoder": 14,
-      "ChatGPT": 14,
-      "コミュニティ": 14,
-      "アルゴリズム": 14,
-      "自動化": 14,
-      "Android": 13,
-      "Azure": 13,
+      "設計": 15,
+      "ChatGPT": 15,
+      "codex": 14,
+      "SQL": 14,
+      "AdventCalendar": 13,
+      "業務効率化": 13,
+      "Microsoft": 13,
+      "Go": 13,
       "データ分析": 13,
-      "設計": 13,
-      "codex": 13,
-      "cloudflare": 13,
-      "Muse": 12,
-      "PowerShell": 12
+      "GitHubCopilot": 12,
+      "競技プログラミング": 12
     }
   },
   "emerging_tags_rising": [
-    {
-      "tag": "競技プログラミング",
-      "recent": 16,
-      "prev": 4,
-      "ratio": 4.0,
-      "authors": 9
-    },
-    {
-      "tag": "oci",
-      "recent": 12,
-      "prev": 3,
-      "ratio": 4.0,
-      "authors": 6
-    },
-    {
-      "tag": "AtCoder",
-      "recent": 14,
-      "prev": 4,
-      "ratio": 3.5,
-      "authors": 9
-    },
-    {
-      "tag": "copilot",
-      "recent": 10,
-      "prev": 3,
-      "ratio": 3.3,
-      "authors": 8
-    },
     {
       "tag": "oraclecloud",
       "recent": 10,
@@ -127,41 +99,68 @@
       "authors": 5
     },
     {
-      "tag": "GoogleCloud",
-      "recent": 27,
-      "prev": 11,
-      "ratio": 2.5,
-      "authors": 16
+      "tag": "業務効率化",
+      "recent": 13,
+      "prev": 4,
+      "ratio": 3.2,
+      "authors": 6
     },
     {
-      "tag": "M5stack",
+      "tag": "Antigravity",
+      "recent": 18,
+      "prev": 6,
+      "ratio": 3.0,
+      "authors": 9
+    },
+    {
+      "tag": "Microsoft",
+      "recent": 13,
+      "prev": 5,
+      "ratio": 2.6,
+      "authors": 10
+    },
+    {
+      "tag": "oci",
       "recent": 10,
       "prev": 4,
       "ratio": 2.5,
       "authors": 5
     },
     {
-      "tag": "業務効率化",
-      "recent": 12,
-      "prev": 6,
-      "ratio": 2.0,
-      "authors": 5
+      "tag": "AI駆動開発",
+      "recent": 37,
+      "prev": 17,
+      "ratio": 2.2,
+      "authors": 25
     },
     {
-      "tag": "Microsoft",
-      "recent": 10,
-      "prev": 5,
+      "tag": "Git",
+      "recent": 22,
+      "prev": 11,
+      "ratio": 2.0,
+      "authors": 18
+    },
+    {
+      "tag": "競技プログラミング",
+      "recent": 12,
+      "prev": 6,
       "ratio": 2.0,
       "authors": 8
     }
   ],
-  "emerging_tags_new": [],
+  "emerging_tags_new": [
+    {
+      "tag": "スクレイピング",
+      "recent": 8,
+      "authors": 3
+    }
+  ],
   "github_new_hot_repos": [
     {
       "name": "wrong-nebula/sculta",
-      "stars": 19047,
-      "forks": 1506,
-      "fork_ratio": 0.079,
+      "stars": 25330,
+      "forks": 1969,
+      "fork_ratio": 0.078,
       "language": "Rust",
       "created": "2026-12-02",
       "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
@@ -178,14 +177,14 @@
       "languages": [
         {
           "name": "Rust",
-          "pct": 71
+          "pct": 70
         },
         {
           "name": "Python",
-          "pct": 24
+          "pct": 23
         },
         {
-          "name": "JavaScript",
+          "name": "TypeScript",
           "pct": 3
         }
       ],
@@ -202,8 +201,8 @@
     },
     {
       "name": "erkamyaman/rust-anything",
-      "stars": 16308,
-      "forks": 1386,
+      "stars": 16655,
+      "forks": 1416,
       "fork_ratio": 0.085,
       "language": "Rust",
       "created": "2026-11-16",
@@ -244,10 +243,46 @@
       "contributors_sampled": 2
     },
     {
+      "name": "tiann/iDroid",
+      "stars": 12497,
+      "forks": 1359,
+      "fork_ratio": 0.109,
+      "language": "C++",
+      "created": "2026-12-09",
+      "description": "Open an app. You're in iOS.",
+      "topics": [
+        "android",
+        "ios",
+        "virtual-machine"
+      ],
+      "languages": [
+        {
+          "name": "C++",
+          "pct": 44
+        },
+        {
+          "name": "Java",
+          "pct": 20
+        },
+        {
+          "name": "C",
+          "pct": 12
+        }
+      ],
+      "license": "GPL-3.0",
+      "categories": [
+        "OS・仮想化"
+      ],
+      "url": "https://github.com/tiann/iDroid",
+      "verified": true,
+      "owner_created": "2013-04-23",
+      "contributors_sampled": 2
+    },
+    {
       "name": "microsoft/FreeHand",
-      "stars": 10831,
-      "forks": 833,
-      "fork_ratio": 0.077,
+      "stars": 11626,
+      "forks": 920,
+      "fork_ratio": 0.079,
       "language": "Python",
       "created": "2026-11-17",
       "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for c",
@@ -286,46 +321,10 @@
       "contributors_sampled": 2
     },
     {
-      "name": "tiann/iDroid",
-      "stars": 9693,
-      "forks": 1033,
-      "fork_ratio": 0.107,
-      "language": "C++",
-      "created": "2026-12-09",
-      "description": "Open an app. You're in iOS.",
-      "topics": [
-        "android",
-        "ios",
-        "virtual-machine"
-      ],
-      "languages": [
-        {
-          "name": "C++",
-          "pct": 45
-        },
-        {
-          "name": "Java",
-          "pct": 17
-        },
-        {
-          "name": "C",
-          "pct": 12
-        }
-      ],
-      "license": "GPL-3.0",
-      "categories": [
-        "OS・仮想化"
-      ],
-      "url": "https://github.com/tiann/iDroid",
-      "verified": true,
-      "owner_created": "2013-04-23",
-      "contributors_sampled": 2
-    },
-    {
       "name": "Hut-hzf/ung220z-tool",
-      "stars": 8161,
-      "forks": 1718,
-      "fork_ratio": 0.211,
+      "stars": 8333,
+      "forks": 1749,
+      "fork_ratio": 0.21,
       "language": "Python",
       "created": "2026-11-15",
       "description": "ung220z-tool 是一个针对 UNG220Z，另含中兴/烽火/华为/九联多厂商适配、固件指纹识别与分家族排障建议的一键凭据提取工具，仅限在你自己的设备上用于找回忘记的管理密码、迁移宽带配置或安全自查。",
@@ -346,13 +345,54 @@
       "contributors_sampled": 2
     },
     {
+      "name": "alesha-pro/llm.asm",
+      "stars": 7892,
+      "forks": 1188,
+      "fork_ratio": 0.151,
+      "language": "Assembly",
+      "created": "2026-11-25",
+      "description": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).",
+      "topics": [
+        "assembly",
+        "avx2",
+        "bare-metal",
+        "gpu",
+        "llm",
+        "machine-learning",
+        "nasm",
+        "nvidia"
+      ],
+      "languages": [
+        {
+          "name": "Assembly",
+          "pct": 48
+        },
+        {
+          "name": "HLASM",
+          "pct": 23
+        },
+        {
+          "name": "Python",
+          "pct": 21
+        }
+      ],
+      "license": "MIT",
+      "categories": [
+        "LLM・AI基盤"
+      ],
+      "url": "https://github.com/alesha-pro/llm.asm",
+      "verified": true,
+      "owner_created": "2020-07-20",
+      "contributors_sampled": 2
+    },
+    {
       "name": "EL4CTEO/fast-anything",
-      "stars": 7335,
-      "forks": 578,
+      "stars": 7538,
+      "forks": 593,
       "fork_ratio": 0.079,
       "language": "Rust",
       "created": "2026-11-21",
-      "description": "Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same.",
+      "description": "Fix the 5% that's slow. Give it the command that feels slow: it profiles the run, tries changes in a private copy and proves the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents",
       "topics": [
         "agent-skills",
         "ai-agents",
@@ -366,21 +406,20 @@
       "languages": [
         {
           "name": "Rust",
-          "pct": 76
+          "pct": 72
+        },
+        {
+          "name": "JavaScript",
+          "pct": 11
         },
         {
           "name": "Python",
-          "pct": 5
-        },
-        {
-          "name": "C#",
-          "pct": 4
+          "pct": 7
         }
       ],
       "license": "Apache-2.0",
       "categories": [
         "AIエージェント",
-        "Rust移行・最適化",
         "開発ツール"
       ],
       "url": "https://github.com/EL4CTEO/fast-anything",
@@ -389,42 +428,10 @@
       "contributors_sampled": 2
     },
     {
-      "name": "pithings/unkernel",
-      "stars": 7309,
-      "forks": 580,
-      "fork_ratio": 0.079,
-      "language": "TypeScript",
-      "created": "2026-11-12",
-      "description": "A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second.",
-      "topics": [],
-      "languages": [
-        {
-          "name": "TypeScript",
-          "pct": 58
-        },
-        {
-          "name": "C",
-          "pct": 13
-        },
-        {
-          "name": "Zig",
-          "pct": 12
-        }
-      ],
-      "license": "GPL-2.0",
-      "categories": [
-        "OS・仮想化"
-      ],
-      "url": "https://github.com/pithings/unkernel",
-      "verified": true,
-      "owner_created": "2026-02-22",
-      "contributors_sampled": 2
-    },
-    {
       "name": "krisgfx9/Wireless-Device-Battery-Monitor",
-      "stars": 7207,
-      "forks": 606,
-      "fork_ratio": 0.084,
+      "stars": 7434,
+      "forks": 616,
+      "fork_ratio": 0.083,
       "language": "C++",
       "created": "2026-11-16",
       "description": "Show the battery level of wireless mice, headsets, keyboards and controllers on the Windows 10/11 taskbar. Lightweight tray app, no vendor software needed. Supports Logitech, Razer, SteelSeries, Corsair, HyperX, Glorious",
@@ -456,8 +463,8 @@
     },
     {
       "name": "mxhm11cr/WSM",
-      "stars": 7184,
-      "forks": 465,
+      "stars": 7399,
+      "forks": 478,
       "fork_ratio": 0.065,
       "language": "C++",
       "created": "2026-12-02",
@@ -488,50 +495,93 @@
       "contributors_sampled": 2
     },
     {
-      "name": "alesha-pro/llm.asm",
-      "stars": 7100,
-      "forks": 1047,
-      "fork_ratio": 0.147,
-      "language": "Assembly",
-      "created": "2026-11-25",
-      "description": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).",
+      "name": "HKUDS/Game-Anything",
+      "stars": 7253,
+      "forks": 686,
+      "fork_ratio": 0.095,
+      "language": "JavaScript",
+      "created": "2026-12-06",
+      "description": "Game-Anything: Play Games. Learn Anything",
       "topics": [
-        "assembly",
-        "avx2",
-        "bare-metal",
-        "gpu",
-        "llm",
-        "machine-learning",
-        "nasm",
-        "nvidia"
+        "agentic-ai",
+        "ai-agents",
+        "browser-games",
+        "edtech",
+        "game-based-learning",
+        "game-development",
+        "game-generation",
+        "llm"
       ],
       "languages": [
         {
-          "name": "Assembly",
-          "pct": 50
+          "name": "JavaScript",
+          "pct": 89
+        },
+        {
+          "name": "CSS",
+          "pct": 6
         },
         {
           "name": "Python",
-          "pct": 22
-        },
-        {
-          "name": "HLASM",
-          "pct": 20
+          "pct": 3
         }
       ],
       "license": "MIT",
       "categories": [
-        "LLM・AI基盤"
+        "AIエージェント",
+        "LLM・AI基盤",
+        "ゲーム開発"
       ],
-      "url": "https://github.com/alesha-pro/llm.asm",
+      "url": "https://github.com/HKUDS/Game-Anything",
       "verified": true,
-      "owner_created": "2020-07-20",
+      "owner_created": "2022-11-14",
+      "contributors_sampled": 2
+    },
+    {
+      "name": "DeadInternetStudios/100x-engineer-skill",
+      "stars": 6942,
+      "forks": 528,
+      "fork_ratio": 0.076,
+      "language": "JavaScript",
+      "created": "2026-11-23",
+      "description": "100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code",
+      "topics": [
+        "agent-skill",
+        "agent-tools",
+        "agentic-engineering",
+        "ai-agent-skills",
+        "ai-code-review",
+        "ai-coding-agent",
+        "ai-skills",
+        "claude-code-plugins"
+      ],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "pct": 100
+        },
+        {
+          "name": "Shell",
+          "pct": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 0
+        }
+      ],
+      "license": "MIT",
+      "categories": [
+        "AIエージェント"
+      ],
+      "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+      "verified": true,
+      "owner_created": "2023-05-02",
       "contributors_sampled": 2
     },
     {
       "name": "nexu-io/opengame",
-      "stars": 6765,
-      "forks": 1016,
+      "stars": 6883,
+      "forks": 1032,
       "fork_ratio": 0.15,
       "language": "TypeScript",
       "created": "2026-11-25",
@@ -549,15 +599,15 @@
       "languages": [
         {
           "name": "TypeScript",
-          "pct": 46
+          "pct": 54
         },
         {
           "name": "JavaScript",
-          "pct": 28
+          "pct": 24
         },
         {
           "name": "HTML",
-          "pct": 17
+          "pct": 14
         }
       ],
       "license": "Apache-2.0",
@@ -570,46 +620,13 @@
       "verified": true,
       "owner_created": "2026-02-24",
       "contributors_sampled": 2
-    },
-    {
-      "name": "AFK-surf/xnulinux",
-      "stars": 6447,
-      "forks": 388,
-      "fork_ratio": 0.06,
-      "language": "C",
-      "created": "2026-11-20",
-      "description": "XNU as a loadable kernel module inside Linux (macOS personality for arm64 Linux)",
-      "topics": [],
-      "languages": [
-        {
-          "name": "C",
-          "pct": 39
-        },
-        {
-          "name": "Python",
-          "pct": 17
-        },
-        {
-          "name": "Objective-C++",
-          "pct": 16
-        }
-      ],
-      "license": "NOASSERTION",
-      "categories": [
-        "OS・仮想化"
-      ],
-      "url": "https://github.com/AFK-surf/xnulinux",
-      "verified": true,
-      "owner_created": "2025-07-20",
-      "contributors_sampled": 2
     }
   ],
   "github_filter": {
     "candidates": 50,
     "excluded": {
-      "owner_account_too_new": 1,
-      "archived_or_disabled": 1,
-      "no_description": 1
+      "owner_account_too_new": 3,
+      "archived_or_disabled": 1
     },
     "criteria": "fork/star>=0.02, description required, owner account >=180 days, contributors>=2"
   }
