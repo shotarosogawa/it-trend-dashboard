@@ -2,7 +2,7 @@
   "generated_at": "2026-12-16",
   "qiita_counts_rolling_28d": {
     "Python": 2195,
-    "生成AI": 1632,
+    "生成AI": 1631,
     "AI": 2933,
     "TypeScript": 491,
     "JavaScript": 809,
@@ -42,12 +42,12 @@
       "Python": 149,
       "ClaudeCode": 101,
       "個人開発": 99,
-      "生成AI": 92,
+      "生成AI": 91,
       "AWS": 81,
-      "AIエージェント": 80,
+      "AIエージェント": 78,
       "LLM": 77,
       "Security": 69,
-      "初心者": 64,
+      "初心者": 65,
       "JavaScript": 58,
       "TypeScript": 45,
       "MCP": 33,
@@ -67,10 +67,10 @@
       "Node.js": 20,
       "数学": 20,
       "テスト": 20,
-      "ChatGPT": 19,
       "Rust": 18,
       "ローカルLLM": 18,
       "機械学習": 18,
+      "ChatGPT": 18,
       "Git": 18,
       "設計": 18,
       "GitHubActions": 17,
@@ -86,8 +86,8 @@
       "codex": 14,
       "Microsoft": 14,
       "CloudflareWorkers": 14,
-      "Android": 13,
-      "copilot": 13
+      "Muse": 13,
+      "Android": 13
     }
   },
   "emerging_tags_rising": [
@@ -179,7 +179,7 @@
   "github_new_hot_repos": [
     {
       "name": "wrong-nebula/sculta",
-      "stars": 29340,
+      "stars": 29343,
       "forks": 2245,
       "fork_ratio": 0.077,
       "language": "Rust",
@@ -222,7 +222,7 @@
     },
     {
       "name": "erkamyaman/rust-anything",
-      "stars": 17008,
+      "stars": 17009,
       "forks": 1437,
       "fork_ratio": 0.084,
       "language": "Rust",
@@ -265,7 +265,7 @@
     },
     {
       "name": "tiann/iDroid",
-      "stars": 14458,
+      "stars": 14461,
       "forks": 1606,
       "fork_ratio": 0.111,
       "language": "C++",
@@ -301,9 +301,9 @@
     },
     {
       "name": "walidboulanouar/freefall",
-      "stars": 13811,
-      "forks": 2451,
-      "fork_ratio": 0.177,
+      "stars": 13839,
+      "forks": 2460,
+      "fork_ratio": 0.178,
       "language": "Python",
       "created": "2026-12-15",
       "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
@@ -386,7 +386,7 @@
     },
     {
       "name": "rokartur/rscode",
-      "stars": 11414,
+      "stars": 11416,
       "forks": 668,
       "fork_ratio": 0.059,
       "language": "Rust",
@@ -418,7 +418,7 @@
     },
     {
       "name": "gary23w/f-ck_data_brokers",
-      "stars": 9814,
+      "stars": 9817,
       "forks": 734,
       "fork_ratio": 0.075,
       "language": "Python",
@@ -452,7 +452,7 @@
     },
     {
       "name": "alesha-pro/llm.asm",
-      "stars": 8658,
+      "stars": 8659,
       "forks": 1294,
       "fork_ratio": 0.149,
       "language": "Assembly",
