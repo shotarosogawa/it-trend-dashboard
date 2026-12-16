@@ -1,8 +1,8 @@
 {
   "generated_at": "2026-12-16",
   "qiita_counts_rolling_28d": {
-    "Python": 2195,
-    "生成AI": 1631,
+    "Python": 2196,
+    "生成AI": 1632,
     "AI": 2933,
     "TypeScript": 491,
     "JavaScript": 809,
@@ -39,13 +39,13 @@
     },
     "sample_recent_tags": {
       "AI": 156,
-      "Python": 149,
+      "Python": 150,
       "ClaudeCode": 101,
-      "個人開発": 99,
-      "生成AI": 91,
+      "個人開発": 100,
+      "生成AI": 92,
       "AWS": 81,
-      "AIエージェント": 78,
-      "LLM": 77,
+      "AIエージェント": 79,
+      "LLM": 76,
       "Security": 69,
       "初心者": 65,
       "JavaScript": 58,
@@ -67,10 +67,10 @@
       "Node.js": 20,
       "数学": 20,
       "テスト": 20,
+      "ChatGPT": 19,
       "Rust": 18,
       "ローカルLLM": 18,
       "機械学習": 18,
-      "ChatGPT": 18,
       "Git": 18,
       "設計": 18,
       "GitHubActions": 17,
@@ -167,6 +167,13 @@
       "prev": 5,
       "ratio": 2.0,
       "authors": 4
+    },
+    {
+      "tag": "HTML",
+      "recent": 10,
+      "prev": 5,
+      "ratio": 2.0,
+      "authors": 9
     }
   ],
   "emerging_tags_new": [
@@ -179,9 +186,9 @@
   "github_new_hot_repos": [
     {
       "name": "wrong-nebula/sculta",
-      "stars": 29343,
+      "stars": 29347,
       "forks": 2245,
-      "fork_ratio": 0.077,
+      "fork_ratio": 0.076,
       "language": "Rust",
       "created": "2026-12-02",
       "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
@@ -222,7 +229,7 @@
     },
     {
       "name": "erkamyaman/rust-anything",
-      "stars": 17009,
+      "stars": 17010,
       "forks": 1437,
       "fork_ratio": 0.084,
       "language": "Rust",
@@ -265,7 +272,7 @@
     },
     {
       "name": "tiann/iDroid",
-      "stars": 14461,
+      "stars": 14467,
       "forks": 1606,
       "fork_ratio": 0.111,
       "language": "C++",
@@ -301,8 +308,8 @@
     },
     {
       "name": "walidboulanouar/freefall",
-      "stars": 13839,
-      "forks": 2460,
+      "stars": 13879,
+      "forks": 2466,
       "fork_ratio": 0.178,
       "language": "Python",
       "created": "2026-12-15",
@@ -344,7 +351,7 @@
     },
     {
       "name": "microsoft/FreeHand",
-      "stars": 12473,
+      "stars": 12477,
       "forks": 1014,
       "fork_ratio": 0.081,
       "language": "Python",
@@ -418,7 +425,7 @@
     },
     {
       "name": "gary23w/f-ck_data_brokers",
-      "stars": 9817,
+      "stars": 9815,
       "forks": 734,
       "fork_ratio": 0.075,
       "language": "Python",
@@ -452,7 +459,7 @@
     },
     {
       "name": "alesha-pro/llm.asm",
-      "stars": 8659,
+      "stars": 8660,
       "forks": 1294,
       "fork_ratio": 0.149,
       "language": "Assembly",
