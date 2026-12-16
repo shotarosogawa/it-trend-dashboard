@@ -80,3 +80,19 @@ class TestClassifyRepo(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestHistorySeries(unittest.TestCase):
+    def test_legacy_format_is_excluded(self):
+        snaps = [
+            {"generated_at": "2026-12-08", "qiita_counts_since_month_start": {"AI": 10}},
+            {"generated_at": "2026-12-12", "qiita_counts_rolling_28d": {"AI": 100, "Go": 5}},
+            {"generated_at": "2026-12-16", "qiita_counts_rolling_28d": {"AI": 130}},
+        ]
+        dates, rows = build_site.history_series(snaps)
+        self.assertEqual(dates, ["2026-12-12", "2026-12-16"])
+        ai = [r for r in rows if r[0] == "AI"][0]
+        self.assertEqual(ai[1], [100, 130])
+        self.assertEqual(ai[2], 30)
+        go = [r for r in rows if r[0] == "Go"][0]
+        self.assertEqual(go[1], [5, None])

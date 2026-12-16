@@ -35,6 +35,35 @@ def previous_snapshot(generated_at):
         if date and date < generated_at and (best is None or date > best.get("generated_at", "")):
             best = snap
     return best
+def all_snapshots():
+    """All snapshots, oldest first (unparseable files skipped)."""
+    out = []
+    for path in sorted(glob.glob(os.path.join(ROOT, "data", "snapshots", "*.json"))):
+        try:
+            with open(path, encoding="utf-8") as f: out.append(json.load(f))
+        except Exception:
+            continue
+    return sorted(out, key=lambda d: d.get("generated_at", ""))
+
+def history_series(snaps):
+    """(dates, rows) for the rolling-28d Qiita counts across snapshots.
+
+    Only snapshots that carry the rolling-28d key are comparable; the older
+    month-to-date format is excluded rather than mixed in. Rows are
+    (tag, [count per date or None], last - first) sorted by latest count.
+    """
+    usable = [d for d in snaps if d.get("qiita_counts_rolling_28d")]
+    dates = [d["generated_at"] for d in usable]
+    tags = set()
+    for d in usable: tags.update(d["qiita_counts_rolling_28d"].keys())
+    rows = []
+    for tag in tags:
+        counts = [d["qiita_counts_rolling_28d"].get(tag) for d in usable]
+        known = [c for c in counts if c is not None]
+        rows.append((tag, counts, (known[-1] - known[0]) if len(known) >= 2 else None))
+    rows.sort(key=lambda r: -(r[1][-1] or 0))
+    return dates, rows
+
 def main():
     data = load("data/data.json"); market = load("data/manual_market.json")
     picks_doc = load("data/picks.json")
@@ -160,6 +189,25 @@ def main():
         rs, ps = window["recent_stats"], window["prev_stats"]
         sampling_note = (f"サンプリング実績: 直近14日 {rs['days_succeeded']}/{rs['days_requested']}日・{rs['items_sampled']}件、"
                          f"前の14日 {ps['days_succeeded']}/{ps['days_requested']}日・{ps['items_sampled']}件（各日最新100件まで）。")
+    hist_dates, hist_rows = history_series(all_snapshots())
+    hist_head = "".join(f"<th>{html.escape(d[5:])}</th>" for d in hist_dates)
+    def delta_fmt(v):
+        if v is None: return "—"
+        return f"+{v:,}" if v > 0 else f"{v:,}"
+    hist_body = "".join(
+        "<tr><td>" + html.escape(tag) + "</td>" +
+        "".join(f"<td>{c:,}</td>" if c is not None else "<td>—</td>" for c in counts) +
+        f"<td>{delta_fmt(delta)}</td></tr>"
+        for tag, counts, delta in hist_rows)
+    rising_hist = ""
+    rising_counter = {}
+    for snap in all_snapshots():
+        tags_r = [t["tag"] for t in snap.get("emerging_tags_rising", [])]
+        for t in tags_r: rising_counter[t] = rising_counter.get(t, 0) + 1
+        rising_hist += (f'<li><strong>{html.escape(snap.get("generated_at", "?"))}</strong><br>'
+                        f'<span class="note">{"、".join(html.escape(t) for t in tags_r) or "なし"}</span></li>')
+    persistent = "、".join(html.escape(f"{t}（{c}回）") for t, c in
+                           sorted(rising_counter.items(), key=lambda x: -x[1]) if c >= 2) or "なし"
     page = f"""<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IT技術トレンド・ダッシュボード</title><style>
 :root{{--ink:#16233a;--mut:#475569;--line:#dde4ee;--bg:#eef2f6;--card:#fff;--teal:#0f766e;--teal2:#14b8a6;--amber:#b45309;--violet:#6d28d9;--blue:#1d4ed8}}
@@ -224,7 +272,7 @@ nav.toc a.active{{background:var(--teal);color:#fff}}
 <p class="lead">日本のITエンジニア市場を、無料の公開データだけで週次観測する。生成日: {data['generated_at']}</p>
 <div class="layers"><div class="layer"><b>データ層</b>　Qiita・GitHub・求人公開集計の客観データを、そのままグラフと表で示す。</div>
 <div class="layer"><b>キュレーション層</b>　ごまが「今見るべき技術」を選び、根拠と見通しと確からしさを付ける。選外のデータもデータ層で辿れる。</div></div></div></div>
-<nav class="toc"><div class="wrap"><a class="sec-link active" data-s="data" href="#data">データ層</a><a class="sec-link" data-s="decline" href="#decline">求人需要の下落</a><a class="sec-link" data-s="radar" href="#radar">新規出現レーダー</a><a class="sec-link" data-s="picks" href="#picks">今見るべき3つ</a><a class="sec-link" data-s="outlook" href="#outlook">見通し</a><a class="sec-link" data-s="sources" href="#sources">出典・限界</a><button class="theme-btn" id="themeBtn" type="button">🌙 ダーク</button></div></nav>
+<nav class="toc"><div class="wrap"><a class="sec-link active" data-s="data" href="#data">データ層</a><a class="sec-link" data-s="decline" href="#decline">求人需要の下落</a><a class="sec-link" data-s="radar" href="#radar">新規出現レーダー</a><a class="sec-link" data-s="history" href="#history">変遷</a><a class="sec-link" data-s="picks" href="#picks">今見るべき3つ</a><a class="sec-link" data-s="outlook" href="#outlook">見通し</a><a class="sec-link" data-s="sources" href="#sources">出典・限界</a><button class="theme-btn" id="themeBtn" type="button">🌙 ダーク</button></div></nav>
 <main class="wrap">
 <section id="data" class="page-section active">
 <div class="kpis">
@@ -251,8 +299,14 @@ nav.toc a.active{{background:var(--teal);color:#fff}}
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">前回あって今回消えたタグ</h3><p class="note">{disappeared_txt}</p></div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">GitHub・新規公開＆高スター（直近30日、検証条件通過分のみ）</h3>{repos}
 <p class="note">スターは注目の指標であり採用実績ではない。新規高スターにはスター操作や、ツールを装った配布リポジトリが混ざるため、フォーク／スター比・説明文の有無・オーナーのアカウント年齢（180日以上）・コントリビューター2人以上を通過したものだけを、直接リンクなしで名前だけ表示する。気になるものは名前で検索し、内容を確認してから触ること。概要は説明文・トピックをもとにした日本語要約で、内容は各リポジトリの自己申告。カテゴリはキーワードによる機械判定の読み補助で、実在や性能を検証したものではない。</p></div></section>
-<section id="picks" class="page-section"><h2><span class="no">04</span>今見るべき3つ（キュレーション層）</h2><p class="sec-lead">ごまの選定。選定理由はデータ層とレーダーに紐づけている。{picks_note}</p>{picks}</section>
-<section id="outlook" class="page-section"><h2><span class="no">05</span>見通し</h2><div class="card">
+<section id="history" class="page-section"><h2><span class="no">04</span>変遷</h2><p class="sec-lead">スナップショットが貯まってきたので、数値の移り変わりも見られるようにした。Qiita件数は直近28日のローリング集計同士だけを比べている（旧形式の月初起点集計は混ぜていない）。28日窓同士は重なりが大きいため、数日の増減は誤差の範囲であり、週単位で数ポイント続く動きを変化と読む。</p>
+<div class="card"><h3 style="margin-top:0">Qiitaタグ別記事数（直近28日）の推移</h3>
+<table class="cross"><thead><tr><th>タグ</th>{hist_head}<th>初回→最新</th></tr></thead><tbody>{hist_body or '<tr><td>データなし</td></tr>'}</tbody></table>
+<p class="note">出典: Qiita API、各スナップショット時点の直近28日集計。タグ同士は重なる記事を含むため、合計や順位の入れ替わりだけで断定しない。</p></div>
+<div class="card" style="margin-top:12px"><h3 style="margin-top:0">急上昇タグの履歴</h3><ul class="radar">{rising_hist or '<li>データなし</li>'}</ul>
+<p class="note">複数回登場したタグ: {persistent}。一度だけの登場は一時的な話題の可能性が高い。</p></div></section>
+<section id="picks" class="page-section"><h2><span class="no">05</span>今見るべき3つ（キュレーション層）</h2><p class="sec-lead">ごまの選定。選定理由はデータ層とレーダーに紐づけている。{picks_note}</p>{picks}</section>
+<section id="outlook" class="page-section"><h2><span class="no">06</span>見通し</h2><div class="card">
 <div class="flow"><span class="step">話題化（記事）</span><span class="arrow">→</span><span class="step">利用（DL・依存）</span><span class="arrow">→</span><span class="step">開発の定着</span><span class="arrow">→</span><span class="step">求人化</span></div>
 <p>技術はこの順に遅れて現れることが多い。いま記事だけが伸びている技術は「先行指標」、求人にまで到達した技術は「実需化」と読む。単一指標で将来を断定せず、段階の進み具合で見通しを立てる。</p></div></section>
 </main>
