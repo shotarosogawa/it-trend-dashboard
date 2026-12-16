@@ -64,6 +64,42 @@ def history_series(snaps):
     rows.sort(key=lambda r: -(r[1][-1] or 0))
     return dates, rows
 
+CHART_COLORS = ["#0f766e", "#1d4ed8", "#b45309", "#6d28d9", "#dc2626", "#0891b2"]
+
+def history_chart(dates, rows, top=5):
+    """Inline SVG line chart of the top tags' rolling counts (no JS libs)."""
+    series = [(tag, counts) for tag, counts, _ in rows[:top]
+              if sum(c is not None for c in counts) >= 2]
+    if len(dates) < 2 or not series:
+        return '<p class="note">グラフ化できるスナップショットがまだ少ない</p>'
+    vals = [c for _, counts in series for c in counts if c is not None]
+    lo, hi = min(vals), max(vals)
+    pad = max(10, (hi - lo) * 0.15)
+    lo, hi = lo - pad, hi + pad
+    W, H, L, R, T, B = 860, 250, 56, 14, 14, 30
+    def x(i): return L + (W - L - R) * (i / (len(dates) - 1))
+    def y(v): return T + (H - T - B) * (1 - (v - lo) / (hi - lo))
+    out = [f'<svg viewBox="0 0 {W} {H}" style="width:100%;height:auto" role="img" aria-label="Qiitaタグ別記事数の推移グラフ">']
+    for gv in (lo + (hi - lo) * 0.02, (lo + hi) / 2, hi - (hi - lo) * 0.02):
+        out.append(f'<line x1="{L}" y1="{y(gv):.1f}" x2="{W - R}" y2="{y(gv):.1f}" stroke="var(--line)"/>'
+                   f'<text x="{L - 6}" y="{y(gv) + 4:.1f}" text-anchor="end" font-size="12" fill="var(--mut)">{gv:,.0f}</text>')
+    for i, d in enumerate(dates):
+        out.append(f'<text x="{x(i):.1f}" y="{H - 8}" text-anchor="middle" font-size="12" fill="var(--mut)">{html.escape(d[5:])}</text>')
+    for si, (tag, counts) in enumerate(series):
+        color = CHART_COLORS[si % len(CHART_COLORS)]
+        pts = " ".join(f"{x(i):.1f},{y(c):.1f}" for i, c in enumerate(counts) if c is not None)
+        out.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="2.5"/>')
+        for i, c in enumerate(counts):
+            if c is not None:
+                out.append(f'<circle cx="{x(i):.1f}" cy="{y(c):.1f}" r="3.5" fill="{color}"/>')
+        last = [c for c in counts if c is not None][-1]
+        out.append(f'<text x="{W - R + 2}" y="{y(last) + 4:.1f}" font-size="12" fill="{color}"></text>')
+    out.append("</svg>")
+    legend = "　".join(
+        f'<span style="color:{CHART_COLORS[si % len(CHART_COLORS)]}">●</span> {html.escape(tag)}'
+        for si, (tag, _) in enumerate(series))
+    return "".join(out) + f'<p class="note">{legend}</p>'
+
 def main():
     data = load("data/data.json"); market = load("data/manual_market.json")
     picks_doc = load("data/picks.json")
@@ -300,7 +336,7 @@ nav.toc a.active{{background:var(--teal);color:#fff}}
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">GitHub・新規公開＆高スター（直近30日、検証条件通過分のみ）</h3>{repos}
 <p class="note">スターは注目の指標であり採用実績ではない。新規高スターにはスター操作や、ツールを装った配布リポジトリが混ざるため、フォーク／スター比・説明文の有無・オーナーのアカウント年齢（180日以上）・コントリビューター2人以上を通過したものだけを、直接リンクなしで名前だけ表示する。気になるものは名前で検索し、内容を確認してから触ること。概要は説明文・トピックをもとにした日本語要約で、内容は各リポジトリの自己申告。カテゴリはキーワードによる機械判定の読み補助で、実在や性能を検証したものではない。</p></div></section>
 <section id="history" class="page-section"><h2><span class="no">04</span>変遷</h2><p class="sec-lead">スナップショットが貯まってきたので、数値の移り変わりも見られるようにした。Qiita件数は直近28日のローリング集計同士だけを比べている（旧形式の月初起点集計は混ぜていない）。28日窓同士は重なりが大きいため、数日の増減は誤差の範囲であり、週単位で数ポイント続く動きを変化と読む。</p>
-<div class="card"><h3 style="margin-top:0">Qiitaタグ別記事数（直近28日）の推移</h3>
+<div class="card"><h3 style="margin-top:0">Qiitaタグ別記事数（直近28日）の推移</h3>{history_chart(hist_dates, hist_rows)}
 <table class="cross"><thead><tr><th>タグ</th>{hist_head}<th>初回→最新</th></tr></thead><tbody>{hist_body or '<tr><td>データなし</td></tr>'}</tbody></table>
 <p class="note">出典: Qiita API、各スナップショット時点の直近28日集計。タグ同士は重なる記事を含むため、合計や順位の入れ替わりだけで断定しない。</p></div>
 <div class="card" style="margin-top:12px"><h3 style="margin-top:0">急上昇タグの履歴</h3><ul class="radar">{rising_hist or '<li>データなし</li>'}</ul>

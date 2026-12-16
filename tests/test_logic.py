@@ -96,3 +96,18 @@ class TestHistorySeries(unittest.TestCase):
         self.assertEqual(ai[2], 30)
         go = [r for r in rows if r[0] == "Go"][0]
         self.assertEqual(go[1], [5, None])
+
+
+class TestHistoryChart(unittest.TestCase):
+    def test_chart_renders_polyline(self):
+        dates, rows = build_site.history_series([
+            {"generated_at": "2026-12-12", "qiita_counts_rolling_28d": {"AI": 100}},
+            {"generated_at": "2026-12-16", "qiita_counts_rolling_28d": {"AI": 130}},
+        ])
+        out = build_site.history_chart(dates, rows)
+        self.assertIn("<polyline", out)
+        self.assertIn("AI", out)
+
+    def test_chart_handles_single_point(self):
+        out = build_site.history_chart(["2026-12-16"], [("AI", [100], None)])
+        self.assertIn("まだ少ない", out)
