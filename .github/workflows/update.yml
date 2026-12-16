@@ -28,11 +28,20 @@ jobs:
           git push || echo "push skipped"
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
-      - id: deploy
-        uses: actions/deploy-pages@v4
       # deploy-pages occasionally fails on a transient GitHub API error
-      # ("Fetching artifact metadata failed"). Retry the deploy once in
-      # the same job so a blip does not leave the published page stale.
-      - name: Retry deploy (transient failure only)
-        if: failure() && steps.deploy.outcome == 'failure'
+      # ("Fetching artifact metadata failed"). Keep the first attempt
+      # non-fatal, retry once, and fail the job only if both attempts fail
+      # (a plain `if: failure()` retry still marks the whole run failed
+      # even when the retry succeeds and the page is deployed).
+      - id: deploy
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Fail if both deploy attempts failed
+        if: steps.deploy.outcome == 'failure' && steps.deploy_retry.outcome != 'success'
+        run: |
+          echo "deploy-pages failed twice (see the deploy steps above)"
+          exit 1
