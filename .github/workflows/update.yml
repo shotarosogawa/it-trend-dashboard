@@ -28,4 +28,11 @@ jobs:
           git push || echo "push skipped"
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
-      - uses: actions/deploy-pages@v4
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      # deploy-pages occasionally fails on a transient GitHub API error
+      # ("Fetching artifact metadata failed"). Retry the deploy once in
+      # the same job so a blip does not leave the published page stale.
+      - name: Retry deploy (transient failure only)
+        if: failure() && steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
