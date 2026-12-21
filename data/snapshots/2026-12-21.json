@@ -1,20 +1,20 @@
 {
   "generated_at": "2026-12-21",
   "qiita_counts_rolling_28d": {
-    "Python": 2355,
-    "生成AI": 1777,
-    "AI": 3140,
-    "TypeScript": 570,
-    "JavaScript": 887,
+    "Python": 2358,
+    "生成AI": 1781,
+    "AI": 3151,
+    "TypeScript": 576,
+    "JavaScript": 891,
     "Java": 369,
     "Go": 190,
     "Rust": 281,
-    "React": 177,
-    "AWS": 1349,
+    "React": 181,
+    "AWS": 1354,
     "Kubernetes": 132,
     "Flutter": 79,
     "C#": 209,
-    "PHP": 246,
+    "PHP": 247,
     "Ruby": 82
   },
   "qiita_window": {
@@ -38,59 +38,66 @@
       "end_exclusive": "2026-12-08"
     },
     "sample_recent_tags": {
-      "AI": 167,
-      "Python": 159,
-      "個人開発": 102,
-      "生成AI": 100,
-      "ClaudeCode": 99,
-      "AIエージェント": 93,
-      "Security": 87,
-      "AWS": 82,
-      "初心者": 68,
-      "JavaScript": 63,
-      "LLM": 62,
-      "TypeScript": 48,
-      "Claude": 38,
+      "AI": 168,
+      "Python": 153,
+      "個人開発": 108,
+      "ClaudeCode": 100,
+      "生成AI": 98,
+      "AIエージェント": 91,
+      "AWS": 85,
+      "Security": 82,
+      "初心者": 71,
+      "JavaScript": 67,
+      "LLM": 56,
+      "TypeScript": 54,
+      "Claude": 42,
       "GitHub": 33,
-      "MCP": 28,
-      "ChatGPT": 28,
-      "API": 27,
-      "AdventCalendar2026": 27,
-      "AI駆動開発": 25,
-      "Gemini": 24,
+      "MCP": 29,
+      "API": 28,
+      "AdventCalendar2026": 28,
+      "ChatGPT": 27,
+      "AI駆動開発": 24,
       "機械学習": 23,
       "ポエム": 22,
+      "PHP": 21,
       "テスト": 21,
+      "Gemini": 21,
       "Java": 21,
-      "Linux": 20,
-      "PHP": 20,
+      "数学": 20,
       "Muse": 20,
       "自動化": 20,
-      "ローカルLLM": 19,
-      "数学": 19,
+      "Linux": 19,
+      "Antigravity": 18,
       "Rust": 18,
-      "Docker": 18,
-      "Windows": 18,
-      "Node.js": 17,
-      "Antigravity": 17,
-      "CloudflareWorkers": 16,
-      "GitHubActions": 16,
-      "GoogleCloud": 15,
+      "ローカルLLM": 17,
+      "CloudflareWorkers": 17,
+      "Node.js": 16,
+      "Docker": 16,
+      "Windows": 16,
+      "React": 16,
+      "GitHubActions": 15,
       "アーキテクチャ": 15,
-      "codex": 14,
+      "設計": 15,
+      "GoogleCloud": 14,
+      "Git": 14,
+      "アルゴリズム": 14,
       "Go": 13,
       "iOS": 13,
-      "Git": 13,
-      "設計": 13,
-      "アルゴリズム": 13,
-      "Excel": 13,
-      "業務効率化": 13,
-      "ollama": 12,
-      "React": 12,
-      "C#": 12
+      "codex": 13,
+      "OSS": 12,
+      "cloudflare": 12,
+      "Android": 12,
+      "HTML": 12
     }
   },
   "emerging_tags_rising": [
+    {
+      "tag": "CloudflareWorkers",
+      "recent": 17,
+      "prev": 5,
+      "ratio": 3.4,
+      "authors": 13
+    },
     {
       "tag": "Muse",
       "recent": 20,
@@ -99,18 +106,11 @@
       "authors": 14
     },
     {
-      "tag": "CloudflareWorkers",
-      "recent": 16,
-      "prev": 5,
-      "ratio": 3.2,
-      "authors": 12
-    },
-    {
       "tag": "GitHub",
       "recent": 33,
       "prev": 13,
       "ratio": 2.5,
-      "authors": 22
+      "authors": 23
     },
     {
       "tag": "lean4",
@@ -118,13 +118,6 @@
       "prev": 4,
       "ratio": 2.5,
       "authors": 9
-    },
-    {
-      "tag": "ollama",
-      "recent": 12,
-      "prev": 5,
-      "ratio": 2.4,
-      "authors": 11
     },
     {
       "tag": "Markdown",
@@ -139,20 +132,48 @@
       "prev": 5,
       "ratio": 2.2,
       "authors": 10
+    },
+    {
+      "tag": "数学",
+      "recent": 20,
+      "prev": 10,
+      "ratio": 2.0,
+      "authors": 16
+    },
+    {
+      "tag": "Antigravity",
+      "recent": 18,
+      "prev": 9,
+      "ratio": 2.0,
+      "authors": 8
+    },
+    {
+      "tag": "HTML",
+      "recent": 12,
+      "prev": 6,
+      "ratio": 2.0,
+      "authors": 11
+    },
+    {
+      "tag": "ollama",
+      "recent": 10,
+      "prev": 5,
+      "ratio": 2.0,
+      "authors": 9
     }
   ],
   "emerging_tags_new": [
     {
       "tag": "AgentCore",
-      "recent": 8,
+      "recent": 9,
       "authors": 3
     }
   ],
   "github_new_hot_repos": [
     {
       "name": "walidboulanouar/freefall",
-      "stars": 36503,
-      "forks": 6201,
+      "stars": 36629,
+      "forks": 6217,
       "fork_ratio": 0.17,
       "language": "Python",
       "created": "2026-12-15",
@@ -194,8 +215,8 @@
     },
     {
       "name": "wrong-nebula/sculta",
-      "stars": 34254,
-      "forks": 2616,
+      "stars": 34326,
+      "forks": 2620,
       "fork_ratio": 0.076,
       "language": "Rust",
       "created": "2026-12-02",
@@ -213,7 +234,7 @@
       "languages": [
         {
           "name": "Rust",
-          "pct": 70
+          "pct": 71
         },
         {
           "name": "Python",
@@ -237,8 +258,8 @@
     },
     {
       "name": "tiann/iDroid",
-      "stars": 17762,
-      "forks": 2022,
+      "stars": 17793,
+      "forks": 2027,
       "fork_ratio": 0.114,
       "language": "C++",
       "created": "2026-12-09",
@@ -273,8 +294,8 @@
     },
     {
       "name": "rokartur/rscode",
-      "stars": 14212,
-      "forks": 855,
+      "stars": 14230,
+      "forks": 857,
       "fork_ratio": 0.06,
       "language": "Rust",
       "created": "2026-11-25",
@@ -305,7 +326,7 @@
     },
     {
       "name": "gary23w/f-ck_data_brokers",
-      "stars": 11036,
+      "stars": 11045,
       "forks": 808,
       "fork_ratio": 0.073,
       "language": "Python",
@@ -339,8 +360,8 @@
     },
     {
       "name": "alesha-pro/llm.asm",
-      "stars": 9238,
-      "forks": 1378,
+      "stars": 9252,
+      "forks": 1380,
       "fork_ratio": 0.149,
       "language": "Assembly",
       "created": "2026-11-25",
@@ -380,7 +401,7 @@
     },
     {
       "name": "HKUDS/Game-Anything",
-      "stars": 8716,
+      "stars": 8727,
       "forks": 837,
       "fork_ratio": 0.096,
       "language": "JavaScript",
@@ -423,8 +444,8 @@
     },
     {
       "name": "DeadInternetStudios/100x-engineer-skill",
-      "stars": 8425,
-      "forks": 574,
+      "stars": 8438,
+      "forks": 577,
       "fork_ratio": 0.068,
       "language": "JavaScript",
       "created": "2026-11-23",
@@ -464,8 +485,8 @@
     },
     {
       "name": "mxhm11cr/WSM",
-      "stars": 8102,
-      "forks": 516,
+      "stars": 8104,
+      "forks": 518,
       "fork_ratio": 0.064,
       "language": "C++",
       "created": "2026-12-02",
@@ -496,8 +517,8 @@
     },
     {
       "name": "EL4CTEO/fast-anything",
-      "stars": 8082,
-      "forks": 647,
+      "stars": 8089,
+      "forks": 648,
       "fork_ratio": 0.08,
       "language": "Rust",
       "created": "2026-11-21",
@@ -538,9 +559,9 @@
     },
     {
       "name": "jonathanmuller/NoModem",
-      "stars": 7817,
-      "forks": 950,
-      "fork_ratio": 0.122,
+      "stars": 7914,
+      "forks": 971,
+      "fork_ratio": 0.123,
       "language": "C",
       "created": "2026-12-17",
       "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
@@ -570,7 +591,7 @@
     },
     {
       "name": "nexu-io/opengame",
-      "stars": 7338,
+      "stars": 7343,
       "forks": 1108,
       "fork_ratio": 0.151,
       "language": "TypeScript",
