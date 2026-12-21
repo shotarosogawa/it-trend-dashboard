@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-16",
+  "generated_at": "2026-12-21",
   "qiita_counts_rolling_28d": {
-    "Python": 2196,
-    "生成AI": 1632,
-    "AI": 2933,
-    "TypeScript": 491,
-    "JavaScript": 809,
-    "Java": 345,
-    "Go": 146,
-    "Rust": 277,
-    "React": 152,
-    "AWS": 1249,
-    "Kubernetes": 115,
-    "Flutter": 70,
-    "C#": 211,
-    "PHP": 222,
-    "Ruby": 75
+    "Python": 2355,
+    "生成AI": 1777,
+    "AI": 3140,
+    "TypeScript": 570,
+    "JavaScript": 887,
+    "Java": 369,
+    "Go": 190,
+    "Rust": 281,
+    "React": 177,
+    "AWS": 1349,
+    "Kubernetes": 132,
+    "Flutter": 79,
+    "C#": 209,
+    "PHP": 246,
+    "Ruby": 82
   },
   "qiita_window": {
     "recent_days": 14,
@@ -26,168 +26,176 @@
       "days_succeeded": 14,
       "items_sampled": 1400,
       "per_day_cap": 100,
-      "start": "2026-12-03",
-      "end_exclusive": "2026-12-17"
+      "start": "2026-12-08",
+      "end_exclusive": "2026-12-22"
     },
     "prev_stats": {
       "days_requested": 14,
       "days_succeeded": 14,
       "items_sampled": 1400,
       "per_day_cap": 100,
-      "start": "2026-11-19",
-      "end_exclusive": "2026-12-03"
+      "start": "2026-11-24",
+      "end_exclusive": "2026-12-08"
     },
     "sample_recent_tags": {
-      "AI": 156,
-      "Python": 150,
-      "ClaudeCode": 101,
-      "個人開発": 100,
-      "生成AI": 92,
-      "AWS": 81,
-      "AIエージェント": 79,
-      "LLM": 76,
-      "Security": 69,
-      "初心者": 65,
-      "JavaScript": 58,
-      "TypeScript": 45,
-      "MCP": 33,
-      "Claude": 32,
-      "Gemini": 29,
-      "AI駆動開発": 28,
-      "API": 28,
-      "Java": 27,
-      "GitHub": 27,
-      "AdventCalendar2026": 26,
-      "ポエム": 25,
-      "Linux": 25,
-      "Antigravity": 23,
-      "PHP": 22,
-      "GoogleCloud": 20,
-      "Windows": 20,
-      "Node.js": 20,
-      "数学": 20,
-      "テスト": 20,
-      "ChatGPT": 19,
+      "AI": 167,
+      "Python": 159,
+      "個人開発": 102,
+      "生成AI": 100,
+      "ClaudeCode": 99,
+      "AIエージェント": 93,
+      "Security": 87,
+      "AWS": 82,
+      "初心者": 68,
+      "JavaScript": 63,
+      "LLM": 62,
+      "TypeScript": 48,
+      "Claude": 38,
+      "GitHub": 33,
+      "MCP": 28,
+      "ChatGPT": 28,
+      "API": 27,
+      "AdventCalendar2026": 27,
+      "AI駆動開発": 25,
+      "Gemini": 24,
+      "機械学習": 23,
+      "ポエム": 22,
+      "テスト": 21,
+      "Java": 21,
+      "Linux": 20,
+      "PHP": 20,
+      "Muse": 20,
+      "自動化": 20,
+      "ローカルLLM": 19,
+      "数学": 19,
       "Rust": 18,
-      "ローカルLLM": 18,
-      "機械学習": 18,
-      "Git": 18,
-      "設計": 18,
-      "GitHubActions": 17,
-      "cloudflare": 17,
-      "アーキテクチャ": 17,
-      "OSS": 17,
-      "自動化": 17,
-      "Azure": 16,
-      "Go": 16,
-      "FastAPI": 15,
-      "アルゴリズム": 14,
-      "Terraform": 14,
+      "Docker": 18,
+      "Windows": 18,
+      "Node.js": 17,
+      "Antigravity": 17,
+      "CloudflareWorkers": 16,
+      "GitHubActions": 16,
+      "GoogleCloud": 15,
+      "アーキテクチャ": 15,
       "codex": 14,
-      "Microsoft": 14,
-      "CloudflareWorkers": 14,
-      "Muse": 13,
-      "Android": 13
+      "Go": 13,
+      "iOS": 13,
+      "Git": 13,
+      "設計": 13,
+      "アルゴリズム": 13,
+      "Excel": 13,
+      "業務効率化": 13,
+      "ollama": 12,
+      "React": 12,
+      "C#": 12
     }
   },
   "emerging_tags_rising": [
     {
-      "tag": "Markdown",
-      "recent": 11,
-      "prev": 3,
-      "ratio": 3.7,
-      "authors": 10
-    },
-    {
-      "tag": "Microsoft",
-      "recent": 14,
-      "prev": 4,
-      "ratio": 3.5,
-      "authors": 11
+      "tag": "Muse",
+      "recent": 20,
+      "prev": 6,
+      "ratio": 3.3,
+      "authors": 14
     },
     {
       "tag": "CloudflareWorkers",
-      "recent": 14,
+      "recent": 16,
+      "prev": 5,
+      "ratio": 3.2,
+      "authors": 12
+    },
+    {
+      "tag": "GitHub",
+      "recent": 33,
+      "prev": 13,
+      "ratio": 2.5,
+      "authors": 22
+    },
+    {
+      "tag": "lean4",
+      "recent": 10,
       "prev": 4,
-      "ratio": 3.5,
+      "ratio": 2.5,
       "authors": 9
     },
     {
-      "tag": "Antigravity",
-      "recent": 23,
-      "prev": 7,
-      "ratio": 3.3,
-      "authors": 10
-    },
-    {
-      "tag": "SQL",
-      "recent": 11,
-      "prev": 4,
-      "ratio": 2.8,
+      "tag": "ollama",
+      "recent": 12,
+      "prev": 5,
+      "ratio": 2.4,
       "authors": 11
     },
     {
-      "tag": "copilot",
-      "recent": 13,
+      "tag": "Markdown",
+      "recent": 12,
       "prev": 5,
-      "ratio": 2.6,
-      "authors": 9
-    },
-    {
-      "tag": "cloudflare",
-      "recent": 17,
-      "prev": 7,
       "ratio": 2.4,
-      "authors": 16
+      "authors": 11
     },
     {
-      "tag": "Go",
-      "recent": 16,
-      "prev": 7,
-      "ratio": 2.3,
-      "authors": 10
-    },
-    {
-      "tag": "AtCoder",
+      "tag": "macOS",
       "recent": 11,
       "prev": 5,
       "ratio": 2.2,
-      "authors": 9
-    },
-    {
-      "tag": "Azure",
-      "recent": 16,
-      "prev": 8,
-      "ratio": 2.0,
-      "authors": 13
-    },
-    {
-      "tag": "oraclecloud",
-      "recent": 10,
-      "prev": 5,
-      "ratio": 2.0,
-      "authors": 4
-    },
-    {
-      "tag": "HTML",
-      "recent": 10,
-      "prev": 5,
-      "ratio": 2.0,
-      "authors": 9
+      "authors": 10
     }
   ],
   "emerging_tags_new": [
     {
-      "tag": "決済",
+      "tag": "AgentCore",
       "recent": 8,
-      "authors": 4
+      "authors": 3
     }
   ],
   "github_new_hot_repos": [
     {
+      "name": "walidboulanouar/freefall",
+      "stars": 36503,
+      "forks": 6201,
+      "fork_ratio": 0.17,
+      "language": "Python",
+      "created": "2026-12-15",
+      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "topics": [
+        "ai-agent",
+        "claude",
+        "computer-use",
+        "desktop-agent",
+        "gemini",
+        "linux",
+        "llm",
+        "macos"
+      ],
+      "languages": [
+        {
+          "name": "Python",
+          "pct": 50
+        },
+        {
+          "name": "Swift",
+          "pct": 29
+        },
+        {
+          "name": "Rust",
+          "pct": 19
+        }
+      ],
+      "license": "MIT",
+      "categories": [
+        "AIエージェント",
+        "LLM・AI基盤",
+        "開発ツール"
+      ],
+      "url": "https://github.com/walidboulanouar/freefall",
+      "verified": true,
+      "owner_created": "2020-10-01",
+      "contributors_sampled": 2
+    },
+    {
       "name": "wrong-nebula/sculta",
-      "stars": 29347,
-      "forks": 2245,
+      "stars": 34254,
+      "forks": 2616,
       "fork_ratio": 0.076,
       "language": "Rust",
       "created": "2026-12-02",
@@ -228,78 +236,35 @@
       "contributors_sampled": 2
     },
     {
-      "name": "erkamyaman/rust-anything",
-      "stars": 17010,
-      "forks": 1437,
-      "fork_ratio": 0.084,
-      "language": "Rust",
-      "created": "2026-11-16",
-      "description": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.",
-      "topics": [
-        "agent-skills",
-        "claude-code",
-        "cli",
-        "code-migration",
-        "codex",
-        "ffi",
-        "golang",
-        "java"
-      ],
-      "languages": [
-        {
-          "name": "Rust",
-          "pct": 95
-        },
-        {
-          "name": "TypeScript",
-          "pct": 3
-        },
-        {
-          "name": "JavaScript",
-          "pct": 1
-        }
-      ],
-      "license": "MIT",
-      "categories": [
-        "AIエージェント",
-        "Rust移行・最適化",
-        "開発ツール"
-      ],
-      "url": "https://github.com/erkamyaman/rust-anything",
-      "verified": true,
-      "owner_created": "2021-08-10",
-      "contributors_sampled": 2
-    },
-    {
       "name": "tiann/iDroid",
-      "stars": 14467,
-      "forks": 1606,
-      "fork_ratio": 0.111,
+      "stars": 17762,
+      "forks": 2022,
+      "fork_ratio": 0.114,
       "language": "C++",
       "created": "2026-12-09",
       "description": "Open an app. You're in iOS.",
       "topics": [
         "android",
         "ios",
-        "virtual-machine"
+        "ios-on-android"
       ],
       "languages": [
         {
           "name": "C++",
-          "pct": 44
+          "pct": 48
         },
         {
           "name": "Java",
-          "pct": 22
+          "pct": 21
         },
         {
           "name": "C",
-          "pct": 12
+          "pct": 11
         }
       ],
       "license": "GPL-3.0",
       "categories": [
-        "OS・仮想化"
+        "その他"
       ],
       "url": "https://github.com/tiann/iDroid",
       "verified": true,
@@ -307,95 +272,10 @@
       "contributors_sampled": 2
     },
     {
-      "name": "walidboulanouar/freefall",
-      "stars": 13879,
-      "forks": 2466,
-      "fork_ratio": 0.178,
-      "language": "Python",
-      "created": "2026-12-15",
-      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-      "topics": [
-        "ai-agent",
-        "claude",
-        "computer-use",
-        "gemini",
-        "llm",
-        "macos",
-        "mcp",
-        "open-source"
-      ],
-      "languages": [
-        {
-          "name": "Python",
-          "pct": 51
-        },
-        {
-          "name": "Swift",
-          "pct": 30
-        },
-        {
-          "name": "Rust",
-          "pct": 18
-        }
-      ],
-      "license": "MIT",
-      "categories": [
-        "AIエージェント",
-        "LLM・AI基盤",
-        "開発ツール"
-      ],
-      "url": "https://github.com/walidboulanouar/freefall",
-      "verified": true,
-      "owner_created": "2020-10-01",
-      "contributors_sampled": 2
-    },
-    {
-      "name": "microsoft/FreeHand",
-      "stars": 12477,
-      "forks": 1014,
-      "fork_ratio": 0.081,
-      "language": "Python",
-      "created": "2026-11-17",
-      "description": "The bitter lesson, applied to agent harnesses: preset workflows help weaker models but hold frontier ones back. Freehand keeps only one bash tool, a ~200-word prompt, a context the model manages itself, and a meter for c",
-      "topics": [
-        "agent-harness",
-        "agentopt",
-        "ai-agents",
-        "cli",
-        "coding-agent",
-        "llm-agents",
-        "terminal-agent"
-      ],
-      "languages": [
-        {
-          "name": "Python",
-          "pct": 73
-        },
-        {
-          "name": "JavaScript",
-          "pct": 22
-        },
-        {
-          "name": "CSS",
-          "pct": 4
-        }
-      ],
-      "license": "MIT",
-      "categories": [
-        "AIエージェント",
-        "LLM・AI基盤",
-        "開発ツール"
-      ],
-      "url": "https://github.com/microsoft/FreeHand",
-      "verified": true,
-      "owner_created": "2013-12-10",
-      "contributors_sampled": 2
-    },
-    {
       "name": "rokartur/rscode",
-      "stars": 11416,
-      "forks": 668,
-      "fork_ratio": 0.059,
+      "stars": 14212,
+      "forks": 855,
+      "fork_ratio": 0.06,
       "language": "Rust",
       "created": "2026-11-25",
       "description": "Visual Studio Code, rebuilt in Rust",
@@ -425,9 +305,9 @@
     },
     {
       "name": "gary23w/f-ck_data_brokers",
-      "stars": 9815,
-      "forks": 734,
-      "fork_ratio": 0.075,
+      "stars": 11036,
+      "forks": 808,
+      "fork_ratio": 0.073,
       "language": "Python",
       "created": "2026-11-26",
       "description": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
@@ -459,8 +339,8 @@
     },
     {
       "name": "alesha-pro/llm.asm",
-      "stars": 8660,
-      "forks": 1294,
+      "stars": 9238,
+      "forks": 1378,
       "fork_ratio": 0.149,
       "language": "Assembly",
       "created": "2026-11-25",
@@ -478,7 +358,7 @@
       "languages": [
         {
           "name": "Assembly",
-          "pct": 53
+          "pct": 55
         },
         {
           "name": "Python",
@@ -486,10 +366,10 @@
         },
         {
           "name": "HLASM",
-          "pct": 19
+          "pct": 17
         }
       ],
-      "license": "MIT",
+      "license": "NOASSERTION",
       "categories": [
         "LLM・AI基盤"
       ],
@@ -500,9 +380,9 @@
     },
     {
       "name": "HKUDS/Game-Anything",
-      "stars": 7972,
-      "forks": 760,
-      "fork_ratio": 0.095,
+      "stars": 8716,
+      "forks": 837,
+      "fork_ratio": 0.096,
       "language": "JavaScript",
       "created": "2026-12-06",
       "description": "Game-Anything: Play Games. Learn Anything",
@@ -519,7 +399,7 @@
       "languages": [
         {
           "name": "JavaScript",
-          "pct": 88
+          "pct": 89
         },
         {
           "name": "CSS",
@@ -542,22 +422,95 @@
       "contributors_sampled": 2
     },
     {
+      "name": "DeadInternetStudios/100x-engineer-skill",
+      "stars": 8425,
+      "forks": 574,
+      "fork_ratio": 0.068,
+      "language": "JavaScript",
+      "created": "2026-11-23",
+      "description": "100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code",
+      "topics": [
+        "agent-skill",
+        "agent-tools",
+        "agentic-engineering",
+        "ai-agent-skills",
+        "ai-code-review",
+        "ai-coding-agent",
+        "ai-skills",
+        "claude-code-plugins"
+      ],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "pct": 100
+        },
+        {
+          "name": "Shell",
+          "pct": 0
+        },
+        {
+          "name": "Dockerfile",
+          "pct": 0
+        }
+      ],
+      "license": "MIT",
+      "categories": [
+        "AIエージェント"
+      ],
+      "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+      "verified": true,
+      "owner_created": "2023-05-02",
+      "contributors_sampled": 2
+    },
+    {
+      "name": "mxhm11cr/WSM",
+      "stars": 8102,
+      "forks": 516,
+      "fork_ratio": 0.064,
+      "language": "C++",
+      "created": "2026-12-02",
+      "description": "Run Mac apps on Windows in separate windows or use the full desktop in Mac mode. Generally stable with macOS Tahoe; macOS 27 remains experimental. Download only from the official repository: https://github.com/mxhm11cr/W",
+      "topics": [],
+      "languages": [
+        {
+          "name": "C++",
+          "pct": 82
+        },
+        {
+          "name": "Shell",
+          "pct": 6
+        },
+        {
+          "name": "JavaScript",
+          "pct": 5
+        }
+      ],
+      "license": "Apache-2.0",
+      "categories": [
+        "デスクトップアプリ"
+      ],
+      "url": "https://github.com/mxhm11cr/WSM",
+      "verified": true,
+      "owner_created": "2022-02-22",
+      "contributors_sampled": 2
+    },
+    {
       "name": "EL4CTEO/fast-anything",
-      "stars": 7665,
-      "forks": 604,
-      "fork_ratio": 0.079,
+      "stars": 8082,
+      "forks": 647,
+      "fork_ratio": 0.08,
       "language": "Rust",
       "created": "2026-11-21",
-      "description": "Fix the 5% that's slow. Give it the command that feels slow: it profiles the run, tries changes in a private copy and proves the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents",
+      "description": "Find what's slow, test a fix in a private copy and prove the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents.",
       "topics": [
         "agent-skills",
         "ai-agents",
+        "benchmark",
         "claude-code",
         "claude-code-plugin",
+        "cli",
         "codex",
-        "developer-tools",
-        "ffi",
-        "mcp"
+        "developer-tools"
       ],
       "languages": [
         {
@@ -584,78 +537,88 @@
       "contributors_sampled": 2
     },
     {
-      "name": "krisgfx9/Wireless-Device-Battery-Monitor",
-      "stars": 7608,
-      "forks": 626,
-      "fork_ratio": 0.082,
-      "language": "C++",
-      "created": "2026-11-16",
-      "description": "Show the battery level of wireless mice, headsets, keyboards and controllers on the Windows 10/11 taskbar. Lightweight tray app, no vendor software needed. Supports Logitech, Razer, SteelSeries, Corsair, HyperX, Glorious",
-      "topics": [
-        "krispy-tools"
-      ],
-      "languages": [
-        {
-          "name": "C++",
-          "pct": 96
-        },
-        {
-          "name": "Python",
-          "pct": 1
-        },
-        {
-          "name": "Inno Setup",
-          "pct": 1
-        }
-      ],
-      "license": "GPL-3.0",
-      "categories": [
-        "デスクトップアプリ"
-      ],
-      "url": "https://github.com/krisgfx9/Wireless-Device-Battery-Monitor",
-      "verified": true,
-      "owner_created": "2021-06-01",
-      "contributors_sampled": 2
-    },
-    {
-      "name": "mxhm11cr/WSM",
-      "stars": 7572,
-      "forks": 492,
-      "fork_ratio": 0.065,
-      "language": "C++",
-      "created": "2026-12-02",
-      "description": "Run Mac apps on Windows in their own windows, with Xcode, iOS Simulator and desktop integration. macOS 27 support is experimental. Download only from the official repository: https://github.com/mxhm11cr/WSM/releases",
+      "name": "jonathanmuller/NoModem",
+      "stars": 7817,
+      "forks": 950,
+      "fork_ratio": 0.122,
+      "language": "C",
+      "created": "2026-12-17",
+      "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
       "topics": [],
       "languages": [
         {
-          "name": "C++",
-          "pct": 81
+          "name": "C",
+          "pct": 95
         },
         {
-          "name": "Shell",
-          "pct": 6
+          "name": "Python",
+          "pct": 2
+        },
+        {
+          "name": "CMake",
+          "pct": 2
+        }
+      ],
+      "license": "AGPL-3.0",
+      "categories": [
+        "その他"
+      ],
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "verified": true,
+      "owner_created": "2012-07-27",
+      "contributors_sampled": 2
+    },
+    {
+      "name": "nexu-io/opengame",
+      "stars": 7338,
+      "forks": 1108,
+      "fork_ratio": 0.151,
+      "language": "TypeScript",
+      "created": "2026-11-25",
+      "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram &",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "ai-game-generator",
+        "claude-code",
+        "codex",
+        "deepseek",
+        "deepseek-harness",
+        "dsh"
+      ],
+      "languages": [
+        {
+          "name": "TypeScript",
+          "pct": 55
         },
         {
           "name": "JavaScript",
-          "pct": 5
+          "pct": 23
+        },
+        {
+          "name": "HTML",
+          "pct": 14
         }
       ],
       "license": "Apache-2.0",
       "categories": [
-        "デスクトップアプリ"
+        "AIエージェント",
+        "ゲーム開発",
+        "3D・CAD"
       ],
-      "url": "https://github.com/mxhm11cr/WSM",
+      "url": "https://github.com/nexu-io/opengame",
       "verified": true,
-      "owner_created": "2022-02-22",
+      "owner_created": "2026-02-24",
       "contributors_sampled": 2
     }
   ],
   "github_filter": {
     "candidates": 50,
     "excluded": {
-      "owner_account_too_new": 2,
-      "archived_or_disabled": 1,
-      "single_contributor": 1
+      "no_description": 1,
+      "owner_account_too_new": 3,
+      "single_contributor": 2,
+      "archived_or_disabled": 1
     },
     "criteria": "fork/star>=0.02, description required, owner account >=180 days, contributors>=2"
   }
