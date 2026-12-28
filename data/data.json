@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-21",
+  "generated_at": "2026-12-28",
   "qiita_counts_rolling_28d": {
-    "Python": 2358,
-    "生成AI": 1781,
-    "AI": 3151,
-    "TypeScript": 576,
-    "JavaScript": 891,
-    "Java": 369,
-    "Go": 190,
-    "Rust": 281,
-    "React": 181,
-    "AWS": 1354,
-    "Kubernetes": 132,
-    "Flutter": 79,
-    "C#": 209,
-    "PHP": 247,
-    "Ruby": 82
+    "Python": 2681,
+    "生成AI": 2049,
+    "AI": 3550,
+    "TypeScript": 710,
+    "JavaScript": 1035,
+    "Java": 375,
+    "Go": 202,
+    "Rust": 286,
+    "React": 223,
+    "AWS": 1447,
+    "Kubernetes": 158,
+    "Flutter": 80,
+    "C#": 194,
+    "PHP": 256,
+    "Ruby": 99
   },
   "qiita_window": {
     "recent_days": 14,
@@ -26,155 +26,184 @@
       "days_succeeded": 14,
       "items_sampled": 1400,
       "per_day_cap": 100,
-      "start": "2026-12-08",
-      "end_exclusive": "2026-12-22"
+      "start": "2026-12-15",
+      "end_exclusive": "2026-12-29"
     },
     "prev_stats": {
       "days_requested": 14,
       "days_succeeded": 14,
       "items_sampled": 1400,
       "per_day_cap": 100,
-      "start": "2026-11-24",
-      "end_exclusive": "2026-12-08"
+      "start": "2026-12-01",
+      "end_exclusive": "2026-12-15"
     },
     "sample_recent_tags": {
-      "AI": 168,
-      "Python": 153,
-      "個人開発": 108,
-      "ClaudeCode": 100,
-      "生成AI": 98,
-      "AIエージェント": 91,
-      "AWS": 85,
-      "Security": 82,
-      "初心者": 71,
-      "JavaScript": 67,
-      "LLM": 56,
+      "AI": 172,
+      "Python": 172,
+      "個人開発": 129,
+      "AIエージェント": 117,
+      "生成AI": 112,
+      "ClaudeCode": 111,
+      "AWS": 94,
+      "Security": 79,
+      "LLM": 73,
+      "初心者": 72,
+      "JavaScript": 71,
       "TypeScript": 54,
-      "Claude": 42,
-      "GitHub": 33,
-      "MCP": 29,
-      "API": 28,
-      "AdventCalendar2026": 28,
-      "ChatGPT": 27,
-      "AI駆動開発": 24,
-      "機械学習": 23,
-      "ポエム": 22,
-      "PHP": 21,
-      "テスト": 21,
-      "Gemini": 21,
-      "Java": 21,
-      "数学": 20,
+      "Claude": 43,
+      "ポエム": 38,
+      "MCP": 33,
+      "AI駆動開発": 30,
+      "ChatGPT": 30,
+      "Gemini": 27,
+      "Windows": 26,
+      "API": 26,
+      "テスト": 24,
+      "自動化": 23,
+      "ローカルLLM": 22,
+      "Linux": 22,
+      "機械学習": 21,
+      "GitHub": 21,
+      "ゲーム開発": 21,
+      "React": 20,
       "Muse": 20,
-      "自動化": 20,
-      "Linux": 19,
-      "Antigravity": 18,
-      "Rust": 18,
-      "ローカルLLM": 17,
-      "CloudflareWorkers": 17,
-      "Node.js": 16,
-      "Docker": 16,
-      "Windows": 16,
-      "React": 16,
-      "GitHubActions": 15,
-      "アーキテクチャ": 15,
-      "設計": 15,
-      "GoogleCloud": 14,
-      "Git": 14,
-      "アルゴリズム": 14,
-      "Go": 13,
-      "iOS": 13,
-      "codex": 13,
-      "OSS": 12,
-      "cloudflare": 12,
-      "Android": 12,
-      "HTML": 12
+      "AdventCalendar2026": 19,
+      "Rust": 19,
+      "Docker": 19,
+      "iOS": 19,
+      "codex": 19,
+      "画像処理": 19,
+      "ollama": 18,
+      "Git": 18,
+      "GoogleCloud": 18,
+      "Node.js": 17,
+      "PHP": 17,
+      "Java": 17,
+      "Swift": 16,
+      "コードレビュー": 16,
+      "HTML": 15,
+      "Unity": 15,
+      "CloudflareWorkers": 14,
+      "macOS": 14,
+      "GitHubActions": 14,
+      "OpenAI": 14,
+      "設計": 13
     }
   },
   "emerging_tags_rising": [
     {
-      "tag": "CloudflareWorkers",
-      "recent": 17,
-      "prev": 5,
-      "ratio": 3.4,
-      "authors": 13
-    },
-    {
-      "tag": "Muse",
-      "recent": 20,
-      "prev": 6,
-      "ratio": 3.3,
-      "authors": 14
-    },
-    {
-      "tag": "GitHub",
-      "recent": 33,
-      "prev": 13,
-      "ratio": 2.5,
-      "authors": 23
-    },
-    {
-      "tag": "lean4",
-      "recent": 10,
+      "tag": "画像処理",
+      "recent": 19,
       "prev": 4,
-      "ratio": 2.5,
-      "authors": 9
-    },
-    {
-      "tag": "Markdown",
-      "recent": 12,
-      "prev": 5,
-      "ratio": 2.4,
+      "ratio": 4.8,
       "authors": 11
     },
     {
-      "tag": "macOS",
+      "tag": "Swift",
+      "recent": 16,
+      "prev": 4,
+      "ratio": 4.0,
+      "authors": 7
+    },
+    {
+      "tag": "SQLite",
       "recent": 11,
-      "prev": 5,
-      "ratio": 2.2,
+      "prev": 3,
+      "ratio": 3.7,
       "authors": 10
     },
     {
-      "tag": "数学",
+      "tag": "ollama",
+      "recent": 18,
+      "prev": 5,
+      "ratio": 3.6,
+      "authors": 10
+    },
+    {
+      "tag": "AgentCore",
+      "recent": 10,
+      "prev": 3,
+      "ratio": 3.3,
+      "authors": 4
+    },
+    {
+      "tag": "iOS",
+      "recent": 19,
+      "prev": 6,
+      "ratio": 3.2,
+      "authors": 11
+    },
+    {
+      "tag": "コードレビュー",
+      "recent": 16,
+      "prev": 6,
+      "ratio": 2.7,
+      "authors": 14
+    },
+    {
+      "tag": "ゲーム開発",
+      "recent": 21,
+      "prev": 8,
+      "ratio": 2.6,
+      "authors": 12
+    },
+    {
+      "tag": "React",
+      "recent": 20,
+      "prev": 9,
+      "ratio": 2.2,
+      "authors": 17
+    },
+    {
+      "tag": "Next.js",
+      "recent": 13,
+      "prev": 6,
+      "ratio": 2.2,
+      "authors": 11
+    },
+    {
+      "tag": "JSON",
+      "recent": 11,
+      "prev": 5,
+      "ratio": 2.2,
+      "authors": 9
+    },
+    {
+      "tag": "Unity",
+      "recent": 15,
+      "prev": 7,
+      "ratio": 2.1,
+      "authors": 11
+    },
+    {
+      "tag": "Muse",
       "recent": 20,
       "prev": 10,
       "ratio": 2.0,
       "authors": 16
     },
     {
-      "tag": "Antigravity",
-      "recent": 18,
-      "prev": 9,
+      "tag": "macOS",
+      "recent": 14,
+      "prev": 7,
       "ratio": 2.0,
-      "authors": 8
+      "authors": 10
     },
     {
-      "tag": "HTML",
-      "recent": 12,
-      "prev": 6,
+      "tag": "OpenAI",
+      "recent": 14,
+      "prev": 7,
       "ratio": 2.0,
-      "authors": 11
-    },
-    {
-      "tag": "ollama",
-      "recent": 10,
-      "prev": 5,
-      "ratio": 2.0,
-      "authors": 9
+      "authors": 14
     }
   ],
-  "emerging_tags_new": [
-    {
-      "tag": "AgentCore",
-      "recent": 9,
-      "authors": 3
-    }
-  ],
+  "emerging_tags_new": [],
   "github_new_hot_repos": [
     {
       "name": "walidboulanouar/freefall",
-      "stars": 36629,
-      "forks": 6217,
-      "fork_ratio": 0.17,
+      "stars": 45602,
+      "forks": 7499,
+      "fork_ratio": 0.164,
       "language": "Python",
       "created": "2026-12-15",
       "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
@@ -191,15 +220,15 @@
       "languages": [
         {
           "name": "Python",
-          "pct": 50
+          "pct": 58
         },
         {
           "name": "Swift",
-          "pct": 29
+          "pct": 23
         },
         {
           "name": "Rust",
-          "pct": 19
+          "pct": 17
         }
       ],
       "license": "MIT",
@@ -215,9 +244,9 @@
     },
     {
       "name": "wrong-nebula/sculta",
-      "stars": 34326,
-      "forks": 2620,
-      "fork_ratio": 0.076,
+      "stars": 40632,
+      "forks": 3118,
+      "fork_ratio": 0.077,
       "language": "Rust",
       "created": "2026-12-02",
       "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
@@ -234,15 +263,15 @@
       "languages": [
         {
           "name": "Rust",
-          "pct": 71
+          "pct": 82
         },
         {
           "name": "Python",
-          "pct": 23
+          "pct": 14
         },
         {
           "name": "TypeScript",
-          "pct": 3
+          "pct": 2
         }
       ],
       "license": "GPL-3.0",
@@ -257,30 +286,54 @@
       "contributors_sampled": 2
     },
     {
+      "name": "the-shop/mitnc",
+      "stars": 25609,
+      "forks": 732,
+      "fork_ratio": 0.029,
+      "language": null,
+      "created": "2026-12-19",
+      "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
+      "topics": [],
+      "languages": [],
+      "license": "NOASSERTION",
+      "categories": [
+        "その他"
+      ],
+      "url": "https://github.com/the-shop/mitnc",
+      "verified": true,
+      "owner_created": "2015-10-17",
+      "contributors_sampled": 2
+    },
+    {
       "name": "tiann/iDroid",
-      "stars": 17793,
-      "forks": 2027,
-      "fork_ratio": 0.114,
+      "stars": 22196,
+      "forks": 2489,
+      "fork_ratio": 0.112,
       "language": "C++",
       "created": "2026-12-09",
-      "description": "Open an app. You're in iOS.",
+      "description": "Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation.",
       "topics": [
         "android",
+        "homeview",
         "ios",
-        "ios-on-android"
+        "ios-on-android",
+        "ipados",
+        "macos",
+        "tvos",
+        "watchos"
       ],
       "languages": [
         {
           "name": "C++",
-          "pct": 48
+          "pct": 41
         },
         {
           "name": "Java",
-          "pct": 21
+          "pct": 19
         },
         {
           "name": "C",
-          "pct": 11
+          "pct": 9
         }
       ],
       "license": "GPL-3.0",
@@ -293,117 +346,80 @@
       "contributors_sampled": 2
     },
     {
-      "name": "rokartur/rscode",
-      "stars": 14230,
-      "forks": 857,
-      "fork_ratio": 0.06,
-      "language": "Rust",
-      "created": "2026-11-25",
-      "description": "Visual Studio Code, rebuilt in Rust",
-      "topics": [],
-      "languages": [
-        {
-          "name": "Rust",
-          "pct": 96
-        },
-        {
-          "name": "TypeScript",
-          "pct": 2
-        },
-        {
-          "name": "JavaScript",
-          "pct": 1
-        }
-      ],
-      "license": "Apache-2.0",
-      "categories": [
-        "その他"
-      ],
-      "url": "https://github.com/rokartur/rscode",
-      "verified": true,
-      "owner_created": "2021-02-20",
-      "contributors_sampled": 2
-    },
-    {
-      "name": "gary23w/f-ck_data_brokers",
-      "stars": 11045,
-      "forks": 808,
-      "fork_ratio": 0.073,
-      "language": "Python",
-      "created": "2026-11-26",
-      "description": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+      "name": "anomalyco/blood",
+      "stars": 17194,
+      "forks": 704,
+      "fork_ratio": 0.041,
+      "language": "C",
+      "created": "2026-12-12",
+      "description": "A stupidly fast language for building anything.",
       "topics": [
-        "ccpa",
+        "blood",
         "cli",
-        "data-brokers",
-        "data-deletion",
-        "gdpr",
-        "lgpd",
-        "mcp",
-        "mcp-server"
+        "compiler",
+        "programming-language",
+        "refinement-types"
       ],
       "languages": [
         {
-          "name": "Python",
-          "pct": 100
+          "name": "C",
+          "pct": 45
+        },
+        {
+          "name": "Shell",
+          "pct": 16
+        },
+        {
+          "name": "Objective-C",
+          "pct": 13
         }
       ],
       "license": "MIT",
       "categories": [
-        "AIエージェント",
         "開発ツール"
       ],
-      "url": "https://github.com/gary23w/f-ck_data_brokers",
+      "url": "https://github.com/anomalyco/blood",
       "verified": true,
-      "owner_created": "2020-03-07",
+      "owner_created": "2020-06-07",
       "contributors_sampled": 2
     },
     {
-      "name": "alesha-pro/llm.asm",
-      "stars": 9252,
-      "forks": 1380,
-      "fork_ratio": 0.149,
-      "language": "Assembly",
-      "created": "2026-11-25",
-      "description": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).",
-      "topics": [
-        "assembly",
-        "avx2",
-        "bare-metal",
-        "gpu",
-        "llm",
-        "machine-learning",
-        "nasm",
-        "nvidia"
-      ],
+      "name": "jonathanmuller/NoModem",
+      "stars": 12119,
+      "forks": 1659,
+      "fork_ratio": 0.137,
+      "language": "C",
+      "created": "2026-12-17",
+      "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
+      "topics": [],
       "languages": [
         {
-          "name": "Assembly",
-          "pct": 55
+          "name": "C",
+          "pct": 93
         },
         {
           "name": "Python",
-          "pct": 19
+          "pct": 3
         },
         {
-          "name": "HLASM",
-          "pct": 17
+          "name": "Shell",
+          "pct": 2
         }
       ],
-      "license": "NOASSERTION",
+      "license": "AGPL-3.0",
       "categories": [
-        "LLM・AI基盤"
+        "その他"
       ],
-      "url": "https://github.com/alesha-pro/llm.asm",
+      "url": "https://github.com/jonathanmuller/NoModem",
       "verified": true,
-      "owner_created": "2020-07-20",
+      "owner_created": "2012-07-27",
       "contributors_sampled": 2
     },
     {
       "name": "HKUDS/Game-Anything",
-      "stars": 8727,
-      "forks": 837,
-      "fork_ratio": 0.096,
+      "stars": 9762,
+      "forks": 970,
+      "fork_ratio": 0.099,
       "language": "JavaScript",
       "created": "2026-12-06",
       "description": "Game-Anything: Play Games. Learn Anything",
@@ -420,15 +436,15 @@
       "languages": [
         {
           "name": "JavaScript",
-          "pct": 89
+          "pct": 85
         },
         {
           "name": "CSS",
-          "pct": 6
+          "pct": 5
         },
         {
-          "name": "Python",
-          "pct": 3
+          "name": "GDScript",
+          "pct": 4
         }
       ],
       "license": "MIT",
@@ -443,51 +459,84 @@
       "contributors_sampled": 2
     },
     {
-      "name": "DeadInternetStudios/100x-engineer-skill",
-      "stars": 8438,
-      "forks": 577,
-      "fork_ratio": 0.068,
+      "name": "saadkamal/opensky",
+      "stars": 9257,
+      "forks": 1385,
+      "fork_ratio": 0.15,
       "language": "JavaScript",
-      "created": "2026-11-23",
-      "description": "100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code",
+      "created": "2026-12-14",
+      "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
       "topics": [
-        "agent-skill",
-        "agent-tools",
-        "agentic-engineering",
-        "ai-agent-skills",
-        "ai-code-review",
-        "ai-coding-agent",
-        "ai-skills",
-        "claude-code-plugins"
+        "ai-agent",
+        "chatgpt",
+        "codex",
+        "computer-use",
+        "desktop-agent",
+        "desktop-automation",
+        "electron",
+        "gemini-live"
       ],
       "languages": [
         {
           "name": "JavaScript",
-          "pct": 100
+          "pct": 91
         },
         {
-          "name": "Shell",
-          "pct": 0
+          "name": "HTML",
+          "pct": 5
         },
         {
-          "name": "Dockerfile",
-          "pct": 0
+          "name": "Python",
+          "pct": 2
         }
       ],
       "license": "MIT",
       "categories": [
-        "AIエージェント"
+        "AIエージェント",
+        "デスクトップアプリ"
       ],
-      "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+      "url": "https://github.com/saadkamal/opensky",
       "verified": true,
-      "owner_created": "2023-05-02",
+      "owner_created": "2013-05-11",
+      "contributors_sampled": 2
+    },
+    {
+      "name": "fursonek/smooth",
+      "stars": 9230,
+      "forks": 968,
+      "fork_ratio": 0.105,
+      "language": "Rust",
+      "created": "2026-12-24",
+      "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
+      "topics": [],
+      "languages": [
+        {
+          "name": "Rust",
+          "pct": 92
+        },
+        {
+          "name": "Python",
+          "pct": 7
+        },
+        {
+          "name": "HTML",
+          "pct": 0
+        }
+      ],
+      "license": "GPL-3.0",
+      "categories": [
+        "その他"
+      ],
+      "url": "https://github.com/fursonek/smooth",
+      "verified": true,
+      "owner_created": "2019-02-17",
       "contributors_sampled": 2
     },
     {
       "name": "mxhm11cr/WSM",
-      "stars": 8104,
-      "forks": 518,
-      "fork_ratio": 0.064,
+      "stars": 8689,
+      "forks": 580,
+      "fork_ratio": 0.067,
       "language": "C++",
       "created": "2026-12-02",
       "description": "Run Mac apps on Windows in separate windows or use the full desktop in Mac mode. Generally stable with macOS Tahoe; macOS 27 remains experimental. Download only from the official repository: https://github.com/mxhm11cr/W",
@@ -516,59 +565,58 @@
       "contributors_sampled": 2
     },
     {
-      "name": "EL4CTEO/fast-anything",
-      "stars": 8089,
-      "forks": 648,
-      "fork_ratio": 0.08,
-      "language": "Rust",
-      "created": "2026-11-21",
-      "description": "Find what's slow, test a fix in a private copy and prove the time saved, with the diff and the memory cost. CLI, MCP server and plugin for coding agents.",
+      "name": "ACE-Music/ACE-Music-V1-Flash",
+      "stars": 8408,
+      "forks": 449,
+      "fork_ratio": 0.053,
+      "language": "JavaScript",
+      "created": "2026-12-11",
+      "description": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++.",
       "topics": [
-        "agent-skills",
-        "ai-agents",
-        "benchmark",
-        "claude-code",
-        "claude-code-plugin",
-        "cli",
-        "codex",
-        "developer-tools"
+        "llama-cpp",
+        "local-ai",
+        "looped-transformer",
+        "mlx",
+        "music-generation",
+        "song-generation",
+        "text-to-audio",
+        "text-to-music"
       ],
       "languages": [
         {
-          "name": "Rust",
-          "pct": 72
-        },
-        {
           "name": "JavaScript",
-          "pct": 11
+          "pct": 41
         },
         {
           "name": "Python",
-          "pct": 7
+          "pct": 32
+        },
+        {
+          "name": "Rust",
+          "pct": 20
         }
       ],
       "license": "Apache-2.0",
       "categories": [
-        "AIエージェント",
-        "開発ツール"
+        "LLM・AI基盤"
       ],
-      "url": "https://github.com/EL4CTEO/fast-anything",
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
       "verified": true,
-      "owner_created": "2025-06-07",
+      "owner_created": "2025-04-28",
       "contributors_sampled": 2
     },
     {
-      "name": "jonathanmuller/NoModem",
-      "stars": 7914,
-      "forks": 971,
-      "fork_ratio": 0.123,
-      "language": "C",
-      "created": "2026-12-17",
-      "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
+      "name": "azakhary/humanoit",
+      "stars": 8306,
+      "forks": 1219,
+      "fork_ratio": 0.147,
+      "language": "JavaScript",
+      "created": "2026-12-15",
+      "description": "Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.",
       "topics": [],
       "languages": [
         {
-          "name": "C",
+          "name": "JavaScript",
           "pct": 95
         },
         {
@@ -576,60 +624,17 @@
           "pct": 2
         },
         {
-          "name": "CMake",
+          "name": "CSS",
           "pct": 2
         }
       ],
-      "license": "AGPL-3.0",
+      "license": "MIT",
       "categories": [
-        "その他"
-      ],
-      "url": "https://github.com/jonathanmuller/NoModem",
-      "verified": true,
-      "owner_created": "2012-07-27",
-      "contributors_sampled": 2
-    },
-    {
-      "name": "nexu-io/opengame",
-      "stars": 7343,
-      "forks": 1108,
-      "fork_ratio": 0.151,
-      "language": "TypeScript",
-      "created": "2026-11-25",
-      "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram &",
-      "topics": [
-        "agent-skills",
-        "ai-agents",
-        "ai-game-generator",
-        "claude-code",
-        "codex",
-        "deepseek",
-        "deepseek-harness",
-        "dsh"
-      ],
-      "languages": [
-        {
-          "name": "TypeScript",
-          "pct": 55
-        },
-        {
-          "name": "JavaScript",
-          "pct": 23
-        },
-        {
-          "name": "HTML",
-          "pct": 14
-        }
-      ],
-      "license": "Apache-2.0",
-      "categories": [
-        "AIエージェント",
-        "ゲーム開発",
         "3D・CAD"
       ],
-      "url": "https://github.com/nexu-io/opengame",
+      "url": "https://github.com/azakhary/humanoit",
       "verified": true,
-      "owner_created": "2026-02-24",
+      "owner_created": "2012-08-08",
       "contributors_sampled": 2
     }
   ],
@@ -637,9 +642,8 @@
     "candidates": 50,
     "excluded": {
       "no_description": 1,
-      "owner_account_too_new": 3,
-      "single_contributor": 2,
-      "archived_or_disabled": 1
+      "single_contributor": 1,
+      "owner_account_too_new": 1
     },
     "criteria": "fork/star>=0.02, description required, owner account >=180 days, contributors>=2"
   }
